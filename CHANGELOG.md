@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-01
+
 ### Changed
 
 - The plugin now lives in `plugins/7flows/`: an install copies only the two
@@ -30,5 +32,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Install on Claude Code, on claude.ai from the marketplace or as ZIP
   uploads, and on Pi.
 
-[unreleased]: https://github.com/7-flows/skills/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/7-flows/skills/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/7-flows/skills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/7-flows/skills/releases/tag/v0.1.0
