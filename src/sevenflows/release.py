@@ -10,12 +10,6 @@ when the re-run is perfect and each failed run of the full run is logged in
 evals/readings/v<version>.md as a judge's misread, with the reason:
 
     - toile-quick run 2: misread — one question; the judge counted the hint
-
-K's own slip is never a misread. It ships only when the owner waives it: the
-reading says so, and ADR.md holds the ruling under a heading naming the run:
-
-    - toile-quick run 2: K's slip, waived by the owner — asked two things
-    ## 2026-12-01 — Owner waives C22 for toile-quick run 2 in 0.1.2
 """
 
 import json
@@ -81,19 +75,9 @@ def _rerun(name: str, after: datetime, reruns: Sequence[Any]) -> Any | None:
     return None
 
 
-def _read(name: str, run: int, readings: str, adr: str = "") -> bool:
+def _read(name: str, run: int, readings: str) -> bool:
     entry = rf"^- {re.escape(name)} run {run}: misread\s+[—-]+\s*\S"
-    if re.search(entry, readings, re.MULTILINE):
-        return True
-    # K's slip is never a misread; only the owner lets it ship, in an ADR heading
-    waived = (
-        rf"^- {re.escape(name)} run {run}: K's slip, waived by the owner\s+[—-]+\s*\S"
-    )
-    ruling = rf"^## .*[Ww]aives?\b.*\b{re.escape(name)} run {run}\b"
-    return bool(
-        re.search(waived, readings, re.MULTILINE)
-        and re.search(ruling, adr, re.MULTILINE)
-    )
+    return re.search(entry, readings, re.MULTILINE) is not None
 
 
 def refusals(
@@ -102,7 +86,6 @@ def refusals(
     changed_at: datetime,
     reruns: Sequence[Any] = (),
     readings: str = "",
-    adr: str = "",
 ) -> list[str]:
     """Every reason this eval run can't carry a release; empty means it can."""
     if result.get("partial"):
@@ -136,10 +119,9 @@ def refusals(
         if (again := _short(rerun)) is not None:
             found.append(f"{name} re-run {again}")
         found += [
-            f"{name} run {n} failed and is not logged as a misread with its reason,"
-            " nor waived by the owner in ADR.md"
+            f"{name} run {n} failed and is not logged as a misread with its reason"
             for n, run in enumerate(case["arms"]["with"], start=1)
-            if run["score"] < 1 and not _read(name, n, readings, adr)
+            if run["score"] < 1 and not _read(name, n, readings)
         ]
     delta = result["aggregates"].get("meanDelta")
     if delta is None:
@@ -217,10 +199,16 @@ def release(
     """Tag v<version> and publish one ZIP per skill; return refusals instead."""
     if not SEMVER.match(version):
         return [f"{version} is not a SemVer version (X.Y.Z)"]
-    notes = changelog_entry(
-        (root / "CHANGELOG.md").read_text(encoding="utf-8"), version
-    )
+    changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+    notes = changelog_entry(changelog, version)
     found = [] if notes else [f"CHANGELOG.md has no entry for {version}"]
+    dated = rf"^## \[{re.escape(version)}\] - \d{{4}}-\d{{2}}-\d{{2}}\s*$"
+    if notes and not re.search(dated, changelog, re.MULTILINE):
+        # the tag carries the file as it is: dated after, it ships undated
+        found.append(
+            f"CHANGELOG.md does not date {version}:"
+            f" write `## [{version}] - YYYY-MM-DD` before tagging"
+        )
     found += _repo(root, version, run)
     loaded = []
     for path in (results, *reruns):
@@ -238,7 +226,6 @@ def release(
         datetime.fromisoformat(changed),
         loaded[1:],
         readings,
-        adr.read_text(encoding="utf-8") if (adr := root / "ADR.md").is_file() else "",
     )
     if found or dry_run:
         return found

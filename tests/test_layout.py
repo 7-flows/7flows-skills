@@ -124,6 +124,7 @@ def test_stage_refuses_uncommitted_changes_to_what_is_graded(tmp_path: Path) -> 
 
 def test_stage_replaces_stale_content_and_keeps_earlier_results(tmp_path: Path) -> None:
     repo(tmp_path)
+    stage(tmp_path)  # the copy the results below were graded on
     old = tmp_path / STAGED / "skills" / "gone"
     old.mkdir(parents=True)
     run = tmp_path / STAGED / "evals" / "results" / "full" / "aggregate-result.json"
@@ -133,3 +134,44 @@ def test_stage_replaces_stale_content_and_keeps_earlier_results(tmp_path: Path) 
     assert not old.exists()
     # A re-run stages again; the full run it completes must survive that.
     assert run.read_text() == "{}"
+
+
+# A re-stage keeps results only for the content they graded: a newer stamp over
+# older results would certify what no run saw.
+def test_after_a_graded_change_stage_refuses_to_keep_older_results(
+    tmp_path: Path,
+) -> None:
+    repo(tmp_path)
+    staged = stage(tmp_path)
+    run = staged / "evals" / "results" / "full" / "aggregate-result.json"
+    run.parent.mkdir(parents=True)
+    run.write_text("{}")
+    stamp = (staged / STAMP).read_text()
+    (tmp_path / "evals" / "case" / "prompt.md").write_text("changed\n")
+    commit(tmp_path)
+    with pytest.raises(ValueError, match="graded another copy"):
+        stage(tmp_path)
+    assert run.read_text() == "{}" and (staged / STAMP).read_text() == stamp
+
+
+def test_results_without_a_stamp_are_not_kept(tmp_path: Path) -> None:
+    repo(tmp_path)
+    run = tmp_path / STAGED / "evals" / "results" / "full" / "aggregate-result.json"
+    run.parent.mkdir(parents=True)
+    run.write_text("{}")
+    with pytest.raises(ValueError, match="graded another copy"):
+        stage(tmp_path)
+
+
+def test_only_the_top_level_results_and_readings_stay_out_of_the_copy(
+    tmp_path: Path,
+) -> None:
+    repo(tmp_path)
+    for folder in ("readings", "results"):
+        (tmp_path / "evals" / "case" / folder).mkdir()
+        (tmp_path / "evals" / "case" / folder / "fixture.md").write_text("x\n")
+    git(tmp_path, "add", "-f", "-A")
+    git(tmp_path, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "c")
+    staged = stage(tmp_path)
+    assert (staged / "evals" / "case" / "readings" / "fixture.md").is_file()
+    assert (staged / "evals" / "case" / "results" / "fixture.md").is_file()

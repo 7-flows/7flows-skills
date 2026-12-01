@@ -348,41 +348,7 @@ def test_every_failed_run_must_be_read_as_a_misread_with_a_reason(
     readings: str,
 ) -> None:
     assert refusals(short_run(), CASES, CHANGED, [rerun()], readings) == [
-        "toile-quick run 2 failed and is not logged as a misread with its reason,"
-        " nor waived by the owner in ADR.md"
-    ]
-
-
-# A slip of K's is never a misread (C22's edge): only the owner can let it ship,
-# and the waiver lands in ADR.md, which the reading names.
-WAIVED = (
-    "- toile-quick run 2: K's slip, waived by the owner — asked two things in one run\n"
-)
-ADR = "## 2026-12-01 — Owner waives C22 for toile-quick run 2 in 0.1.2\nContext: …\n"
-
-
-def test_a_slip_the_owner_waived_in_the_adr_ships() -> None:
-    assert refusals(short_run(), CASES, CHANGED, [rerun()], WAIVED, ADR) == []
-
-
-@pytest.mark.parametrize(
-    "adr",
-    [
-        "",
-        "## 2026-12-01 — Owner waives C22 for swatch-fires run 1\n",
-        "## 2026-12-01 — toile-quick run 2 was a slip\n",
-    ],
-)
-def test_a_waiver_needs_the_owners_adr_entry_naming_the_case(adr: str) -> None:
-    assert refusals(short_run(), CASES, CHANGED, [rerun()], WAIVED, adr) == [
-        "toile-quick run 2 failed and is not logged as a misread with its reason,"
-        " nor waived by the owner in ADR.md"
-    ]
-
-
-def test_a_waived_slip_still_needs_a_perfect_rerun() -> None:
-    assert refusals(short_run(), CASES, CHANGED, [rerun(0.89)], WAIVED, ADR) == [
-        "toile-quick re-run scored 0.89, not 1.00"
+        "toile-quick run 2 failed and is not logged as a misread with its reason"
     ]
 
 
@@ -466,14 +432,13 @@ def test_a_staged_copy_that_is_not_head_refuses(
     ]
 
 
-def test_a_release_reads_the_owners_waiver_from_adr(tmp_path: Path) -> None:
+@pytest.mark.parametrize("heading", ["## [0.1.0] - unreleased", "## [0.1.0]"])
+def test_the_tagged_changelog_dates_the_release(tmp_path: Path, heading: str) -> None:
+    """the tag carries the CHANGELOG as it is: an undated entry would ship undated"""
     results = make_repo(tmp_path)
-    results.write_text(json.dumps(short_run()))
-    again = results.parent.parent / "rerun" / "aggregate-result.json"
-    again.parent.mkdir()
-    again.write_text(json.dumps(rerun()))
-    (tmp_path / "evals" / "readings").mkdir()
-    (tmp_path / "evals" / "readings" / "v0.1.0.md").write_text(WAIVED)
-    assert release(tmp_path, "0.1.0", results, Git(tmp_path), reruns=[again]) != []
-    (tmp_path / "ADR.md").write_text(ADR)
-    assert release(tmp_path, "0.1.0", results, Git(tmp_path), reruns=[again]) == []
+    log = tmp_path / "CHANGELOG.md"
+    log.write_text(log.read_text().replace("## [0.1.0] - 2026-10-12", heading))
+    assert release(tmp_path, "0.1.0", results, Git(tmp_path), dry_run=True) == [
+        "CHANGELOG.md does not date 0.1.0:"
+        " write `## [0.1.0] - YYYY-MM-DD` before tagging"
+    ]
