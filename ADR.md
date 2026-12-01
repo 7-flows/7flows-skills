@@ -2,6 +2,15 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — CI also runs the skills factory's gates
+Context: the 7flows marketplace sits under the skills factory (factory C26: each marketplace's
+gates in CI on push). The factory repo is private.
+Decision: ci.yml checks the factory out beside this repo with a read-only deploy key (secret
+FACTORY_DEPLOY_KEY, owner's go 2026-12-01) and runs `factory check 7flows-skills --skip
+freshness` (freshness reads a machine's installed skills). A fork's pull request has no
+secrets, so it runs our own gates only. Claude Code moves to 2.1.333, the factory's pin;
+Node 26 for the factory's Vercel-listing gate.
+
 ## 2026-12-01 — The plugin moves to plugins/7flows (house standard, factory C8, C23)
 Context: with `"source": "./"` an install copied the whole repo into the user's plugin cache:
 ledgers, 42 eval cases, tests, tooling. The skills factory's runtime-only gate fails on that,

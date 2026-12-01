@@ -1,5 +1,8 @@
 # The free gates on every push. Evals cost model calls, so they run at
 # release, on a maintainer's machine — `sevenflows release` reads their result.
+# The skills factory's gates (shared by every Bluewaves and 7 Flows marketplace)
+# come from its private repo, reached with a read-only deploy key; a pull request
+# from a fork gets no secrets, so it runs our own gates only.
 name: CI
 
 on:
@@ -10,13 +13,32 @@ on:
 permissions:
   contents: read
 
+env:
+  FACTORY: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+
 jobs:
   gates:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 7flows-skills
     steps:
       # Actions pinned by commit: a moved tag can't change what runs here.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          path: 7flows-skills
+      # The factory finds marketplaces beside itself, so both share one folder.
+      - if: env.FACTORY == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bluewaves-creations/skills-factory
+          path: skills-factory
+          ssh-key: ${{ secrets.FACTORY_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
       - run: uv sync --locked
       - name: Test
         run: uv run pytest
@@ -30,7 +52,10 @@ jobs:
         run: for s in plugins/7flows/skills/*/; do uv run agentskills validate "$s" || exit 1; done
       - name: Install Claude Code
         run: |
-          curl -fsSL https://claude.ai/install.sh | bash -s 2.1.296
+          curl -fsSL https://claude.ai/install.sh | bash -s 2.1.333
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Plugin
         run: claude plugin validate . --strict
+      - name: Factory
+        if: env.FACTORY == 'true'
+        run: uv run --project ../skills-factory factory check 7flows-skills --skip freshness
