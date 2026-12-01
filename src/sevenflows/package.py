@@ -9,6 +9,7 @@ import zipfile
 from pathlib import Path
 
 from sevenflows.build import MANIFEST, Manifest, check
+from sevenflows.layout import SKILLS
 
 # Left behind by Python and macOS, never part of a skill.
 SKIP = {"__pycache__", ".DS_Store"}
@@ -53,6 +54,6 @@ def package(root: Path, manifest: Manifest = MANIFEST) -> list[Path]:
     archives = []
     for skill in manifest:
         archive = dist / f"{skill}.zip"
-        _pack(root / "skills" / skill, archive)
+        _pack(root / SKILLS / skill, archive)
         archives.append(archive)
     return archives

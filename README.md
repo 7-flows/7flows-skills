@@ -65,9 +65,10 @@ only.
 ### Other agents
 
 The skills follow the [Agent Skills](https://agentskills.io) standard. An
-agent that reads `.agents/skills/` can use them: copy `skills/7flows` and
-`skills/7flows-test` into your project's `.agents/skills/`. We test on
-Claude Code, claude.ai and Pi; others may work.
+agent that reads `.agents/skills/` can use them: run
+`npx skills add 7-flows/skills`, or copy `plugins/7flows/skills/7flows` and
+`plugins/7flows/skills/7flows-test` into your project's `.agents/skills/`.
+We test on Claude Code, claude.ai and Pi; others may work.
 
 ## Your notes
 

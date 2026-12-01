@@ -2,6 +2,25 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — The plugin moves to plugins/7flows (house standard, factory C8, C23)
+Context: with `"source": "./"` an install copied the whole repo into the user's plugin cache:
+ledgers, 42 eval cases, tests, tooling. The skills factory's runtime-only gate fails on that,
+and every Bluewaves marketplace already ships `plugins/<plugin>/` only.
+Decision: `git mv` skills/ and plugin.json into plugins/7flows/ (history follows); the
+marketplace entry points there; the tooling reads paths from src/sevenflows/layout.py. Skill
+text, frontmatter (the six spec fields, dual licence line) and method are unchanged, so no
+behaviour moves. Three consequences:
+- `claude plugin eval` reads cases only inside the plugin root and refuses `--eval-dir ..`
+  and symlinked roots (tried 2026-12-01). `sevenflows stage` copies the plugin and evals/
+  into build/eval/7flows (ignored); evals run there. GRADED now watches plugins/.
+- Pi finds a top-level skills/ by convention only; package.json's `pi.skills` points it at
+  plugins/7flows/skills (docs.pi.dev packages). Proven: a local `pi install … -l` loads both.
+- plugin.json still says 0.1.0, so no installed user receives the move until the next
+  release bumps it, through `sevenflows release` as always.
+Rejected: evals inside plugins/7flows (they would ship to every user); a symlinked staging
+root (the runner will not read through it); keeping skills/ at the root with a second copy
+under plugins/ (two copies drift).
+
 ## 2026-12-01 — House .gitignore, adopted from the skills factory
 Context: the 7flows marketplace now sits under the skills factory, whose `gitignore` gate
 (factory C37) requires every marketplace to ignore OS and editor files, Python caches,

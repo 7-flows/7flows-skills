@@ -12,6 +12,8 @@ import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
+from sevenflows.layout import SKILLS
+
 # Each skill's share of the method, as paths under method/.
 MANIFEST: dict[str, list[str]] = {
     "7flows": ["k.md", "voice.md", "notes.md", "flows.md"],
@@ -94,19 +96,19 @@ def _expected(root: Path, manifest: Manifest) -> dict[Path, str]:
     licences = _licences(root)
     for skill, sources in manifest.items():
         for name, text in licences.items():
-            expected[root / "skills" / skill / name] = text
+            expected[root / SKILLS / skill / name] = text
         cores: dict[str, str] = {}
         for source in sources:
             text = (root / "method" / source).read_text(encoding="utf-8")
             if (core := _core(source, text)) is not None:
                 cores[source] = core
-            target = root / "skills" / skill / "references" / Path(source).name
+            target = root / SKILLS / skill / "references" / Path(source).name
             # references/ is flat, so two sources with one basename would
             # silently overwrite each other.
             if target in expected:
                 raise ValueError(f"{skill}: two sources would land on {target.name}")
             expected[target] = _header(source) + text
-        skill_md = root / "skills" / skill / "SKILL.md"
+        skill_md = root / SKILLS / skill / "SKILL.md"
         if skill_md.is_file():
             current = skill_md.read_text(encoding="utf-8")
             if REGION.search(current) or cores:
@@ -121,8 +123,8 @@ def _expected(root: Path, manifest: Manifest) -> dict[Path, str]:
 def _present(root: Path) -> set[Path]:
     # Every skill, not just the manifest's: one dropped from the manifest
     # must not keep shipping its old copies.
-    copies = [*(root / "skills").glob("*/references/*")]
-    copies += [p for name in LICENCES for p in (root / "skills").glob(f"*/{name}")]
+    copies = [*(root / SKILLS).glob("*/references/*")]
+    copies += [p for name in LICENCES for p in (root / SKILLS).glob(f"*/{name}")]
     return {p for p in copies if p.is_file()}
 
 

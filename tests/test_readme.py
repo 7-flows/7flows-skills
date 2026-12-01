@@ -2,12 +2,17 @@ import json
 import re
 from pathlib import Path
 
+from sevenflows.layout import PLUGIN_JSON, SKILLS
+
 ROOT = Path(__file__).parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 def _manifest(name: str) -> dict[str, object]:
-    data = json.loads((ROOT / ".claude-plugin" / name).read_text(encoding="utf-8"))
+    path = ROOT / (
+        PLUGIN_JSON if name == "plugin.json" else Path(".claude-plugin", name)
+    )
+    data = json.loads(path.read_text(encoding="utf-8"))
     assert isinstance(data, dict)
     return data
 
@@ -36,5 +41,5 @@ def test_pi_installs_this_repo_into_the_project() -> None:
 
 
 def test_the_zip_names_are_the_skill_folders() -> None:
-    skills = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
+    skills = sorted(p.name for p in (ROOT / SKILLS).iterdir() if p.is_dir())
     assert sorted(re.findall(r"`([\w-]+)\.zip`", README)) == skills

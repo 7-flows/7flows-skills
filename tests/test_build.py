@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from sevenflows.build import LICENCES, build, check
+from sevenflows.layout import SKILLS
 
 MANIFEST = {"7flows-test": ["test/toile.md"]}
 
@@ -10,7 +11,7 @@ MANIFEST = {"7flows-test": ["test/toile.md"]}
 def make_tree(root: Path) -> None:
     (root / "method" / "test").mkdir(parents=True)
     (root / "method" / "test" / "toile.md").write_text("# The Toile\n")
-    (root / "skills" / "7flows-test").mkdir(parents=True)
+    (root / SKILLS / "7flows-test").mkdir(parents=True)
     for name in LICENCES:
         (root / name).write_text(f"{name} text\n")
 
@@ -18,7 +19,7 @@ def make_tree(root: Path) -> None:
 def test_build_copies_method_files_into_the_skill(tmp_path: Path) -> None:
     make_tree(tmp_path)
     build(tmp_path, MANIFEST)
-    copied = tmp_path / "skills" / "7flows-test" / "references" / "toile.md"
+    copied = tmp_path / SKILLS / "7flows-test" / "references" / "toile.md"
     assert copied.read_text().endswith("# The Toile\n")
     assert "method/test/toile.md" in copied.read_text()
 
@@ -32,7 +33,7 @@ def test_check_is_clean_right_after_build(tmp_path: Path) -> None:
 def test_check_reports_a_copy_edited_by_hand(tmp_path: Path) -> None:
     make_tree(tmp_path)
     build(tmp_path, MANIFEST)
-    copied = tmp_path / "skills" / "7flows-test" / "references" / "toile.md"
+    copied = tmp_path / SKILLS / "7flows-test" / "references" / "toile.md"
     copied.write_text("edited in the wrong place\n")
     assert check(tmp_path, MANIFEST) == [copied]
 
@@ -42,13 +43,13 @@ def test_check_reports_a_source_change_not_yet_built(tmp_path: Path) -> None:
     build(tmp_path, MANIFEST)
     (tmp_path / "method" / "test" / "toile.md").write_text("# The Toile, recut\n")
     assert check(tmp_path, MANIFEST) == [
-        tmp_path / "skills" / "7flows-test" / "references" / "toile.md"
+        tmp_path / SKILLS / "7flows-test" / "references" / "toile.md"
     ]
 
 
 def test_check_reports_a_missing_copy(tmp_path: Path) -> None:
     make_tree(tmp_path)
-    skill = tmp_path / "skills" / "7flows-test"
+    skill = tmp_path / SKILLS / "7flows-test"
     assert check(tmp_path, MANIFEST) == [
         skill / "LICENSE",
         skill / "LICENSE-METHOD",
@@ -58,7 +59,7 @@ def test_check_reports_a_missing_copy(tmp_path: Path) -> None:
 
 def test_build_removes_references_no_longer_in_the_manifest(tmp_path: Path) -> None:
     make_tree(tmp_path)
-    stale = tmp_path / "skills" / "7flows-test" / "references" / "old.md"
+    stale = tmp_path / SKILLS / "7flows-test" / "references" / "old.md"
     stale.parent.mkdir()
     stale.write_text("left over\n")
     assert stale in check(tmp_path, MANIFEST)
@@ -78,7 +79,7 @@ def test_check_reports_references_of_a_skill_left_out_of_the_manifest(
     tmp_path: Path,
 ) -> None:
     make_tree(tmp_path)
-    orphan = tmp_path / "skills" / "7flows-old" / "references" / "toile.md"
+    orphan = tmp_path / SKILLS / "7flows-old" / "references" / "toile.md"
     orphan.parent.mkdir(parents=True)
     orphan.write_text("left over\n")
     build(tmp_path, MANIFEST)
@@ -97,7 +98,7 @@ HEAD = "---\nname: 7flows-test\ndescription: Test a belief.\n---\n\n# Test\n\nRu
 def make_cored_tree(root: Path, source: str = CORED) -> Path:
     make_tree(root)
     (root / "method" / "test" / "toile.md").write_text(source)
-    skill_md = root / "skills" / "7flows-test" / "SKILL.md"
+    skill_md = root / SKILLS / "7flows-test" / "SKILL.md"
     skill_md.write_text(HEAD)
     return skill_md
 
@@ -167,7 +168,7 @@ def test_a_region_whose_source_left_the_manifest_is_removed(tmp_path: Path) -> N
     skill_md = make_cored_tree(tmp_path)
     build(tmp_path, MANIFEST)
     (tmp_path / "method" / "test" / "toile.md").write_text("# The Toile\n")
-    copy = tmp_path / "skills" / "7flows-test" / "references" / "toile.md"
+    copy = tmp_path / SKILLS / "7flows-test" / "references" / "toile.md"
     assert check(tmp_path, MANIFEST) == [copy, skill_md]
     build(tmp_path, MANIFEST)
     assert skill_md.read_text() == HEAD
@@ -209,7 +210,7 @@ def test_a_duplicated_region_is_built_once(tmp_path: Path) -> None:
 def test_build_puts_both_licence_texts_in_every_skill(tmp_path: Path) -> None:
     make_tree(tmp_path)
     build(tmp_path, MANIFEST)
-    skill = tmp_path / "skills" / "7flows-test"
+    skill = tmp_path / SKILLS / "7flows-test"
     assert (skill / "LICENSE").read_text() == "LICENSE text\n"
     assert (skill / "LICENSE-METHOD").read_text() == "LICENSE-METHOD text\n"
 
@@ -219,7 +220,7 @@ def test_check_reports_a_licence_text_changed_at_the_root(tmp_path: Path) -> Non
     build(tmp_path, MANIFEST)
     (tmp_path / "LICENSE-METHOD").write_text("a newer text\n")
     assert check(tmp_path, MANIFEST) == [
-        tmp_path / "skills" / "7flows-test" / "LICENSE-METHOD"
+        tmp_path / SKILLS / "7flows-test" / "LICENSE-METHOD"
     ]
 
 
@@ -233,5 +234,5 @@ def test_a_missing_root_licence_is_refused(tmp_path: Path) -> None:
 def test_every_copied_reference_names_the_method_licence(tmp_path: Path) -> None:
     make_tree(tmp_path)
     build(tmp_path, MANIFEST)
-    copied = tmp_path / "skills" / "7flows-test" / "references" / "toile.md"
+    copied = tmp_path / SKILLS / "7flows-test" / "references" / "toile.md"
     assert "CC BY-SA 4.0" in copied.read_text().splitlines()[0]

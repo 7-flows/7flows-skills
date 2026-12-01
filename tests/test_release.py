@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 
 from sevenflows.build import LICENCES, MANIFEST, build
+from sevenflows.layout import PLUGIN_JSON, SKILLS
 from sevenflows.release import (
     changelog_entry,
     eval_cases,
@@ -175,16 +176,14 @@ def make_repo(root: Path, version: str = "0.1.0") -> Path:
     for name in LICENCES:
         (root / name).write_text(f"{name} text\n")
     for skill, sources in MANIFEST.items():
-        (root / "skills" / skill).mkdir(parents=True)
-        (root / "skills" / skill / "SKILL.md").write_text(f"---\nname: {skill}\n---\n")
+        (root / SKILLS / skill).mkdir(parents=True)
+        (root / SKILLS / skill / "SKILL.md").write_text(f"---\nname: {skill}\n---\n")
         for source in sources:
             (root / "method" / source).parent.mkdir(parents=True, exist_ok=True)
             (root / "method" / source).write_text("# Source\n")
     build(root)
-    (root / ".claude-plugin").mkdir()
-    (root / ".claude-plugin" / "plugin.json").write_text(
-        json.dumps({"name": "7flows", "version": version})
-    )
+    (root / PLUGIN_JSON).parent.mkdir(parents=True)
+    (root / PLUGIN_JSON).write_text(json.dumps({"name": "7flows", "version": version}))
     (root / "CHANGELOG.md").write_text(CHANGELOG)
     for name in CASES:
         (root / "evals" / name).mkdir(parents=True)

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from sevenflows.build import build, check
+from sevenflows.layout import stage
 from sevenflows.lint import lint
 from sevenflows.package import package
 from sevenflows.release import release
@@ -18,6 +19,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     commands.add_parser("lint", help="check every skill's frontmatter")
     commands.add_parser("package", help="write one ZIP per skill into dist/")
+    commands.add_parser(
+        "stage",
+        help="copy the plugin and evals/ into one root for `claude plugin eval`",
+    )
     release_cmd = commands.add_parser(
         "release", help="tag and publish a version, only on a full green eval run"
     )
@@ -58,6 +63,10 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         for archive in archives:
             print(archive.relative_to(root))
+        return 0
+
+    if args.command == "stage":
+        print(stage(root).relative_to(root))
         return 0
 
     if args.command == "release":

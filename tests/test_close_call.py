@@ -5,12 +5,10 @@ from types import ModuleType
 
 import pytest
 
+from sevenflows.layout import SKILLS
+
 SCRIPT = (
-    Path(__file__).parent.parent
-    / "skills"
-    / "7flows-test"
-    / "scripts"
-    / "close_call.py"
+    Path(__file__).parent.parent / SKILLS / "7flows-test" / "scripts" / "close_call.py"
 )
 
 

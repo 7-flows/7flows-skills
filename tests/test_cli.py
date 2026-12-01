@@ -6,13 +6,14 @@ import pytest
 from sevenflows import cli
 from sevenflows.build import LICENCES, MANIFEST, build
 from sevenflows.cli import main
+from sevenflows.layout import SKILLS
 from sevenflows.lint import LICENCE_LINE
 
 
 def make_repo(root: Path) -> None:
     for skill, sources in MANIFEST.items():
-        (root / "skills" / skill).mkdir(parents=True)
-        (root / "skills" / skill / "SKILL.md").write_text(
+        (root / SKILLS / skill).mkdir(parents=True)
+        (root / SKILLS / skill / "SKILL.md").write_text(
             f"---\nname: {skill}\ndescription: Test a belief.\n"
             f"license: {LICENCE_LINE}\n---\n\nBody.\n"
         )
@@ -57,7 +58,7 @@ def test_lint_exits_1_on_a_finding(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     make_repo(tmp_path)
-    (tmp_path / "skills" / "7flows-test" / "SKILL.md").write_text("No frontmatter.\n")
+    (tmp_path / SKILLS / "7flows-test" / "SKILL.md").write_text("No frontmatter.\n")
     monkeypatch.chdir(tmp_path)
     assert main(["lint"]) == 1
 

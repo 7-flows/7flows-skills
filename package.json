@@ -1,0 +1,10 @@
+{
+  "name": "7flows-skills",
+  "private": true,
+  "description": "The 7 Flows method as Agent Skills. Pi reads the skills from the plugin folder.",
+  "license": "Apache-2.0 AND CC-BY-SA-4.0",
+  "keywords": ["pi-package"],
+  "pi": {
+    "skills": ["./plugins/7flows/skills"]
+  }
+}

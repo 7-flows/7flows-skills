@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from sevenflows.layout import SKILLS
 from sevenflows.lint import LICENCE_LINE, banned_words, lint, lint_licence, lint_skill
 
 VALID = "name: 7flows-test\ndescription: Test a belief before you build on it.\n"
@@ -9,7 +10,7 @@ VALID = "name: 7flows-test\ndescription: Test a belief before you build on it.\n
 
 def write_skill(root: Path, frontmatter: str, folder: str = "7flows-test") -> Path:
     skill = root / folder
-    skill.mkdir()
+    skill.mkdir(parents=True)
     (skill / "SKILL.md").write_text(f"---\n{frontmatter}---\n\nBody.\n")
     return skill
 
@@ -62,7 +63,7 @@ def test_malformed_names_fail(tmp_path: Path, name: str) -> None:
 
 def test_missing_frontmatter_fails(tmp_path: Path) -> None:
     skill = tmp_path / "7flows-test"
-    skill.mkdir()
+    skill.mkdir(parents=True)
     (skill / "SKILL.md").write_text("# No frontmatter\n")
     assert lint_skill(skill) == ["7flows-test: SKILL.md has no frontmatter"]
 
@@ -83,13 +84,13 @@ def test_malformed_yaml_is_a_finding_not_a_crash(tmp_path: Path) -> None:
 
 
 def test_a_skill_folder_without_skill_md_is_a_finding(tmp_path: Path) -> None:
-    (tmp_path / "7flows-test").mkdir()
+    (tmp_path / "7flows-test").mkdir(parents=True)
     assert lint_skill(tmp_path / "7flows-test") == ["7flows-test: SKILL.md is missing"]
 
 
 def test_windows_line_endings_still_read_the_frontmatter(tmp_path: Path) -> None:
     skill = tmp_path / "7flows-test"
-    skill.mkdir()
+    skill.mkdir(parents=True)
     crlf = f"---\n{VALID}---\n\nBody.\n".replace("\n", "\r\n")
     (skill / "SKILL.md").write_bytes(crlf.encode())
     assert lint_skill(skill) == []
@@ -103,11 +104,11 @@ VOICE = (
 
 
 def make_words_repo(root: Path, voice: str | None = VOICE) -> None:
-    (root / "method").mkdir()
+    (root / "method").mkdir(parents=True)
     if voice is not None:
         (root / "method" / "voice.md").write_text(voice)
-    (root / "skills").mkdir()
-    write_skill(root / "skills", VALID + f"license: {LICENCE_LINE}\n")
+    (root / SKILLS).mkdir(parents=True)
+    write_skill(root / SKILLS, VALID + f"license: {LICENCE_LINE}\n")
 
 
 def test_banned_words_come_from_the_voice_table(tmp_path: Path) -> None:
@@ -142,17 +143,19 @@ def test_inflections_and_case_are_caught_but_not_words_inside_words(
 
 def test_a_banned_word_in_a_skill_is_a_finding(tmp_path: Path) -> None:
     make_words_repo(tmp_path)
-    skill_md = tmp_path / "skills" / "7flows-test" / "SKILL.md"
+    skill_md = tmp_path / SKILLS / "7flows-test" / "SKILL.md"
     skill_md.write_text(skill_md.read_text() + "Leverage it.\n")
-    assert lint(tmp_path) == ["skills/7flows-test/SKILL.md:8: banned word 'leverage'"]
+    assert lint(tmp_path) == [
+        "plugins/7flows/skills/7flows-test/SKILL.md:8: banned word 'leverage'"
+    ]
 
 
 def test_the_list_itself_its_copies_and_its_built_region_are_exempt(
     tmp_path: Path,
 ) -> None:
     make_words_repo(tmp_path)
-    skill = tmp_path / "skills" / "7flows-test"
-    (skill / "references").mkdir()
+    skill = tmp_path / SKILLS / "7flows-test"
+    (skill / "references").mkdir(parents=True)
     (skill / "references" / "voice.md").write_text(VOICE)
     (skill / "SKILL.md").write_text(
         (skill / "SKILL.md").read_text()
@@ -162,7 +165,7 @@ def test_the_list_itself_its_copies_and_its_built_region_are_exempt(
     )
     line = (skill / "SKILL.md").read_text().splitlines().index("Never align.") + 1
     assert lint(tmp_path) == [
-        f"skills/7flows-test/SKILL.md:{line}: banned word 'align'"
+        f"plugins/7flows/skills/7flows-test/SKILL.md:{line}: banned word 'align'"
     ]
 
 
@@ -220,5 +223,5 @@ def test_a_licence_line_missing_either_licence_fails(
 
 def test_lint_runs_the_licence_rule_on_every_skill(tmp_path: Path) -> None:
     make_words_repo(tmp_path)
-    write_skill(tmp_path / "skills", "name: 7flows\ndescription: K.\n", "7flows")
+    write_skill(tmp_path / SKILLS, "name: 7flows\ndescription: K.\n", "7flows")
     assert lint(tmp_path) == ["7flows: license must name Apache-2.0 and CC BY-SA 4.0"]

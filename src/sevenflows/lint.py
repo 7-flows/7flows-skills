@@ -6,6 +6,8 @@ from pathlib import Path
 
 import yaml
 
+from sevenflows.layout import SKILLS
+
 SPEC_FIELDS = {
     "name",
     "description",
@@ -122,7 +124,7 @@ def _voice(root: Path) -> list[str]:
     if not banned:
         return [f"{VOICE} lists no banned words"]
     texts = sorted((root / "method").rglob("*.md")) + sorted(
-        (root / "skills").rglob("*.md")
+        (root / SKILLS).rglob("*.md")
     )
     return [
         finding
@@ -135,7 +137,7 @@ def _voice(root: Path) -> list[str]:
 def lint(root: Path) -> list[str]:
     return [
         finding
-        for skill in sorted((root / "skills").iterdir())
+        for skill in sorted((root / SKILLS).iterdir())
         if skill.is_dir()
         for finding in lint_skill(skill) + lint_licence(skill)
     ] + _voice(root)

@@ -56,7 +56,7 @@ Green means exit 0, evidence pasted. All gates, end of every task.
 - Lint: `uv run ruff check && uv run ruff format --check`
 - Types: `uv run mypy`
 - Skills: `uv run sevenflows build --check && uv run sevenflows lint`
-- Spec: `for s in skills/*/; do uv run agentskills validate "$s" || exit 1; done`
+- Spec: `for s in plugins/7flows/skills/*/; do uv run agentskills validate "$s" || exit 1; done`
 - Plugin: `claude plugin validate . --strict`
 
 ## Flow

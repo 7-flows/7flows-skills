@@ -27,7 +27,7 @@ jobs:
       - name: Skills
         run: uv run sevenflows build --check && uv run sevenflows lint
       - name: Spec
-        run: for s in skills/*/; do uv run agentskills validate "$s" || exit 1; done
+        run: for s in plugins/7flows/skills/*/; do uv run agentskills validate "$s" || exit 1; done
       - name: Install Claude Code
         run: |
           curl -fsSL https://claude.ai/install.sh | bash -s 2.1.296

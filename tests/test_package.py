@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from sevenflows.build import LICENCES, build
+from sevenflows.layout import SKILLS
 from sevenflows.package import package
 
 MANIFEST = {"7flows-test": ["test/toile.md"], "7flows": ["k.md"]}
@@ -14,8 +15,8 @@ def make_repo(root: Path) -> None:
     for name in LICENCES:
         (root / name).write_text(f"{name} text\n")
     for skill, sources in MANIFEST.items():
-        (root / "skills" / skill).mkdir(parents=True)
-        (root / "skills" / skill / "SKILL.md").write_text(f"---\nname: {skill}\n---\n")
+        (root / SKILLS / skill).mkdir(parents=True)
+        (root / SKILLS / skill / "SKILL.md").write_text(f"---\nname: {skill}\n---\n")
         for source in sources:
             (root / "method" / source).parent.mkdir(parents=True, exist_ok=True)
             (root / "method" / source).write_text("# Source\n")
@@ -50,7 +51,7 @@ def test_every_zip_carries_both_licence_texts(tmp_path: Path) -> None:
 
 def test_the_skill_files_are_all_there_and_caches_are_left_out(tmp_path: Path) -> None:
     make_repo(tmp_path)
-    skill = tmp_path / "skills" / "7flows-test"
+    skill = tmp_path / SKILLS / "7flows-test"
     (skill / "scripts" / "__pycache__").mkdir(parents=True)
     (skill / "scripts" / "close_call.py").write_text("print()\n")
     (skill / "scripts" / "__pycache__" / "close_call.pyc").write_bytes(b"\0")
@@ -82,7 +83,7 @@ def test_stale_copies_are_never_packed(tmp_path: Path) -> None:
 
 def test_entries_are_plain_files_with_their_modes(tmp_path: Path) -> None:
     make_repo(tmp_path)
-    script = tmp_path / "skills" / "7flows-test" / "run.py"
+    script = tmp_path / SKILLS / "7flows-test" / "run.py"
     script.write_text("print()\n")
     script.chmod(0o755)
     package(tmp_path, MANIFEST)

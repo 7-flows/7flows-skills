@@ -4,10 +4,11 @@ Adapts at every batch boundary. The spec never moves.
 Goal: slice 1 — a founder installs 7 Flows and runs the Test flow with K on
 Claude Code, claude.ai and Pi (C1–C26).
 Architecture: the method is written once under `method/` (CC BY-SA); a build
-step copies each skill's share into `skills/<name>/references/` (and
+step copies each skill's share into `plugins/7flows/skills/<name>/references/` (and
 inlines its core into SKILL.md), so every skill folder stands alone (claude.ai copies only the
-skill's own folder). The repo is both the marketplace and the one plugin,
-`7flows`. Evals run locally at release; CI runs the free gates.
+skill's own folder). The repo is the marketplace; its one plugin, `7flows`, is
+plugins/7flows, the only folder an install copies. Evals stay at the root and
+run locally at release on a staged copy; CI runs the free gates.
 Constraints: skill frontmatter = the six spec fields, description ≤ 200
 chars · plugin name `7flows`, skills `7flows` (K) and `7flows-test` ·
 no top-level `bin/`, no hooks or agents · close-call rule = Wilson 90%.
@@ -20,22 +21,29 @@ Files:
 - method/test/toile.md — the Toile: ten fields, rules, quick Toile
 - method/test/swatch.md — the Swatch: seven fields, rules
 - method/test/close-calls.md — reading a result against the pass line
-- skills/7flows/SKILL.md — K: intake, routing, notes (hand-written)
-- skills/7flows-test/SKILL.md — Test flow: pick and run a piece (hand-written)
-- skills/*/references/, skills/*/LICENSE* — generated, committed
-- skills/7flows-test/scripts/close_call.py — Wilson 90% verdict and test
+- plugins/7flows/skills/7flows/SKILL.md — K: intake, routing, notes (hand-written)
+- plugins/7flows/skills/7flows-test/SKILL.md — Test flow: pick and run a piece (hand-written)
+- plugins/7flows/skills/*/{references/,LICENSE*} — generated, committed
+- plugins/7flows/skills/7flows-test/scripts/close_call.py — Wilson 90% verdict and test
   size (stdlib, PEP 723); written here, not generated — it ships in the
   skill folder
 - src/sevenflows/build.py — method/ → skills/ copy; `--check` fails on drift
 - src/sevenflows/lint.py — frontmatter rules and banned words
 - src/sevenflows/package.py — one ZIP per skill into dist/
-- src/sevenflows/cli.py — `sevenflows build|lint|package` entry point
-- .claude-plugin/plugin.json, .claude-plugin/marketplace.json
+- src/sevenflows/layout.py — where the plugin sits; `stage` copies it and evals/ into
+  build/eval/7flows for `claude plugin eval` (cases must sit inside the plugin root)
+- package.json — `pi.skills` points Pi at plugins/7flows/skills
+- src/sevenflows/cli.py — `sevenflows build|lint|package|stage|release` entry point
+- plugins/7flows/.claude-plugin/plugin.json, .claude-plugin/marketplace.json (root)
 - evals/<case>/prompt.md, case.yaml, graders/*.md — behaviour cases
 - LICENSE (Apache-2.0), LICENSE-METHOD (CC BY-SA 4.0), README.md, CHANGELOG.md
 - .github/workflows/ci.yml — free gates on push
 
 ## State
+2026-12-01 — packaging to the house standard (skills factory batch 4.1, ADR):
+the plugin is plugins/7flows, evals run on `sevenflows stage`'s copy, Pi
+reads package.json. No skill or method text changed; still 0.1.0 until the
+next release. The release flow below is unchanged otherwise.
 2026-10-11 — batch 3 reviewed and closed (3.1–3.3). Owner added C25
 (size the test at the pass line) and C26 (every trade served as fully as
 the web — "just as important"); seated as batch 4a, before release.
@@ -156,6 +164,8 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
 - history_file cases: record a real `claude -p --plugin-dir` walk, then
   keep only user/assistant rows and replace machine paths — the raw
   transcript carries the home path and the system prompt (public repo).
+- Evals since 2026-12-01: `claude plugin eval "$(uv run sevenflows stage)" …`
+  (the runner refuses `--eval-dir ..` and symlinked roots, so stage copies).
 - Plugin version unchanged → `plugin update` keeps the old cache; a fresh
   check needs uninstall + install (bump the version at release).
 

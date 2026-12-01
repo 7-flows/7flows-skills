@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin now lives in `plugins/7flows/`: an install copies only the two
+  skills, never the evals, tests or working notes. Pi reads the same skills
+  through `package.json`; the install commands are unchanged.
+
 ## [0.1.0] - 2026-10-12
 
 ### Added

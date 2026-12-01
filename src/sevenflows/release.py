@@ -20,6 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from sevenflows.layout import PLUGIN_JSON
 from sevenflows.package import package
 
 Runner = Callable[[Sequence[str]], str]
@@ -28,7 +29,7 @@ RUNS = 3
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 # A change here after the run started means the run graded something else.
 # The readings are written after the run, about the run: never a change.
-GRADED = ["skills", "evals", "method", ".claude-plugin", ":(exclude)evals/readings"]
+GRADED = ["plugins", "evals", "method", ".claude-plugin", ":(exclude)evals/readings"]
 
 
 def _run(command: Sequence[str]) -> str:
@@ -161,7 +162,7 @@ def _repo(root: Path, version: str, run: Runner) -> list[str]:
         found.append(f"releases leave from main, not {branch}")
     elif run(["git", "rev-parse", "HEAD"]) != run(["git", "rev-parse", "origin/main"]):
         found.append("main is not pushed to origin")
-    plugin = json.loads((root / ".claude-plugin" / "plugin.json").read_text())
+    plugin = json.loads((root / PLUGIN_JSON).read_text())
     if plugin["version"] != version:
         found.append(f"plugin.json says {plugin['version']}, not {version}")
     return found
