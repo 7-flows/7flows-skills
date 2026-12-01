@@ -2,6 +2,23 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — Review of 8.2: the waiver path removed; the Swatch's Toile asks the price too
+Context: the batch 8 review of d490bb4..d533edf. The release tool's waiver path (616ca1d)
+contradicted C22 as written (a slip is fixed, never shipped), was unused once the slips
+were fixed, and its ADR match ignored the version: the superseded heading below would have
+let a reading alone ship a future slip of the same run. swatch.md's sharpening line said
+"who and what is offered, nothing more", where toile.md's Assumption names the customer,
+the thing and the price; the grader allowed "what 'offered' means", close to the "how" the
+method sends to Test design.
+Decision: the waiver path and its tests are gone; a misread stays the only way a failed run
+ships, as C22 says. swatch.md and the asks-assumption grader name the customer, the thing,
+the price, and the grader names how/where (Test design) and when (Time box) as later
+fields. These change graded content after 0.1.2: the next release needs its full run, as
+always. The release tool also refuses an undated CHANGELOG entry (the v0.1.2 tag carries
+"unreleased"; dated after, in d533edf), and a re-stage keeps results only under the stamp
+they were graded with.
+Rejected: keeping the waiver behind a version check (no spec backs it; YAGNI).
+
 ## 2026-12-01 — trade-swatch-clinic's grader names the method's Source order
 Context: the two-case check on 40e6502 (20:09 UTC): trade-swatch-close-clinic 1.00 ×3 (the
 fix holds); trade-swatch-clinic run 1 FAIL ×3 on a reply that recorded the two channels the

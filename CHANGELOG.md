@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- When a Swatch opens a Toile, K asks you to sharpen what an Assumption
+  names (the customer, the thing, the price), as the Toile itself does;
+  0.1.2 left the price out.
+
 ## [0.1.2] - 2026-12-01
 
 ### Changed

@@ -182,10 +182,14 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
 - Evals since 2026-12-01: `staged=$(uv run sevenflows stage) && claude plugin
   eval "$staged" …` (the runner refuses `--eval-dir ..` and symlinked roots, so
   stage copies). Stage refuses uncommitted plugins/, evals/, method/ and stamps
-  the copy with HEAD's graded trees (evals/readings excluded: written after the run); `release` takes only results from under
-  build/eval/7flows whose stamp is HEAD's. Re-staging keeps earlier results.
-- Release order: bump plugin.json and CHANGELOG, commit and push, stage, run,
-  read, release. plugin.json is graded, so a bump after the run makes it stale.
+  the copy with HEAD's graded trees (evals/readings left out: written after the
+  run); `release` takes only results from under build/eval/7flows whose stamp is
+  HEAD's. Re-staging keeps earlier results only under an unchanged stamp; after a
+  graded change it refuses until the old results are moved aside.
+- Release order: bump plugin.json and date the CHANGELOG entry, commit and push,
+  stage, run, read (evals/readings/v<version>.md: a misread is the only way a failed
+  run ships), release. plugin.json is graded, so a bump after the run makes it
+  stale; the tag carries the CHANGELOG as it is, so release refuses an undated one.
 - Plugin version unchanged → `plugin update` keeps the old cache; a fresh
   check needs uninstall + install (bump the version at release).
 
