@@ -28,6 +28,13 @@ Choose a scope when asked. From your shell instead:
 claude plugin install 7flows --marketplace 7-flows/skills
 ```
 
+To take a new release, refresh the marketplace, then update:
+
+```bash
+claude plugin marketplace update 7flows
+claude plugin update 7flows@7flows
+```
+
 ### claude.ai — from the marketplace
 
 Plugins come with every paid plan (Pro, Max, Team, Enterprise).
