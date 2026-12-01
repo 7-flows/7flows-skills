@@ -80,5 +80,6 @@ and nothing more: how the offer is made and when belong to Test design
 and Time box, a number in it ("a quarter") to the Pass line, and nothing
 past the Assumption is asked, filled or given as an example yet. When it
 changes an assumption, write the new words where the old ones were
-recorded and name the file under Action. Then set the Swatch `status: closed` and the date.
+recorded and name the file under Action. Then set the Swatch
+`status: closed` and the date.
 <!-- /core -->

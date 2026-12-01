@@ -57,8 +57,15 @@ check. Nine other cases fell short once each (judge or one-off slips).
 perfect; route-idea 1 of 3 on Sonnet 5.5 (skill unfired). Owner: the
 skills require a frontier model (ADR). Version 0.1.2: 0.1.1 was bumped on
 main before these fixes.
-NEXT: owner runs the full release run with `--model claude-opus-5-5`
-(judge Sonnet); read, re-run, log readings; release 0.1.2.
+2026-12-01 — 0.1.2 released (v0.1.2, the first tag): two Opus full runs read
+under C22, K's two Swatch slips fixed in the method, the last run 41/42 with
+one misread, its re-run 1.00 ×3 (evals/readings/v0.1.2.md). The factory proved
+a 0.1.0 install updates to it (C24). The batch 8 review then fixed the release
+tool (no waiver path, dated CHANGELOG, re-stage keeps only results of its own
+stamp) and the Swatch's Toile sharpening (customer, thing, price): graded
+content under [Unreleased].
+NEXT: the next release bumps to 0.1.3, moves build/eval/7flows/evals/results
+aside, stages, and takes a full Opus run before it ships.
 2026-10-11 — batch 3 reviewed and closed (3.1–3.3). Owner added C25
 (size the test at the pass line) and C26 (every trade served as fully as
 the web — "just as important"); seated as batch 4a, before release.

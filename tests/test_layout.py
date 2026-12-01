@@ -175,3 +175,19 @@ def test_only_the_top_level_results_and_readings_stay_out_of_the_copy(
     staged = stage(tmp_path)
     assert (staged / "evals" / "case" / "readings" / "fixture.md").is_file()
     assert (staged / "evals" / "case" / "results" / "fixture.md").is_file()
+
+
+def test_a_c22_rerun_stages_again_after_the_reading_and_keeps_the_full_run(
+    tmp_path: Path,
+) -> None:
+    repo(tmp_path)
+    staged = stage(tmp_path)
+    run = staged / "evals" / "results" / "full" / "aggregate-result.json"
+    run.parent.mkdir(parents=True)
+    run.write_text("{}")
+    (tmp_path / "evals" / "readings").mkdir()
+    reading = tmp_path / "evals" / "readings" / "v0.1.0.md"
+    reading.write_text("- case run 2: misread — x\n")
+    commit(tmp_path)
+    stage(tmp_path)
+    assert run.read_text() == "{}"
