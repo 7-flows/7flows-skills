@@ -21,7 +21,10 @@ text, frontmatter (the six spec fields, dual licence line) and method are unchan
 behaviour moves. Three consequences:
 - `claude plugin eval` reads cases only inside the plugin root and refuses `--eval-dir ..`
   and symlinked roots (tried 2026-12-01). `sevenflows stage` copies the plugin and evals/
-  into build/eval/7flows (ignored); evals run there. GRADED now watches plugins/.
+  into build/eval/7flows (ignored); evals run there. GRADED now watches plugins/. Stage
+  refuses uncommitted graded files and stamps the copy with HEAD's trees; `release` refuses a
+  run not made on a staged copy of HEAD (review 2026-12-01: a stale or dirty copy could
+  otherwise carry a release). Re-staging keeps earlier results, which a re-run needs.
 - Pi finds a top-level skills/ by convention only; package.json's `pi.skills` points it at
   plugins/7flows/skills (docs.pi.dev packages). Proven: a local `pi install … -l` loads both.
 - plugin.json still says 0.1.0, so no installed user receives the move until the next

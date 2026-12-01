@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sevenflows.layout import PLUGIN_JSON
+from sevenflows.layout import PLUGIN_JSON, STAGED, STAMP, stamp_command
 from sevenflows.package import package
 
 Runner = Callable[[Sequence[str]], str]
@@ -168,6 +168,26 @@ def _repo(root: Path, version: str, run: Runner) -> list[str]:
     return found
 
 
+def _staged(root: Path, runs: Sequence[Path], run: Runner) -> list[str]:
+    """A run counts only on `sevenflows stage`'s copy, and that copy must be HEAD."""
+    staged = (root / STAGED).resolve()
+    found = [
+        f"{path} was not run on `sevenflows stage`'s copy ({STAGED})"
+        for path in runs
+        if not path.resolve().is_relative_to(staged)
+    ]
+    if found:
+        return found
+    stamp = staged / STAMP
+    head = run(stamp_command()).strip()
+    if not stamp.is_file() or stamp.read_text(encoding="utf-8").strip() != head:
+        found.append(
+            "the staged copy is not HEAD's plugins, evals and method:"
+            " stage again and re-run"
+        )
+    return found
+
+
 def release(
     root: Path,
     version: str,
@@ -190,6 +210,7 @@ def release(
             loaded.append(json.loads(path.read_text(encoding="utf-8")))
         except OSError, ValueError:
             return [*found, f"cannot read the eval results at {path}"]
+    found += _staged(root, (results, *reruns), run)
     log = root / "evals" / "readings" / f"v{version}.md"
     readings = log.read_text(encoding="utf-8") if log.is_file() else ""
     changed = run(["git", "log", "-1", "--format=%cI", "--", *GRADED]).strip()

@@ -116,7 +116,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
 - Gate hygiene: never pipe a gate through tail without pipefail — a red
   ruff hid behind exit 0 once (amended before push).
 - 3.1 done (C17 ticked): `--tag toile` exit 0, eight cases 1.00 with the
-  plugin, $6.33. The close-call script lives in skills/7flows-test/scripts/
+  plugin, $6.33. The close-call script lives in the skill's scripts/ (now plugins/7flows/skills/7flows-test/scripts/)
   (not src/ as planned): claude.ai and Pi get only the skill folder; tests
   load it by path, mypy covers it. Toile evals now pass `--allow-tools
   Write Edit Bash`. Two attempts on one failure: K offered a sharper test
@@ -164,8 +164,13 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
 - history_file cases: record a real `claude -p --plugin-dir` walk, then
   keep only user/assistant rows and replace machine paths — the raw
   transcript carries the home path and the system prompt (public repo).
-- Evals since 2026-12-01: `claude plugin eval "$(uv run sevenflows stage)" …`
-  (the runner refuses `--eval-dir ..` and symlinked roots, so stage copies).
+- Evals since 2026-12-01: `staged=$(uv run sevenflows stage) && claude plugin
+  eval "$staged" …` (the runner refuses `--eval-dir ..` and symlinked roots, so
+  stage copies). Stage refuses uncommitted plugins/, evals/, method/ and stamps
+  the copy with HEAD's trees; `release` takes only results from under
+  build/eval/7flows whose stamp is HEAD's. Re-staging keeps earlier results.
+- Release order: bump plugin.json and CHANGELOG, commit and push, stage, run,
+  read, release. plugin.json is graded, so a bump after the run makes it stale.
 - Plugin version unchanged → `plugin update` keeps the old cache; a fresh
   check needs uninstall + install (bump the version at release).
 

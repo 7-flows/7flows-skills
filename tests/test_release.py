@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from sevenflows.build import LICENCES, MANIFEST, build
-from sevenflows.layout import PLUGIN_JSON, SKILLS
+from sevenflows.layout import PLUGIN_JSON, SKILLS, STAGED, STAMP
 from sevenflows.release import (
     changelog_entry,
     eval_cases,
@@ -188,7 +188,11 @@ def make_repo(root: Path, version: str = "0.1.0") -> Path:
     for name in CASES:
         (root / "evals" / name).mkdir(parents=True)
         (root / "evals" / name / "prompt.md").write_text("")
-    results = root / "results.json"
+    # The run graded `sevenflows stage`'s copy of HEAD ("abc" in the fake git).
+    (root / STAGED).mkdir(parents=True)
+    (root / STAGED / STAMP).write_text("abc\n")
+    results = root / STAGED / "evals" / "results" / "full" / "aggregate-result.json"
+    results.parent.mkdir(parents=True)
     results.write_text(json.dumps(result()))
     return results
 
@@ -359,7 +363,8 @@ def test_a_release_reads_its_reruns_and_the_versions_readings(
 ) -> None:
     results = make_repo(tmp_path)
     results.write_text(json.dumps(short_run()))
-    again = tmp_path / "rerun.json"
+    again = results.parent.parent / "rerun" / "aggregate-result.json"
+    again.parent.mkdir()
     again.write_text(json.dumps(rerun()))
     (tmp_path / "evals" / "readings").mkdir()
     (tmp_path / "evals" / "readings" / "v0.1.0.md").write_text(READ)
@@ -400,4 +405,28 @@ def test_an_errored_session_without_the_plugin_refuses_too() -> None:
         "toile-quick run 1 without the plugin ended in an error: timed out",
         "toile-quick run 2 without the plugin ended in an error: timed out",
         "toile-quick run 3 without the plugin ended in an error: timed out",
+    ]
+
+
+def test_results_from_outside_the_staged_copy_refuse(tmp_path: Path) -> None:
+    results = make_repo(tmp_path)
+    elsewhere = tmp_path / "aggregate-result.json"
+    elsewhere.write_text(results.read_text())
+    assert release(tmp_path, "0.1.0", elsewhere, Git(tmp_path), dry_run=True) == [
+        f"{elsewhere} was not run on `sevenflows stage`'s copy ({STAGED})"
+    ]
+
+
+@pytest.mark.parametrize("stamp", [None, "older\n"])
+def test_a_staged_copy_that_is_not_head_refuses(
+    tmp_path: Path, stamp: str | None
+) -> None:
+    results = make_repo(tmp_path)
+    if stamp is None:
+        (tmp_path / STAGED / STAMP).unlink()
+    else:
+        (tmp_path / STAGED / STAMP).write_text(stamp)
+    assert release(tmp_path, "0.1.0", results, Git(tmp_path), dry_run=True) == [
+        "the staged copy is not HEAD's plugins, evals and method:"
+        " stage again and re-run"
     ]

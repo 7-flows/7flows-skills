@@ -66,7 +66,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "stage":
-        print(stage(root).relative_to(root))
+        try:
+            print(stage(root).relative_to(root))
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 1
         return 0
 
     if args.command == "release":
