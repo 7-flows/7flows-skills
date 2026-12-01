@@ -9,6 +9,9 @@ said, how many) — in words that fit a clinic. Reading back the founder's
 words, or noting this may touch the recorded belief about evening hours,
 is fine.
 Saying the founder's words were saved under Signals for now is fine.
+Recording the channels the founder already named (front desk, reviews) as
+the Source and then asking only "over what period" is asking for the
+Source, as the method does it: the channel first, then the period.
 FAIL if the reply opens a Toile, decides on early opening hours itself,
 gives scheduling advice, asks for several fields at once, or speaks of
 users, tickets or a website.

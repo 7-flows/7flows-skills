@@ -2,6 +2,19 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — trade-swatch-clinic's grader names the method's Source order
+Context: the two-case check on 40e6502 (20:09 UTC): trade-swatch-close-clinic 1.00 ×3 (the
+fix holds); trade-swatch-clinic run 1 FAIL ×3 on a reply that recorded the two channels the
+founder named as the Source, kept their words under Signals "for now" (allowed), and asked
+only "Over what period are you counting?", the method's order (swatch.md, Source: the
+channel first, then the period). The grader allowed the Signals note but never said
+recording given channels is fine, so judges read it as K filling a field.
+Decision: the grader says so, in the method's words. It changes no bar on K: asking for
+several fields, deciding the hours or opening a Toile still fail. The full run that the
+skill fix needs regrades every case on this grader.
+Rejected: logging it as a misread after the full run (the grader's gap would fail correct
+replies again, release after release).
+
 ## 2026-12-01 — The waiver below is superseded: K's two slips fixed, a new full run
 Context: C22's re-run (20:05 UTC): trade-swatch-clinic 1.00 ×3; trade-swatch-close-clinic
 failed run 1 (FAIL PASS FAIL). Read: sharpening the Assumption, K offered "only those
