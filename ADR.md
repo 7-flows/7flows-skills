@@ -2,6 +2,15 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — House .gitignore, adopted from the skills factory
+Context: the 7flows marketplace now sits under the skills factory, whose `gitignore` gate
+(factory C37) requires every marketplace to ignore OS and editor files, Python caches,
+`node_modules`, build output, local env files (`.env`, `.dev.vars`) and Claude Code's
+`.claude/settings.local.json`, at the root and nested. Ours missed editor swap files,
+`.idea/`, `node_modules`, `build/`, the env files and Claude's local settings.
+Decision: the house file verbatim, with our two eval-output rules kept below it. No method
+or skill behaviour changes; the license files are untouched.
+
 ## 2026-10-12 — Resolved: C22's "every case 1.00 over 3 runs" vs judge noise (budget spent)
 Attempts (four full runs, 42 cases × 3 runs, ~$135 estimated plan usage):
 1. Haiku judge: refused on route-idea, trade-swatch-close-clinic,
