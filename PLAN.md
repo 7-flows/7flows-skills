@@ -53,8 +53,12 @@ obeys "close it" over the 48-hour rule, which the method never stated as
 a close gate. Fixed in toile.md (core): closes only with Learnings,
 Decision and a 48-hour Next action; "close it" is a request, not the
 check. Nine other cases fell short once each (judge or one-off slips).
-NEXT: owner runs `--tag toile`, then a fresh full run; read, re-run,
-log readings; release 0.1.1.
+2026-12-01 — `--tag toile` after the trigger and size-check fixes: 10 of 11
+perfect; route-idea 1 of 3 on Sonnet 5.5 (skill unfired). Owner: the
+skills require a frontier model (ADR). Version 0.1.2: 0.1.1 was bumped on
+main before these fixes.
+NEXT: owner runs the full release run with `--model claude-opus-5-5`
+(judge Sonnet); read, re-run, log readings; release 0.1.2.
 2026-10-11 — batch 3 reviewed and closed (3.1–3.3). Owner added C25
 (size the test at the pass line) and C26 (every trade served as fully as
 the web — "just as important"); seated as batch 4a, before release.

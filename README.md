@@ -10,6 +10,10 @@ Two skills ship today:
 - `7flows-test` — the Test flow: the Toile tests a belief, the Swatch reads
   what customers keep telling you.
 
+**Models.** The skills are made for frontier models: Claude Opus 5.5 or a model of
+its class. A lighter model may answer a founder's question itself instead of opening
+the method, so the Toile never starts. Releases are evaluated on that class.
+
 ## Install
 
 Pick the place you work. Then say **"K, let's work"**.

@@ -2,6 +2,7 @@
 name: 7flows-test
 description: Test a business belief before building on it — the Toile and the Swatch, from 7 Flows. Use when someone states an idea or belief, asks "will this work?", shares customer feedback, or picks up a Toile.
 license: Apache-2.0 (LICENSE); method text CC BY-SA 4.0 (LICENSE-METHOD)
+compatibility: Made for frontier models, Claude Opus 5.5 or a model of its class; a lighter model may answer without opening the method. Evaluated on Claude Code.
 ---
 
 # Test — the first of the 7 Flows
@@ -35,9 +36,9 @@ and [the Swatch](references/swatch.md) hold the full text.
 4. Once a Toile's Pass line is written, say what the planned size can
    decide; when its Results come in as a count, call them before
    Learnings — both by "Close calls". Say it in your reply, edges as the
-   script prints them; the record keeps only what the founder gave. A
-   size that cannot decide (TOO SMALL, or the line inside the close
-   range): ask for a larger test in that same reply, not later.
+   script prints them; the record keeps only what the founder gave. When
+   the script prints TOO SMALL, or the founder's own line falls in its
+   "too close to call" range, ask for a larger test in that same reply.
 5. Save the record as the piece's "Saving" and "The notes folder" lay out.
 6. Close only a finished Toile. Before you write `status: closed`, check
    three fields: Learnings say what the numbers showed, a Decision is

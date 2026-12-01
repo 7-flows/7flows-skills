@@ -7,13 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-01
+## [0.1.2] - unreleased
 
 ### Changed
 
-- The plugin now lives in `plugins/7flows/`: an install copies only the two
-  skills, never the evals, tests or working notes. Pi reads the same skills
-  through `package.json`; the install commands are unchanged.
+- The skills say what they need: a frontier model, Claude Opus 5.5 or one of
+  its class. Releases are evaluated on that class.
 
 ### Fixed
 
@@ -25,6 +24,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   not only when you state a new belief or idea.
 - When the planned test is too small to decide, K says so and asks for a
   larger one in the same reply, using the sizes the close-call script gives.
+
+## [0.1.1] - 2026-12-01
+
+### Changed
+
+- The plugin now lives in `plugins/7flows/`: an install copies only the two
+  skills, never the evals, tests or working notes. Pi reads the same skills
+  through `package.json`; the install commands are unchanged.
 
 ## [0.1.0] - 2026-10-12
 

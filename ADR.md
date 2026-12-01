@@ -2,7 +2,20 @@
 
 Read before re-litigating anything. Newest first.
 
-## 2026-12-01 — Open: "Is my idea any good?" does not load the Toile (budget spent)
+## 2026-12-01 — Resolved by the owner: the skills require a frontier model
+Context: the entry below (route-idea, budget spent). Owner (2026-12-01): "Such a job is
+actually more Opus class (and concurrents at the same level) so we can release like that
+mentioning frontier model requirements."
+Decision: both SKILL.md files state it in `compatibility` (Claude Opus 5.5 or a model of its
+class), and the README says so. Release runs pass `--model claude-opus-5-5`, the class the
+skills now require; the judge stays Sonnet. C22's bar is unchanged: every case 1.00 over
+three runs, on that model. The Sonnet runs below stay the record of why. The version moves
+to 0.1.2: 0.1.1 was bumped on main (51604b5) before these fixes, so a user who updated then
+holds a 0.1.1 that would never receive them.
+Rejected: a waiver for route-idea in the release tool (it would lower C22 for one case);
+pinning the older default (it describes no model a user picks today).
+
+## 2026-12-01 — Was open: "Is my idea any good?" does not load the Toile (budget spent)
 Context: route-idea (C6 row 3) passed in October. On claude-sonnet-5-5, the eval CLI's
 default agent model since then, the skill loads in 1 run of 3, before and after the fixes.
 Attempts (all on the trigger, the description: the only text the agent reads before loading):
