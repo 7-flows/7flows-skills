@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.2] - unreleased
+## [0.1.2] - 2026-12-01
 
 ### Changed
 
@@ -56,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Install on Claude Code, on claude.ai from the marketplace or as ZIP
   uploads, and on Pi.
 
-[unreleased]: https://github.com/7-flows/skills/compare/v0.1.1...HEAD
-[0.1.1]: https://github.com/7-flows/skills/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/7-flows/skills/releases/tag/v0.1.0
+[unreleased]: https://github.com/7-flows/skills/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/7-flows/skills/releases/tag/v0.1.2
+[0.1.1]: https://github.com/7-flows/skills/tree/51604b5
+[0.1.0]: https://github.com/7-flows/skills/tree/0372109
