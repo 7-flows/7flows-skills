@@ -2,6 +2,21 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — The waiver below is superseded: K's two slips fixed, a new full run
+Context: C22's re-run (20:05 UTC): trade-swatch-clinic 1.00 ×3; trade-swatch-close-clinic
+failed run 1 (FAIL PASS FAIL). Read: sharpening the Assumption, K offered "only those
+booking … in the next two weeks", a Time box. With the full run's runs 2 and 3 (how the
+offer is made: Test design), that is 3 of 6 runs drifting past the Assumption: K's
+pattern, not a judge's noise, so no misread and no waiver can carry it.
+Decision: C22's edge, as written: method/test/swatch.md now says the Assumption is
+sharpened only on who it names and what is offered (how, when and how many wait for their
+fields, not even as examples), and that a field the founder has not given stays empty,
+never a draft (the clinic slip). Both reach SKILL.md by `sevenflows build`; 0.1.2 is still
+unreleased, so the version stays. The owner runs a new full run on Opus; the waiver
+entry below stays as the record and is not used.
+Rejected: a second waiver (half the runs of one case is a pattern); a grader edit (it
+would pass the drift, not fix it).
+
 ## 2026-12-01 — Owner waives C22 for trade-swatch-clinic run 2 in 0.1.2
 Context: the full 0.1.2 run on Opus (19:34 UTC) passed 40 of 42 cases over three runs, the
 plugin 0.31 ahead of no plugin. trade-swatch-close-clinic runs 2 and 3 failed on judge

@@ -25,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - When the planned test is too small for any result to pass, K says so and
   asks for a larger one in the same reply, using the sizes the close-call
   script gives.
+- When a Swatch closes into a Toile, K asks you to confirm or sharpen only who
+  the belief names and what is offered; how, when and how many wait for their
+  own fields.
+- A Swatch field you have not given stays empty: K no longer writes a draft of
+  it to replace later.
 
 ## [0.1.1] - 2026-12-01
 
