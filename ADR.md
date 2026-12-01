@@ -2,6 +2,16 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — Tooling on current versions (owner's rule)
+Context: the owner, at the factory's finish: every suite on the most recent versions. This
+repo pinned CPython 3.14, a uv_build cap (<0.13) that excluded the current backend, its
+dev tools a patch or two behind, setup-uv v10.4.0 and Claude Code 2.1.333.
+Decision: Python 3.15 (ruff target py315), uv_build >=0.13.12,<0.14, dev floors at today's
+releases (pytest 9.2.0, ruff 0.17.6, mypy 2.4.1, types-pyyaml, pyyaml 6.0.4), the lock
+upgraded; CI on setup-uv v10.4.1 (by SHA) and Claude Code 2.1.334, the factory's pin. None
+of it is graded content: v0.1.2's run stands. close_call.py keeps `>=3.10`, a floor the
+latest satisfies, so a founder's own Python runs it.
+
 ## 2026-12-01 — Review of 8.2: the waiver path removed; the Swatch's Toile asks the price too
 Context: the batch 8 review of d490bb4..d533edf. The release tool's waiver path (616ca1d)
 contradicted C22 as written (a slip is fixed, never shipped), was unused once the slips

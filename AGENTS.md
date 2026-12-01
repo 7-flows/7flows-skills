@@ -13,7 +13,7 @@ always knows the next mode to run, and every mode ends in proof.
 - Method: Markdown, one file per flow and per mode — this repo is its source
 - Skills: Agent Skills standard; router skill + 7 flow skills; coach persona K
 - Distribution: Claude Code plugin + marketplace; `.agents/skills` agents
-- Tooling: Python 3.14, uv 0.12, pytest 9, ruff 0.17, mypy 2 (strict)
+- Tooling: Python 3.15, uv 0.13, pytest 9, ruff 0.17, mypy 2 (strict)
 - Constraint: evals pass on Claude Code, claude.ai and Pi before any release
 - Constraint: method CC BY-SA 4.0, code Apache-2.0; skills in English
 - Constraint: SemVer + Keep a Changelog; commits land on main directly
