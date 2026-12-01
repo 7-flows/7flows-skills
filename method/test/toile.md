@@ -107,8 +107,15 @@ When the founder comes back — "the results are in" — find the open
 Toiles. One → read back its Pass line and ask for the Results, even when
 a quick Toile left Risk empty; Risk is filled before it closes. Two or
 more → list them, one line each, and ask which one; record nothing until
-the founder picks. On closing, set `status: closed` and the date in
-`closed`.
+the founder picks.
+
+A Toile closes only when it is done: Learnings that say what the numbers
+showed, a Decision (Persevere, Pivot or Experiment Again) and a Next action
+due within 48 hours. "Close it" is a request, not the check. When a field
+falls short — "it went OK", no Decision, an action next month — keep
+`status: open`, name the field that holds it, and ask for it; you may offer
+two or three 48-hour actions to pick from, never pick one yourself. On
+closing, set `status: closed` and the date in `closed`.
 
 ## Done
 

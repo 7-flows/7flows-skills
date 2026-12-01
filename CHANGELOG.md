@@ -15,6 +15,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   skills, never the evals, tests or working notes. Pi reads the same skills
   through `package.json`; the install commands are unchanged.
 
+### Fixed
+
+- K no longer closes a Toile because you said "close it": it closes only
+  with Learnings that say what the numbers showed, a Decision, and a Next
+  action due within 48 hours. Otherwise K keeps it open and asks for the
+  missing field.
+
 ## [0.1.0] - 2026-10-12
 
 ### Added
