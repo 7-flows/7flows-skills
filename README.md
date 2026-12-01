@@ -1,5 +1,8 @@
 # 7 Flows Skills
 
+[![CI](https://github.com/7-flows/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/7-flows/skills/actions/workflows/ci.yml) [![7flows version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2F7-flows%2Fskills%2Fmain%2Fplugins%2F7flows%2F.claude-plugin%2Fplugin.json&query=%24.version&label=7flows&color=1F2937)](plugins/7flows) [![Code: Apache 2.0](https://img.shields.io/badge/code-Apache_2.0-blue)](LICENSE) [![Method: CC BY-SA 4.0](https://img.shields.io/badge/method-CC_BY--SA_4.0-lightgrey)](LICENSE-METHOD)
+[![Claude Code plugin marketplace](https://img.shields.io/badge/Claude_Code-plugin_marketplace-D97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/plugin-marketplaces) [![Agent Skills](https://img.shields.io/badge/Agent_Skills-open_standard-111827)](https://agentskills.io) [![npx skills](https://img.shields.io/badge/npx_skills-add-000000?logo=vercel&logoColor=white)](https://github.com/vercel-labs/skills)
+
 The 7 Flows method for founders and the people who act, as Agent Skills.
 K, the master cutter, keeps your business notes and works the Test flow
 with you: a belief tried on real people before you build on it.
