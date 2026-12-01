@@ -1,6 +1,6 @@
 ---
 name: 7flows-test
-description: Test a business belief before building on it — the Toile and the Swatch, from 7 Flows. Use when someone states a belief, asks "will this work?", shares customer feedback, or picks up a Toile again.
+description: Test a business belief before building on it — the Toile and the Swatch, from 7 Flows. Use when someone states an idea or belief, asks "will this work?", shares customer feedback, or picks up a Toile.
 license: Apache-2.0 (LICENSE); method text CC BY-SA 4.0 (LICENSE-METHOD)
 ---
 
