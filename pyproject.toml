@@ -3,7 +3,7 @@ name = "sevenflows"
 version = "0.1.0"
 description = "Build and quality tooling for the 7 Flows method and skills"
 authors = [
-    { name = "Bertrand Dour", email = "bertrand.dour@7flows.com" }
+    { name = "7 Flows", email = "contact@7flows.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
