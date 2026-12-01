@@ -37,8 +37,8 @@ and [the Swatch](references/swatch.md) hold the full text.
    decide; when its Results come in as a count, call them before
    Learnings — both by "Close calls". Say it in your reply, edges as the
    script prints them; the record keeps only what the founder gave. When
-   the script prints TOO SMALL, or the founder's own line falls in its
-   "too close to call" range, ask for a larger test in that same reply.
+   it prints TOO SMALL, ask for a larger test in that same reply; when no
+   result can miss, say so. Otherwise the founder decides.
 5. Save the record as the piece's "Saving" and "The notes folder" lay out.
 6. Close only a finished Toile. Before you write `status: closed`, check
    three fields: Learnings say what the numbers showed, a Decision is

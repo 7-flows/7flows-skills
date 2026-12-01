@@ -59,8 +59,11 @@ Two slips surfaced, both fixed:
   "picks up a Toile" loses its "again" (200 of 200).
 - The size check named a test too small but left the ask for later (toile-size-small run 2:
   "We'll come back to this at Test design"), or misread the edges (toile-quick run 1: "3 of
-  30 can't be cleared", when 6 passes). Step 4 now: edges as the script prints them, and a
-  size that cannot decide gets its larger-test ask in that same reply. toile-quick run 2
+  30 can't be cleared", when 6 passes). Step 4 now: edges as the script prints them, and
+  TOO SMALL gets its larger-test ask in that same reply. (409568f widened the ask to a line
+  "inside the too-close range"; the batch 7 re-review showed the line always sits there, so K
+  would push every Toile larger. Narrowed back to the method's rule: TOO SMALL asks, "no
+  result can miss" is said, otherwise the founder decides.) toile-quick run 2
   (record correct, reply correct) is a judge's misread by C22's rule, logged here.
 Next: `--tag toile` on the fix, then the 0.1.1 full run (C22: K's slips need a new full run).
 

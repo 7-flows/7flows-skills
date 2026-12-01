@@ -22,8 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   missing field.
 - K now steps in when you come back to a Toile with results or a decision,
   not only when you state a new belief or idea.
-- When the planned test is too small to decide, K says so and asks for a
-  larger one in the same reply, using the sizes the close-call script gives.
+- When the planned test is too small for any result to pass, K says so and
+  asks for a larger one in the same reply, using the sizes the close-call
+  script gives.
 
 ## [0.1.1] - 2026-12-01
 
