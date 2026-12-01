@@ -164,7 +164,7 @@ class Git:
         return self.answers[key] if key else ""
 
     def wrote(self) -> list[list[str]]:
-        reads = {"status", "branch", "rev-parse", "log"}
+        reads = {"status", "branch", "rev-parse", "log", "ls-tree"}
         return [
             c
             for c in self.calls

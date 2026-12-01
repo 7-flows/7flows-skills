@@ -26,7 +26,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sevenflows.layout import PLUGIN_JSON, STAGED, STAMP, stamp_command
+from sevenflows.layout import PLUGIN_JSON, STAGED, STAMP, head_stamp
 from sevenflows.package import package
 
 Runner = Callable[[Sequence[str]], str]
@@ -197,7 +197,7 @@ def _staged(root: Path, runs: Sequence[Path], run: Runner) -> list[str]:
     if found:
         return found
     stamp = staged / STAMP
-    head = run(stamp_command()).strip()
+    head = head_stamp(lambda c: run(c)).strip()
     if not stamp.is_file() or stamp.read_text(encoding="utf-8").strip() != head:
         found.append(
             "the staged copy is not HEAD's plugins, evals and method:"

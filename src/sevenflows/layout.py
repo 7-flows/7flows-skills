@@ -12,6 +12,7 @@ the run it reads graded what it is about to tag.
 import shutil
 import subprocess
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
 
 PLUGIN = Path("plugins/7flows")
@@ -23,9 +24,15 @@ STAMP = "staged-from"
 GRADED_TREES = ("plugins", "evals", "method")
 
 
-def stamp_command() -> list[str]:
-    """The git command whose output names the graded trees at HEAD."""
-    return ["git", "rev-parse", *(f"HEAD:{tree}" for tree in GRADED_TREES)]
+# Written after the run, about it (C22): never graded, so never in the stamp.
+READINGS = "evals/readings"
+
+
+def head_stamp(run: Callable[[list[str]], str]) -> str:
+    """HEAD's graded content: plugins, method, every entry of evals but readings."""
+    trees = run(["git", "rev-parse", "HEAD:plugins", "HEAD:method"])
+    evals = run(["git", "ls-tree", "HEAD", "evals/"]).splitlines()
+    return trees + "".join(f"{e}\n" for e in evals if not e.endswith(f"\t{READINGS}"))
 
 
 def _git(root: Path, command: list[str]) -> str:
@@ -39,7 +46,8 @@ def _git(root: Path, command: list[str]) -> str:
 
 def stage(root: Path) -> Path:
     """Copy HEAD's plugin and eval suite into one root; return its path."""
-    if _git(root, ["git", "status", "--porcelain", "--", *GRADED_TREES]).strip():
+    graded = ["--", *GRADED_TREES, f":(exclude){READINGS}"]
+    if _git(root, ["git", "status", "--porcelain", *graded]).strip():
         raise ValueError(
             "plugins/, evals/ or method/ have uncommitted changes: commit them first,"
             " so the run grades what a release would tag"
@@ -58,9 +66,9 @@ def stage(root: Path) -> Path:
         shutil.copytree(
             root / "evals",
             staged / "evals",
-            ignore=shutil.ignore_patterns("results", "*-*-*-*-*.jsonl"),
+            ignore=shutil.ignore_patterns("results", "readings", "*-*-*-*-*.jsonl"),
         )
         if kept.is_dir():
             shutil.move(kept, results)
-    (staged / STAMP).write_text(_git(root, stamp_command()), encoding="utf-8")
+    (staged / STAMP).write_text(head_stamp(lambda c: _git(root, c)), encoding="utf-8")
     return staged

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from sevenflows.layout import PLUGIN, SKILLS, STAGED, STAMP, stage
+from sevenflows.layout import PLUGIN, SKILLS, STAGED, STAMP, head_stamp, stage
 
 ROOT = Path(__file__).parent.parent
 
@@ -73,10 +73,46 @@ def test_stage_copies_the_plugin_and_its_evals_into_one_eval_root(
     assert not any(p.is_symlink() for p in staged.rglob("*"))
 
 
-def test_stage_stamps_the_copy_with_heads_trees(tmp_path: Path) -> None:
+def commit(root: Path) -> None:
+    git(root, "add", "-A")
+    git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "c")
+
+
+def stamp_now(root: Path) -> str:
+    return head_stamp(lambda command: git(root, *command[1:]) + "\n")
+
+
+def test_stage_stamps_the_copy_with_heads_graded_trees(tmp_path: Path) -> None:
     repo(tmp_path)
-    trees = git(tmp_path, "rev-parse", "HEAD:plugins", "HEAD:evals", "HEAD:method")
-    assert (stage(tmp_path) / STAMP).read_text() == trees + "\n"
+    trees = git(tmp_path, "rev-parse", "HEAD:plugins", "HEAD:method")
+    evals = git(tmp_path, "ls-tree", "HEAD", "evals/")
+    assert (stage(tmp_path) / STAMP).read_text() == f"{trees}\n{evals}\n"
+
+
+# C22: the readings are written after the run, about it; committing one must
+# not make the run's copy stale, while any graded change must.
+def test_a_reading_committed_after_the_run_leaves_the_stamp(tmp_path: Path) -> None:
+    repo(tmp_path)
+    (tmp_path / "evals" / "readings").mkdir()
+    (tmp_path / "evals" / "readings" / "v0.1.0.md").write_text("draft\n")
+    staged = stage(tmp_path)  # an uncommitted draft reading does not block the run
+    assert not (staged / "evals" / "readings").exists()
+    (tmp_path / "evals" / "readings" / "v0.1.0.md").write_text(
+        "- case run 2: misread — x\n"
+    )
+    commit(tmp_path)
+    assert stamp_now(tmp_path) == (staged / STAMP).read_text()
+
+
+@pytest.mark.parametrize(
+    "graded", ["evals/case/prompt.md", "method/k.md", f"{SKILLS}/7flows/SKILL.md"]
+)
+def test_any_graded_change_moves_the_stamp(tmp_path: Path, graded: str) -> None:
+    repo(tmp_path)
+    staged = stage(tmp_path)
+    (tmp_path / graded).write_text("changed\n")
+    commit(tmp_path)
+    assert stamp_now(tmp_path) != (staged / STAMP).read_text()
 
 
 def test_stage_refuses_uncommitted_changes_to_what_is_graded(tmp_path: Path) -> None:

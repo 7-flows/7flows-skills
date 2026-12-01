@@ -182,7 +182,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
 - Evals since 2026-12-01: `staged=$(uv run sevenflows stage) && claude plugin
   eval "$staged" …` (the runner refuses `--eval-dir ..` and symlinked roots, so
   stage copies). Stage refuses uncommitted plugins/, evals/, method/ and stamps
-  the copy with HEAD's trees; `release` takes only results from under
+  the copy with HEAD's graded trees (evals/readings excluded: written after the run); `release` takes only results from under
   build/eval/7flows whose stamp is HEAD's. Re-staging keeps earlier results.
 - Release order: bump plugin.json and CHANGELOG, commit and push, stage, run,
   read, release. plugin.json is graded, so a bump after the run makes it stale.
