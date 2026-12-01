@@ -2,6 +2,20 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — Open: "Is my idea any good?" does not load the Toile (budget spent)
+Context: route-idea (C6 row 3) passed in October. On claude-sonnet-5-5, the eval CLI's
+default agent model since then, the skill loads in 1 run of 3, before and after the fixes.
+Attempts (all on the trigger, the description: the only text the agent reads before loading):
+1. Attempt 3 of the close issue named a returning Toile; it cut "assumption or idea" to
+   "a belief" for the 200-character limit: route-idea 1 of 3 (2 unfired).
+2. 9a929c7 put "idea" back ("states an idea or belief"). `--tag toile` (18:03 UTC, $5.99,
+   Sonnet judge): every other Toile case 3 of 3; route-idea 1 of 3, the skill unfired in
+   runs 2 and 3. Run 2 asks which idea and offers the test (a good reply, without the skill);
+   run 3 gives an assessment checklist.
+Hypothesis: the question names no idea, so the model clarifies first and never matches
+"states an idea"; the description must name the question itself ("asks whether an idea is
+any good"). Owner's call: one more trigger attempt, pin the eval model, or amend the case.
+
 ## 2026-12-01 — Resolved: K closes a Toile on "close it" (attempt 3 of 3 held)
 Context: the 0.1.1 full run (agent model claude-sonnet-5-5, the CLI's default now; October's
 runs passed on the same skill text) failed toile-next-action-48h 3 of 3: told "Next action:
