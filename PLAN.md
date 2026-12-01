@@ -221,7 +221,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       Interfaces: consumes skills/ from 1.1; plugin and marketplace both
       named `7flows`, source `./`.
       Done: `claude plugin validate . --strict` exit 0; after pushing,
-      `claude plugin marketplace add 7-flows/skills` and `claude plugin
+      `claude plugin marketplace add 7-flows/7flows-skills` and `claude plugin
       install 7flows@7flows`, `claude -p "I think freelance designers would pay $49
       a month for invoicing"` opens a Toile at the Assumption field.
 - [x] 1.3 First evals (C7; seeds C6 row 1). Doc: code.claude.com/docs/en/plugin-evals.

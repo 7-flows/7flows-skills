@@ -273,8 +273,8 @@ def test_unreadable_results_are_a_refusal_not_a_crash(tmp_path: Path) -> None:
 
 def test_the_link_references_at_the_foot_stay_out_of_the_notes() -> None:
     footed = CHANGELOG + (
-        "\n[unreleased]: https://github.com/7-flows/skills/compare/v0.1.0...HEAD\n"
-        "[0.1.0]: https://github.com/7-flows/skills/releases/tag/v0.1.0\n"
+        "\n[unreleased]: https://github.com/7-flows/7flows-skills/compare/v0.1.0...HEAD\n"
+        "[0.1.0]: https://github.com/7-flows/7flows-skills/releases/tag/v0.1.0\n"
     )
     assert changelog_entry(footed, "0.1.0") == "### Added\n- K and the Test flow."
 

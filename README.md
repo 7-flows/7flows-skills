@@ -1,6 +1,6 @@
 # 7 Flows Skills
 
-[![CI](https://github.com/7-flows/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/7-flows/skills/actions/workflows/ci.yml) [![7flows version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2F7-flows%2Fskills%2Fmain%2Fplugins%2F7flows%2F.claude-plugin%2Fplugin.json&query=%24.version&label=7flows&color=1F2937)](plugins/7flows) [![Code: Apache 2.0](https://img.shields.io/badge/code-Apache_2.0-blue)](LICENSE) [![Method: CC BY-SA 4.0](https://img.shields.io/badge/method-CC_BY--SA_4.0-lightgrey)](LICENSE-METHOD)
+[![CI](https://github.com/7-flows/7flows-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/7-flows/7flows-skills/actions/workflows/ci.yml) [![7flows version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2F7-flows%2F7flows-skills%2Fmain%2Fplugins%2F7flows%2F.claude-plugin%2Fplugin.json&query=%24.version&label=7flows&color=1F2937)](plugins/7flows) [![Code: Apache 2.0](https://img.shields.io/badge/code-Apache_2.0-blue)](LICENSE) [![Method: CC BY-SA 4.0](https://img.shields.io/badge/method-CC_BY--SA_4.0-lightgrey)](LICENSE-METHOD)
 [![Claude Code plugin marketplace](https://img.shields.io/badge/Claude_Code-plugin_marketplace-D97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/plugin-marketplaces) [![Agent Skills](https://img.shields.io/badge/Agent_Skills-open_standard-111827)](https://agentskills.io) [![npx skills](https://img.shields.io/badge/npx_skills-add-000000?logo=vercel&logoColor=white)](https://github.com/vercel-labs/skills)
 
 The 7 Flows method for founders and the people who act, as Agent Skills.
@@ -26,13 +26,13 @@ Pick the place you work. Then say **"K, let's work"**.
 In a session, in your project:
 
 ```text
-/plugin install 7flows --marketplace 7-flows/skills
+/plugin install 7flows --marketplace 7-flows/7flows-skills
 ```
 
 Choose a scope when asked. From your shell instead:
 
 ```bash
-claude plugin install 7flows --marketplace 7-flows/skills
+claude plugin install 7flows --marketplace 7-flows/7flows-skills
 ```
 
 To take a new release, refresh the marketplace, then update:
@@ -48,7 +48,7 @@ Plugins come with every paid plan (Pro, Max, Team, Enterprise).
 
 1. Open **Customize** in the left sidebar, then the **Plugins** tab.
 2. Click **Add**, then **Add marketplace**, then **Add from a repository**.
-3. Enter `7-flows/skills`.
+3. Enter `7-flows/7flows-skills`.
 4. On the **Discover** tab, select **7 Flows** and click **Add**.
 
 ### claude.ai — upload the skills
@@ -57,7 +57,7 @@ On any plan, with **Code execution and file creation** on (Settings →
 Capabilities; on Team and Enterprise, an owner turns it on).
 
 1. Download `7flows.zip` and `7flows-test.zip` from the latest
-   [release](https://github.com/7-flows/skills/releases).
+   [release](https://github.com/7-flows/7flows-skills/releases).
 2. Open **Customize** → **Skills**, click **+**, then **Create skill** →
    **Upload a skill**.
 3. Upload each ZIP, one at a time.
@@ -67,7 +67,7 @@ Capabilities; on Team and Enterprise, an owner turns it on).
 In your project:
 
 ```bash
-pi install git:github.com/7-flows/skills -l
+pi install git:github.com/7-flows/7flows-skills -l
 pi
 ```
 
@@ -80,7 +80,7 @@ only.
 
 The skills follow the [Agent Skills](https://agentskills.io) standard. An
 agent that reads `.agents/skills/` can use them: run
-`npx skills add 7-flows/skills`, or copy `plugins/7flows/skills/7flows` and
+`npx skills add 7-flows/7flows-skills`, or copy `plugins/7flows/skills/7flows` and
 `plugins/7flows/skills/7flows-test` into your project's `.agents/skills/`.
 We test on Claude Code, claude.ai and Pi; others may work.
 

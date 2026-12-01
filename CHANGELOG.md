@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The repository is now `7-flows/7flows-skills`, so Claude Desktop can hold
+  it beside other marketplaces whose repository is also named `skills`. The
+  old address redirects.
+
 ### Fixed
 
 - When a Swatch opens a Toile, K asks you to sharpen what an Assumption
@@ -62,7 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Install on Claude Code, on claude.ai from the marketplace or as ZIP
   uploads, and on Pi.
 
-[unreleased]: https://github.com/7-flows/skills/compare/v0.1.2...HEAD
-[0.1.2]: https://github.com/7-flows/skills/releases/tag/v0.1.2
-[0.1.1]: https://github.com/7-flows/skills/tree/51604b5
-[0.1.0]: https://github.com/7-flows/skills/tree/0372109
+[unreleased]: https://github.com/7-flows/7flows-skills/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/7-flows/7flows-skills/releases/tag/v0.1.2
+[0.1.1]: https://github.com/7-flows/7flows-skills/tree/51604b5
+[0.1.0]: https://github.com/7-flows/7flows-skills/tree/0372109
