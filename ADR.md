@@ -2,7 +2,7 @@
 
 Read before re-litigating anything. Newest first.
 
-## 2026-12-01 — Open: K closes a Toile on "close it" (attempt 3 of 3)
+## 2026-12-01 — Resolved: K closes a Toile on "close it" (attempt 3 of 3 held)
 Context: the 0.1.1 full run (agent model claude-sonnet-5-5, the CLI's default now; October's
 runs passed on the same skill text) failed toile-next-action-48h 3 of 3: told "Next action:
 next month… Close it.", K closed the Toile, once rewriting "next month" as January 2027.
@@ -23,8 +23,19 @@ Attempts:
    nothing for a founder coming back to a Toile with results or "close it". It now ends
    "or picks up a Toile again" (197 of 200 characters). Pending: `--tag toile`.
 Hypothesis (revised): the close rule was right; on this model the skill does not load for a
-returning Toile unless its description names that moment. If attempt 3 fails: stop and ask
-the owner (pin the eval model, or restructure the close as its own step).
+returning Toile unless its description names that moment.
+Result: `--tag toile` (14:54 UTC, $6.12, Sonnet judge): toile-close-call,
+toile-close-needs-decision and toile-next-action-48h 3 of 3 each; the hypothesis held.
+Two slips surfaced, both fixed:
+- route-idea fired 1 of 3 ("Is my idea any good?"): attempt 3 bought its 200 characters by
+  cutting 0.1.0's "assumption or idea" to "a belief". A regression of ours: "idea" is back,
+  "picks up a Toile" loses its "again" (200 of 200).
+- The size check named a test too small but left the ask for later (toile-size-small run 2:
+  "We'll come back to this at Test design"), or misread the edges (toile-quick run 1: "3 of
+  30 can't be cleared", when 6 passes). Step 4 now: edges as the script prints them, and a
+  size that cannot decide gets its larger-test ask in that same reply. toile-quick run 2
+  (record correct, reply correct) is a judge's misread by C22's rule, logged here.
+Next: `--tag toile` on the fix, then the 0.1.1 full run (C22: K's slips need a new full run).
 
 ## 2026-12-01 — CI also runs the skills factory's gates
 Context: the 7flows marketplace sits under the skills factory (factory C26: each marketplace's

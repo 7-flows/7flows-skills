@@ -34,8 +34,10 @@ and [the Swatch](references/swatch.md) hold the full text.
    fields they gave.
 4. Once a Toile's Pass line is written, say what the planned size can
    decide; when its Results come in as a count, call them before
-   Learnings — both by "Close calls". Say it in your reply; the record
-   keeps only what the founder gave.
+   Learnings — both by "Close calls". Say it in your reply, edges as the
+   script prints them; the record keeps only what the founder gave. A
+   size that cannot decide (TOO SMALL, or the line inside the close
+   range): ask for a larger test in that same reply, not later.
 5. Save the record as the piece's "Saving" and "The notes folder" lay out.
 6. Close only a finished Toile. Before you write `status: closed`, check
    three fields: Learnings say what the numbers showed, a Decision is

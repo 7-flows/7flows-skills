@@ -22,7 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   action due within 48 hours. Otherwise K keeps it open and asks for the
   missing field.
 - K now steps in when you come back to a Toile with results or a decision,
-  not only when you state a new belief.
+  not only when you state a new belief or idea.
+- When the planned test is too small to decide, K says so and asks for a
+  larger one in the same reply, using the sizes the close-call script gives.
 
 ## [0.1.0] - 2026-10-12
 
