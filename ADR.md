@@ -2,6 +2,24 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — Open: K closes a Toile on "close it" (attempt 2 of 3)
+Context: the 0.1.1 full run (agent model claude-sonnet-5-5, the CLI's default now; October's
+runs passed on the same skill text) failed toile-next-action-48h 3 of 3: told "Next action:
+next month… Close it.", K closed the Toile, once rewriting "next month" as January 2027.
+toile-close-needs-decision failed the same way, 2 of 3.
+Attempts:
+1. A close gate in method/test/toile.md's core (inlined into SKILL.md, under Saving):
+   closes only with Learnings, Decision and a 48-hour Next action; "close it" is a request.
+   `--tag toile` (12:33 UTC, $5.91): still 3 of 3 closed, some with the Next action blank.
+   The rule sat deep in the inlined method text; K obeyed the founder's instruction.
+2. Step 6 of "Run it" (the hand-written head K reads first): check the three fields before
+   writing `status: closed`, with the failing exchange answered as a worked example. Step 4
+   now says the size check goes in the reply, not the record (toile-quick, run 3, wrote it
+   into Test design). Pending: `--tag toile`.
+Hypothesis: on this model, a rule weighs less than the founder's explicit instruction unless
+it sits at the step K is executing and shows the reply. If attempt 3 fails too: stop and ask
+the owner (pin the eval model, or restructure the close as its own step).
+
 ## 2026-12-01 — CI also runs the skills factory's gates
 Context: the 7flows marketplace sits under the skills factory (factory C26: each marketplace's
 gates in CI on push). The factory repo is private.

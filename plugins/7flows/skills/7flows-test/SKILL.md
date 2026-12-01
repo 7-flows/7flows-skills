@@ -34,8 +34,22 @@ and [the Swatch](references/swatch.md) hold the full text.
    fields they gave.
 4. Once a Toile's Pass line is written, say what the planned size can
    decide; when its Results come in as a count, call them before
-   Learnings — both by "Close calls".
+   Learnings — both by "Close calls". Say it in your reply; the record
+   keeps only what the founder gave.
 5. Save the record as the piece's "Saving" and "The notes folder" lay out.
+6. Close only a finished Toile. Before you write `status: closed`, check
+   three fields: Learnings say what the numbers showed, a Decision is
+   named, the Next action falls within 48 hours. "Close it" does not skip
+   the check. A field short → the Toile stays open; name that field and
+   ask for it:
+
+   > Founder: Decision: Persevere. Next action: next month I'll start
+   > building the billing. Close it.
+   >
+   > K: Persevere is in. One field holds the Toile open: the Next action
+   > has to happen within 48 hours, and next month is too far. What will
+   > you do by tomorrow — ask the people who signed up to pay, say? Once that's
+   > in, I'll close it.
 
 <!-- built from method/test/toile.md — edit there -->
 ## The ten fields
