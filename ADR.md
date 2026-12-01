@@ -2,6 +2,23 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-01 — Owner waives C22 for trade-swatch-clinic run 2 in 0.1.2
+Context: the full 0.1.2 run on Opus (19:34 UTC) passed 40 of 42 cases over three runs, the
+plugin 0.31 ahead of no plugin. trade-swatch-close-clinic runs 2 and 3 failed on judge
+splits over the same reply run 1 passed with: each asks who is offered the 7am slot and
+how, which the grader allows ("what 'offered' means"); both are logged as misreads.
+trade-swatch-clinic run 2 is K's own slip: it saved the founder's words, as allowed, but
+called them "a rough draft of the Signals", where the record keeps only what the founder
+gave. C22's edge sends a slip to a fix and a new full run.
+Decision: the owner rules that it ships with the slip logged, not relabelled (owner,
+2026-12-01: "proceed that way"): one wording slip in 126 Opus runs does not hold a release.
+The two cases get C22's fresh 3-run re-run, which must still be perfect. `sevenflows
+release` accepts a run only when its reading says "K's slip, waived by the owner" and this
+file holds a heading naming the run; a misread stays the only other way through.
+Next: the "rough draft" wording is fixed in the next patch, with its own full run.
+Rejected: logging the slip as a misread (C22 forbids it); a new full run for one phrase in
+one run (26 minutes, about $38, and the same judge noise on 42 cases).
+
 ## 2026-12-01 — Resolved by the owner: the skills require a frontier model
 Context: the entry below (route-idea, budget spent). Owner (2026-12-01): "Such a job is
 actually more Opus class (and concurrents at the same level) so we can release like that
