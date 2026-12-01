@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with Learnings that say what the numbers showed, a Decision, and a Next
   action due within 48 hours. Otherwise K keeps it open and asks for the
   missing field.
+- K now steps in when you come back to a Toile with results or a decision,
+  not only when you state a new belief.
 
 ## [0.1.0] - 2026-10-12
 

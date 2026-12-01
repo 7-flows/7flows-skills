@@ -2,7 +2,7 @@
 
 Read before re-litigating anything. Newest first.
 
-## 2026-12-01 — Open: K closes a Toile on "close it" (attempt 2 of 3)
+## 2026-12-01 — Open: K closes a Toile on "close it" (attempt 3 of 3)
 Context: the 0.1.1 full run (agent model claude-sonnet-5-5, the CLI's default now; October's
 runs passed on the same skill text) failed toile-next-action-48h 3 of 3: told "Next action:
 next month… Close it.", K closed the Toile, once rewriting "next month" as January 2027.
@@ -15,9 +15,15 @@ Attempts:
 2. Step 6 of "Run it" (the hand-written head K reads first): check the three fields before
    writing `status: closed`, with the failing exchange answered as a worked example. Step 4
    now says the size check goes in the reply, not the record (toile-quick, run 3, wrote it
-   into Test design). Pending: `--tag toile`.
-Hypothesis: on this model, a rule weighs less than the founder's explicit instruction unless
-it sits at the step K is executing and shows the reply. If attempt 3 fails too: stop and ask
+   into Test design). `--tag toile` (13:22 UTC, $6.05): still 0 of 3, and the `fired`
+   grader shows why: the skill was never invoked in any run. K edited the notes file
+   straight from the prompt, so attempts 1 and 2 changed text the agent never read.
+   toile-close-call (2 of 3 never ran the check) and route-idea (1 of 3 unfired) share it.
+3. The trigger. The description named only a new belief, "will this work?" and feedback;
+   nothing for a founder coming back to a Toile with results or "close it". It now ends
+   "or picks up a Toile again" (197 of 200 characters). Pending: `--tag toile`.
+Hypothesis (revised): the close rule was right; on this model the skill does not load for a
+returning Toile unless its description names that moment. If attempt 3 fails: stop and ask
 the owner (pin the eval model, or restructure the close as its own step).
 
 ## 2026-12-01 — CI also runs the skills factory's gates
