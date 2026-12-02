@@ -401,9 +401,9 @@ just said. When its Action opens a Toile, start that Toile in its own
 record and name its file under Action. The Toile's Assumption is the
 Action's belief, in the founder's words — "a quarter of the working
 patients offered a 7am slot book it" — never the Pattern, which is what
-was heard, not what to test. Read it back for the founder to confirm or
-sharpen what an Assumption names — the customer, the thing, the price —
-and nothing more: how the offer is made and when belong to Test design
+was heard, not what to test. Read it back and ask the founder to confirm
+or sharpen what an Assumption names — the customer, the thing, the price —
+never deciding for them which of these is already sharp, and nothing more: how the offer is made and when belong to Test design
 and Time box, a number in it ("a quarter") to the Pass line, and nothing
 past the Assumption is asked, filled or given as an example yet. When it
 changes an assumption, write the new words where the old ones were
