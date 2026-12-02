@@ -306,3 +306,15 @@ confusion at scale); diagnosis-only mode graph (no shape a reader can hold);
 flow names Validate/Grow/Fund/Organize/Decide/Deliver/Steward (corporate
 vocabulary — the roots are craft, impact and the couture house); enterprise
 500+ scope.
+
+## 2026-12-02 — 0.1.3 stopped: attempt budget spent, the judge's ruling is the owner's [C22]
+
+Attempt 3 (4c3cffb: a number in the Assumption "waits for the Pass line, never is it")
+passed the clinic case 3/3 alone; the full run then scored trade-swatch-close-clinic and
+trade-care-refused 2/3, and the clinic re-run 1/3. Every failing reply read in full meets
+its rubric clause by clause; K wrote no later field. The docs (code.claude.com/docs/en/plugin-evals,
+"What a grader can look at") say an `llm` grader sees only the final reply unless `focus`
+says otherwise, and these rubrics set none: the judge (Sonnet 5.5, 3 votes) failed replies
+that pass their own text, while the same judge passed one 4/4 shown alone. Nothing more
+to try on K within budget. Options for the owner: a ruling that the logged failures are
+misreads (release with the readings); a rubric change (the owner's, a test change); hold.
