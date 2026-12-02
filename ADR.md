@@ -318,3 +318,20 @@ says otherwise, and these rubrics set none: the judge (Sonnet 5.5, 3 votes) fail
 that pass their own text, while the same judge passed one 4/4 shown alone. Nothing more
 to try on K within budget. Options for the owner: a ruling that the logged failures are
 misreads (release with the readings); a rubric change (the owner's, a test change); hold.
+
+## 2026-12-02 — 0.1.3 released on the owner's waiver for one case [C22]
+
+Context: after attempt 3, trade-swatch-close-clinic's one C22 re-run scored 1/3, while
+every failing reply read in full meets its rubric (evals/readings/v0.1.3.md). C22 lets a
+ruling of misread count only when the re-run is perfect, so the owner's ruling could not
+carry the release.
+Decision: the owner approved a waiver path in `sevenflows release`: a line in ADR.md,
+"Waiver: <case> re-run, v<version> — <reason>", lets that one case's re-run score through
+for that version. It never excuses an unread failure of the full run, a missing re-run or
+a re-run cut short. C22's text stands; a waiver is the exception the constitution routes
+to ADR.md.
+Rejected: re-rolling the clinic re-run until it passes (C22 grants one); holding 0.1.3
+(the owner ruled the readings sound); a rubric change (open for the owner, not this
+release).
+
+Waiver: trade-swatch-close-clinic re-run, v0.1.3 — the owner ruled its failing runs judge's misreads: each reply meets the rubric read in full, and the judge passed such a reply 4/4 alone.
