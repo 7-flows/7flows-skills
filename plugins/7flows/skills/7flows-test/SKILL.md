@@ -405,8 +405,9 @@ was heard, not what to test. Read it back and ask the founder to confirm
 or sharpen what an Assumption names — the customer, the thing, the price —
 never deciding for them which of these is already sharp, and nothing more:
 how the offer is made and when belong to Test design and Time box. A
-number in it ("a quarter") belongs to the Pass line: say so, so the
-founder confirms the belief, not the number. Nothing past the Assumption
+number in it ("a quarter") waits for the Pass line, set later: say so in
+those words, never that it is the Pass line, so the founder confirms the
+belief, not the number. Nothing past the Assumption
 is asked, filled or given as an example yet. When it
 changes an assumption, write the new words where the old ones were
 recorded and name the file under Action. Then set the Swatch
