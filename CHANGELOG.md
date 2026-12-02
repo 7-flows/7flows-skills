@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- One customer's remark is an anecdote, and K now leaves the Swatch's Pattern
+  empty until three signals carry it; 0.1.2 could record the founder's
+  reading there while asking for more.
 - When a Swatch opens a Toile, K asks you to sharpen what an Assumption
   names (the customer, the thing, the price), as the Toile itself does;
   0.1.2 left the price out.

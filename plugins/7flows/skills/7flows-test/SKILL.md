@@ -377,8 +377,9 @@ trade.
   are confused" goes back: what did they say, how many of them?
 - **Three before a pattern.** Fewer than three independent signals is an
   anecdote. Say so — "that's one customer; it's an anecdote so far" — and
-  ask for more signals before naming a Pattern. Keep the Swatch open
-  meanwhile.
+  ask for more signals before naming a Pattern, and leave Pattern empty:
+  the founder's reading stays in the conversation, not the record, until
+  three signals carry it. Keep the Swatch open meanwhile.
 - **Count, don't feel.** Strength is a number of signals and channels.
   Ten tickets or ten reviews from one angry customer are one signal.
 - **No "so what", no Swatch.** If the founder cannot finish "Because of
