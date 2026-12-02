@@ -2,6 +2,18 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-02 — 0.1.3 held: trade-swatch-close-clinic and the judge (two attempts spent)
+Context: 0.1.3's second full run (41/42) left trade-swatch-close-clinic short; its re-run
+went 0/3, K asking only the price. Attempt 1 (d665e69, "never deciding for them which is
+already sharp"): quick check 1/3, the replies now asking about all three. Attempt 2
+(4fa0628, "a number in it belongs to the Pass line: say so"): checks 2/3 and 2/3 ($1.10
+each). Every failing session kept (`--keep-temp`) has clean records: the Swatch closed
+with the founder's two fields, the Toile holding only its Assumption. One failing reply,
+graded alone by the same judge model (Sonnet 5.5) with the same rubric, passed 4 of 4;
+inside the eval it failed 3-0. The last failing reply calls "a quarter" "your Pass line",
+which a judge may read as filling that field. The judges' reasons are not kept.
+Open to the owner: a third attempt, a third full run as is, or a ruling on the judge.
+
 ## 2026-12-01 — Tooling on current versions (owner's rule)
 Context: the owner, at the factory's finish: every suite on the most recent versions. This
 repo pinned CPython 3.14, a uv_build cap (<0.13) that excluded the current backend, its
