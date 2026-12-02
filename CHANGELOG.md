@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The plugin's icon (`.claude-plugin/icon.png`), shown by Claude Desktop and the plugin directory: the 7 in Albert Sans Light over a rust rule, on paper under the graphite band.
+
 ### Changed
 
 - The repository is now `7-flows/7flows-skills`, so Claude Desktop can hold
