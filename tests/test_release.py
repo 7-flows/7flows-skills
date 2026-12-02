@@ -13,6 +13,7 @@ from sevenflows.release import (
     eval_cases,
     refusals,
     release,
+    waived,
 )
 
 CHANGED = datetime(2026, 10, 12, 9, 0, tzinfo=UTC)
@@ -441,4 +442,75 @@ def test_the_tagged_changelog_dates_the_release(tmp_path: Path, heading: str) ->
     assert release(tmp_path, "0.1.0", results, Git(tmp_path), dry_run=True) == [
         "CHANGELOG.md does not date 0.1.0:"
         " write `## [0.1.0] - YYYY-MM-DD` before tagging"
+    ]
+
+
+# The owner may waive C22's perfect re-run for one case of one version, in
+# ADR.md, with the reason; the full run's failures must still be read.
+WAIVER = (
+    "Waiver: toile-quick re-run, v0.1.0 — the owner ruled the judge's fails misreads\n"
+)
+
+
+def test_a_waived_case_ships_on_a_short_rerun() -> None:
+    assert (
+        refusals(short_run(), CASES, CHANGED, [rerun(0.89)], READ, {"toile-quick"})
+        == []
+    )
+
+
+def test_a_waiver_never_excuses_an_unread_failure() -> None:
+    assert refusals(
+        short_run(), CASES, CHANGED, [rerun(0.89)], "", {"toile-quick"}
+    ) == ["toile-quick run 2 failed and is not logged as a misread with its reason"]
+
+
+def test_a_waiver_never_stands_in_for_the_rerun() -> None:
+    assert refusals(short_run(), CASES, CHANGED, [], READ, {"toile-quick"}) == [
+        "toile-quick scored 0.67, not 1.00, and has no fresh re-run"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("adr", "version", "cases"),
+    [
+        (WAIVER, "0.1.0", {"toile-quick"}),
+        (WAIVER, "0.1.1", set()),
+        ("Waiver: toile-quick re-run, v0.1.0 —\n", "0.1.0", set()),
+        ("  Waiver: toile-quick re-run, v0.1.0 — indented, quoted\n", "0.1.0", set()),
+        (
+            "Waiver: toile-quick-2 re-run, v0.1.0 — another case\n",
+            "0.1.0",
+            {"toile-quick-2"},
+        ),
+    ],
+)
+def test_a_waiver_names_its_case_its_version_and_its_reason(
+    adr: str, version: str, cases: set[str]
+) -> None:
+    assert waived(adr, version) == cases
+
+
+def test_a_release_reads_the_waivers_in_adr(tmp_path: Path) -> None:
+    results = make_repo(tmp_path)
+    results.write_text(json.dumps(short_run()))
+    again = results.parent.parent / "rerun" / "aggregate-result.json"
+    again.parent.mkdir()
+    again.write_text(json.dumps(rerun(0.89)))
+    (tmp_path / "evals" / "readings").mkdir()
+    (tmp_path / "evals" / "readings" / "v0.1.0.md").write_text(READ)
+    assert release(
+        tmp_path, "0.1.0", results, Git(tmp_path), dry_run=True, reruns=[again]
+    ) == ["toile-quick re-run scored 0.89, not 1.00"]
+    (tmp_path / "ADR.md").write_text("# ADR\n\n" + WAIVER)
+    assert (
+        release(tmp_path, "0.1.0", results, Git(tmp_path), dry_run=True, reruns=[again])
+        == []
+    )
+
+
+def test_a_waiver_excuses_a_score_never_a_rerun_cut_short() -> None:
+    short = result(case("toile-quick", runs=2), started="2026-10-12T11:00:00.000Z")
+    assert refusals(short_run(), CASES, CHANGED, [short], READ, {"toile-quick"}) == [
+        "toile-quick re-run ran 2 times, not 3"
     ]

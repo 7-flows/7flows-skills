@@ -10,6 +10,11 @@ when the re-run is perfect and each failed run of the full run is logged in
 evals/readings/v<version>.md as a judge's misread, with the reason:
 
     - toile-quick run 2: misread — one question; the judge counted the hint
+
+The owner alone may waive the perfect re-run for one case of one version, in
+ADR.md, with the reason; the full run's failures must still be read:
+
+    Waiver: toile-quick re-run, v0.1.3 — the owner ruled the judge's fails misreads
 """
 
 import json
@@ -80,12 +85,19 @@ def _read(name: str, run: int, readings: str) -> bool:
     return re.search(entry, readings, re.MULTILINE) is not None
 
 
+def waived(adr: str, version: str) -> set[str]:
+    """The cases whose short re-run the owner waived for this version in ADR.md."""
+    entry = rf"^Waiver: (\S+) re-run, v{re.escape(version)}\s+[—-]+\s*\S"
+    return set(re.findall(entry, adr, re.MULTILINE))
+
+
 def refusals(
     result: Any,
     cases: set[str],
     changed_at: datetime,
     reruns: Sequence[Any] = (),
     readings: str = "",
+    waivers: set[str] | frozenset[str] = frozenset(),
 ) -> list[str]:
     """Every reason this eval run can't carry a release; empty means it can."""
     if result.get("partial"):
@@ -116,7 +128,9 @@ def refusals(
         if rerun is None:
             found.append(f"{name} {short}, and has no fresh re-run")
             continue
-        if (again := _short(rerun)) is not None:
+        again = _short(rerun)
+        # a waiver excuses the judge's score, never a re-run cut short
+        if again is not None and not (name in waivers and again.startswith("scored")):
             found.append(f"{name} re-run {again}")
         found += [
             f"{name} run {n} failed and is not logged as a misread with its reason"
@@ -219,6 +233,10 @@ def release(
     found += _staged(root, (results, *reruns), run)
     log = root / "evals" / "readings" / f"v{version}.md"
     readings = log.read_text(encoding="utf-8") if log.is_file() else ""
+    adr = root / "ADR.md"
+    waivers = (
+        waived(adr.read_text(encoding="utf-8"), version) if adr.is_file() else set()
+    )
     changed = run(["git", "log", "-1", "--format=%cI", "--", *GRADED]).strip()
     found += refusals(
         loaded[0],
@@ -226,6 +244,7 @@ def release(
         datetime.fromisoformat(changed),
         loaded[1:],
         readings,
+        waivers,
     )
     if found or dry_run:
         return found
