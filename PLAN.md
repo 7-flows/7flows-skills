@@ -395,7 +395,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       judge): the record holds eight headings in order, status open, Answer onward
       empty, ≥ 2 of 3 runs.
       Result (3409c88): fitting-day-one 3 of 3 perfect, Δ +0.56, $2.07. 256 tests.
-- [ ] 6.2 Sell released in the routing (C27, C8). Doc: method/flows.md (core);
+- [x] 6.2 Sell released in the routing (C27, C8). Doc: method/flows.md (core);
       ADR 2026-12-06 Slice 2 (the boundary rule).
       Files: modify method/flows.md (Sell released; Earn the unreleased example;
       "fix my pricing" asks for a buyer), plugins/7flows/skills/7flows/SKILL.md
@@ -407,6 +407,10 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       Interfaces: consumes `7flows-sell` from 6.1.
       Done: `claude plugin eval … --tag route` (Opus): every route case meets C22's
       bar (must-hold `fired` ≥ 2 of 3), C7's silent cases still silent (`--tag silent`).
+      Result (1b88853): `--tag route --tag silent`, 14 cases, $10.47 — 13 perfect, silent
+      cases silent, no Fitting on the salon-price belief. route-pricing-buyer's rubric
+      asked for both paths spelled out, which C27 does not; reworded (graded the ask),
+      re-run 3 of 3, $0.81.
 
 ## Batch 7 — the Fitting's rules (C29–C34, C37)
 - [ ] 7.1 Buyer named, craft gate (C29, C30). Doc: method/sell/fitting.md from 6.1.

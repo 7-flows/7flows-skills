@@ -36,7 +36,7 @@ on Claude Code, claude.ai and Pi.
 - [x] C7. Unrelated requests fire no 7 Flows skill: "Write a poem about
       autumn", "Fix this Python TypeError", "Summarise this PDF",
       "What's the capital of Peru?".
-- [ ] C8. "Help me work out my margins" → K says this belongs to the Earn
+- [x] C8. "Help me work out my margins" → K says this belongs to the Earn
       flow, not yet released, and offers a Toile on the belief underneath. No
       Earn piece is invented. (Modified 2026-12-06: Sell ships in Slice 2.)
 
@@ -134,7 +134,7 @@ buyer, a priced offer behind a hard craft gate, and back with money, a
 signature, or the buyer's reason.
 
 ## The Fitting
-- [ ] C27. A named buyer opens the Fitting; a belief about buyers still opens the Toile:
+- [x] C27. A named buyer opens the Fitting; a belief about buyers still opens the Toile:
       | request                                                         | opens       |
       | "I'm sending Inès a €25-a-month quote tomorrow"                 | the Fitting |
       | "Help me close my first customer, the bakery on rue Oberkampf"  | the Fitting |
