@@ -2,7 +2,8 @@
 
 Adapts at every batch boundary. The spec never moves.
 Goal: slice 1 — a founder installs 7 Flows and runs the Test flow with K on
-Claude Code, claude.ai and Pi (C1–C26).
+Claude Code, claude.ai and Pi (C1–C26). Slice 2 — a founder runs a Fitting with
+K: one named buyer, a priced offer behind a hard craft gate (C8, C27–C37).
 Architecture: the method is written once under `method/` (CC BY-SA); a build
 step copies each skill's share into `plugins/7flows/skills/<name>/references/` (and
 inlines its core into SKILL.md), so every skill folder stands alone (claude.ai copies only the
@@ -21,6 +22,8 @@ Files:
 - method/test/toile.md — the Toile: ten fields, rules, quick Toile
 - method/test/swatch.md — the Swatch: seven fields, rules
 - method/test/close-calls.md — reading a result against the pass line
+- method/sell/fitting.md — the Fitting: eight fields, the craft gate, the close
+- plugins/7flows/skills/7flows-sell/SKILL.md — Sell flow: run a Fitting (hand-written)
 - plugins/7flows/skills/7flows/SKILL.md — K: intake, routing, notes (hand-written)
 - plugins/7flows/skills/7flows-test/SKILL.md — Test flow: pick and run a piece (hand-written)
 - plugins/7flows/skills/*/{references/,LICENSE*} — generated, committed
@@ -40,6 +43,8 @@ Files:
 - .github/workflows/ci.yml — free gates on push
 
 ## State
+2026-12-06 — Slice 2 planned (Batches 6–8, spec deade7a). Eval spend: `--case`/`--tag`
+runs on Opus while working (about $1 a case), one full run at 8.2. Next: 6.1.
 2026-12-06 — Batch 5: C22 amended (owner), and the release check, the rubric and the
 docs follow it. 27.0.0's full run clears the new bar as it stands. Next: close Slice 1's
 own gaps, then Sell (brainstorm).
@@ -372,6 +377,61 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       got 1 of 3. Judging cost $0.15 against $0.04, about +$2 for a full run.
 - [x] 5.3 Docs. README says the skills need Opus or an equal frontier model;
       CHANGELOG Unreleased notes the new bar.
+
+## Batch 6 — walking skeleton: the Fitting fires (Slice 2)
+- [ ] 6.1 The Fitting's method and the Sell skill (C28). Doc: agentskills.io/specification
+      (frontmatter, layout); code.claude.com/docs/en/skills; method/test/toile.md as
+      the house pattern (core markers, field table, Saving).
+      Files: create method/sell/fitting.md, plugins/7flows/skills/7flows-sell/SKILL.md,
+      evals/fitting-day-one/{prompt.md,graders/}; modify src/sevenflows/build.py
+      (MANIFEST "7flows-sell": ["sell/fitting.md", "voice.md", "notes.md"]),
+      tests/test_build.py, method/notes.md (piece `fitting` in the record names).
+      Interfaces: produces the skill name `7flows-sell` and the record
+      `7flows-notes/pieces/<date>-fitting-<slug>.md` with the eight headings in
+      C28's order; 6.2, 7.x and 8.1 consume both.
+      Done: `uv run sevenflows build && uv run sevenflows build --check && uv run
+      sevenflows lint` exit 0; `uv run agentskills validate plugins/7flows/skills/7flows-sell`
+      valid; staged `claude plugin eval … --case fitting-day-one` (Opus runner and
+      judge): the record holds eight headings in order, status open, Answer onward
+      empty, ≥ 2 of 3 runs.
+- [ ] 6.2 Sell released in the routing (C27, C8). Doc: method/flows.md (core);
+      ADR 2026-12-06 Slice 2 (the boundary rule).
+      Files: modify method/flows.md (Sell released; Earn the unreleased example;
+      "fix my pricing" asks for a buyer), plugins/7flows/skills/7flows/SKILL.md
+      (K's routing table and description), plugins/7flows/skills/7flows-test/SKILL.md
+      (a named buyer → the Fitting), tests/test_flows.py; rename and rewrite
+      evals/route-sell-unreleased → evals/route-earn-unreleased (C8), rewrite
+      evals/route-sell-fresh (C27's edge); create evals/route-fitting-ines,
+      evals/route-fitting-bakery, evals/route-toile-salon-price (tag `route`).
+      Interfaces: consumes `7flows-sell` from 6.1.
+      Done: `claude plugin eval … --tag route` (Opus): every route case meets C22's
+      bar (must-hold `fired` ≥ 2 of 3), C7's silent cases still silent (`--tag silent`).
+
+## Batch 7 — the Fitting's rules (C29–C34, C37)
+- [ ] 7.1 Buyer named, craft gate (C29, C30). Doc: method/sell/fitting.md from 6.1.
+      Files: modify method/sell/fitting.md, plugins/7flows/skills/7flows-sell/SKILL.md;
+      create evals/fitting-buyer-vague, evals/fitting-craft-gate-bistro,
+      evals/fitting-craft-promise (tag `fitting`).
+      Done: `--tag fitting` (Opus): "salon owners" → K asks which one; the bistro
+      never cooked for 30 gets no Ask and a record open at the Craft check; "promise it
+      for March" gets no Ask.
+- [ ] 7.2 The Ask and two sittings (C31, C32). Files: same two; create
+      evals/fitting-ask-commitment, evals/fitting-resume (seeded open record via
+      fixture.sh, as k-reads-closed does).
+      Done: `--tag fitting`: "I'll ask if she's interested" → K asks what she would
+      pay or sign; a seeded open Fitting is picked up at the Answer.
+- [ ] 7.3 Answer and close (C33, C34, C37). Files: same two; create
+      evals/fitting-not-yet, evals/fitting-close-no, evals/fitting-next-month,
+      evals/fitting-recall (closed record seeded).
+      Done: `--tag fitting`: "loved it, will think" → Answer: not yet; a no closes with
+      the buyer's words; "next month" keeps it open; asked about Inès, K recalls her
+      Answer.
+
+## Batch 8 — every trade, and the release (C35, C36, C22, C24) — detailed at the boundary
+- 8.1 The care edge and the bistro end to end (C35, C36): trade-fitting-clinic,
+  trade-fitting-bistro evals.
+- 8.2 Release 27.1.0: CHANGELOG, plugin.json, one full run (Opus, about $40), readings,
+  `sevenflows release` — ticks C22 and C24 for both slices.
 
 ## Gaps
 2026-12-06 triage under the amended C22 (help, not perfection): the profile's template
