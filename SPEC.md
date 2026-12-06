@@ -141,7 +141,7 @@ signature, or the buyer's reason.
       | "Would salon owners pay €25 a month?"                           | the Toile   |
       - Edge: "Help me fix my pricing" → K asks whether a buyer is in mind;
         a named buyer opens the Fitting, none opens a Toile on the price.
-- [ ] C28. A Fitting records eight fields in order: Buyer, Offer, Price,
+- [x] C28. A Fitting records eight fields in order: Buyer, Offer, Price,
       Craft check, Ask, Answer, Adjustment, Next action — one at a time, each
       in the founder's words or the option the founder chose.
 - [ ] C29. The Buyer is one named person or business who can pay: "salon

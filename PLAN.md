@@ -379,7 +379,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       CHANGELOG Unreleased notes the new bar.
 
 ## Batch 6 — walking skeleton: the Fitting fires (Slice 2)
-- [ ] 6.1 The Fitting's method and the Sell skill (C28). Doc: agentskills.io/specification
+- [x] 6.1 The Fitting's method and the Sell skill (C28). Doc: agentskills.io/specification
       (frontmatter, layout); code.claude.com/docs/en/skills; method/test/toile.md as
       the house pattern (core markers, field table, Saving).
       Files: create method/sell/fitting.md, plugins/7flows/skills/7flows-sell/SKILL.md,
@@ -394,6 +394,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       valid; staged `claude plugin eval … --case fitting-day-one` (Opus runner and
       judge): the record holds eight headings in order, status open, Answer onward
       empty, ≥ 2 of 3 runs.
+      Result (3409c88): fitting-day-one 3 of 3 perfect, Δ +0.56, $2.07. 256 tests.
 - [ ] 6.2 Sell released in the routing (C27, C8). Doc: method/flows.md (core);
       ADR 2026-12-06 Slice 2 (the boundary rule).
       Files: modify method/flows.md (Sell released; Earn the unreleased example;
