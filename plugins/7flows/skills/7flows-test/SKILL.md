@@ -21,6 +21,9 @@ and [the Swatch](references/swatch.md) hold the full text.
 - A belief, an idea, "will this work?" → the Toile.
 - Signals — "customers keep saying…", tickets, reviews, interviews, a
   number that moved → the Swatch.
+- A named buyer and an offer to put in front of them — "I'm sending Inès a
+  quote tomorrow" → not a Toile: that is a Fitting, from the Sell flow.
+  Say so in one line and run it with the `7flows-sell` skill.
 
 ## Run it
 
