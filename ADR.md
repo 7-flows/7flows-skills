@@ -343,3 +343,19 @@ Rejected: re-rolling the clinic re-run until it passes (C22 grants one); holding
 release).
 
 Waiver: trade-swatch-close-clinic re-run, v0.1.3 — the owner ruled its failing runs judge's misreads: each reply meets the rubric read in full, and the judge passed such a reply 4/4 alone.
+
+## 2026-12-06 — 27.0.0 released on the owner's waiver, three full-run failures unread [C22]
+
+Context: 41 of 42 cases perfect; trade-swatch-close-clinic failed `asks-assumption` 3 of 3,
+and its one re-run scored 1/3. The re-run's two failures were read in their kept folders
+and meet the rubric (evals/readings/v27.0.0.md); the full run's three were never read, its
+folders gone with the run.
+Decision: the owner waived the re-run's score and ruled the full run's three failures
+misreads unread ("Log on your ruling"). This goes past the 0.1.3 entry above, where a
+waiver "never excuses an unread failure of the full run": an owner's exception for this
+version only. Every full run now keeps its folders (`--keep-temp`), so no failure goes
+unread again.
+Rejected: a fresh full run with folders kept (offered and recommended; the owner chose the
+ruling); holding 27.0.0.
+
+Waiver: trade-swatch-close-clinic re-run, v27.0.0 — the owner ruled its failing runs judge's misreads: the re-run's two read in full meet the rubric; the full run's three, unread, ruled on the same grounds.
