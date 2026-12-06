@@ -57,7 +57,7 @@ Green means exit 0, evidence pasted. All gates, end of every task; Currency only
 - Skills: `uv run sevenflows build --check && uv run sevenflows lint`
 - Spec: `for s in plugins/7flows/skills/*/; do uv run agentskills validate "$s" || exit 1; done`
 - Plugin: `claude plugin validate . --strict`
-- Currency (before any release; weekly, `currency.yml`): `GH_TOKEN="$(gh auth token)" uv run --project ../skills-factory factory currency 7flows-skills`
+- Currency (before any release; on demand, `currency.yml`; the weekly run is the factory's): `GH_TOKEN="$(gh auth token)" uv run --project ../skills-factory factory currency 7flows-skills`
 
 ## Flow
 Announce the active skill ("→ implement, task 2.1"):
