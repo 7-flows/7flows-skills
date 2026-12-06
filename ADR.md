@@ -2,6 +2,23 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-06 — Slice 2: Sell's Fitting runs a real sale, behind a hard craft gate
+
+Context: Sell is the flow founders ask for most (K already routes pricing to it as
+unreleased). The owner's frame: avoid the builder syndrome (never asking for the order),
+and equally the "sales guy founder without real craft" (selling what they cannot make).
+Decision (owner, brainstorm 2026-12-06): the Fitting puts a priced offer in front of one
+named buyer and ends in money or a signature, or the buyer's exact reason. Eight fields,
+two sittings: Buyer, Offer, Price, Craft check, Ask | Answer, Adjustment, Next action
+(48 hours). A yes without money or a signature is "not yet". The craft check is a hard
+gate: no Ask goes out until the founder names what is delivered, by when, by whose hands,
+and it has been made at least once (a sample counts). Boundary: a belief about buyers is
+a Toile; a named buyer with an offer to put in front of them is a Fitting. Measured by
+trigger evals on both sides. Ships as a third skill, `7flows-sell`.
+Rejected: the fitting rounds (3–5 buyers per piece, too close to a pipeline); a
+repeatable sales motion or CRM; sales scripts and email sequences; price and margin math
+(Earn's); K playing the buyer to rehearse; the craft check as a warning only.
+
 ## 2026-12-06 — One engine: claude.ai and Pi need no acceptance of their own [C2, C3, C19]
 
 Context: Slice 1 held C2, C3 and C19's edge open for a manual claude.ai pass (task 4.4),
