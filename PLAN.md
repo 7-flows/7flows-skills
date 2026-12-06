@@ -187,7 +187,9 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
   keep only user/assistant rows and replace machine paths — the raw
   transcript carries the home path and the system prompt (public repo).
 - Evals since 2026-12-01: `staged=$(uv run sevenflows stage) && claude plugin
-  eval "$staged" …` (the runner refuses `--eval-dir ..` and symlinked roots, so
+  eval "$staged" --runs 3 --trust-plugin --scaffold --allow-tools Write Edit Bash --model
+  claude-opus-5-5 --judge-model claude-sonnet-5-5 --no-publish` (a run without the grants
+  cannot save a Toile: 27.0.0's first run, 2026-12-06, stopped partial; the runner refuses `--eval-dir ..` and symlinked roots, so
   stage copies). Stage refuses uncommitted plugins/, evals/, method/ and stamps
   the copy with HEAD's graded trees (evals/readings left out: written after the
   run); `release` takes only results from under build/eval/7flows whose stamp is
