@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [27.0.0] - 2026-12-06
+
+### Changed
+
+- Year versions, as Apple does: 27.0.0 is the 2027 line, its minor and patch
+  numbers counting features and fixes within the year. The plugin works as 0.1.3
+  did; only its number moves, with every Bluewaves and 7 Flows plugin.
+
 ## [0.1.3] - 2026-12-02
 
 ### Added

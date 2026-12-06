@@ -2,6 +2,14 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-06 — Year versions: 7flows at 27.0.0
+
+The owner's decision (2026-12-02) that every plugin carries an Apple-like year version once
+the Media Factories extension shipped; the Bluewaves marketplaces moved first (27.0.0). The
+owner's go for this one: "Yes to all" (2026-12-06). 0.1.3 becomes 27.0.0 with no graded
+text changed but the version; the release still takes its full fresh run under C22, as
+every release does. Minor counts features and patch fixes within a year; v0.1.x tags stay.
+
 ## 2026-12-02 — 0.1.3 held: trade-swatch-close-clinic and the judge (two attempts spent)
 Context: 0.1.3's second full run (41/42) left trade-swatch-close-clinic short; its re-run
 went 0/3, K asking only the price. Attempt 1 (d665e69, "never deciding for them which is
