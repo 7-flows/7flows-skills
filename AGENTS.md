@@ -14,8 +14,7 @@ always knows the next mode to run, and every mode ends in proof.
 - Skills: Agent Skills standard; router skill + 7 flow skills; coach persona K
 - Distribution: Claude Code plugin + marketplace; `.agents/skills` agents
 - Tooling: Python 3.15, uv 0.13, pytest 9, ruff 0.17, mypy 2 (strict)
-- Constraint: evals meet the release bar (C22) on Claude Code with Opus;
-  claude.ai and Pi checked by hand before a release
+- Constraint: evals meet the release bar (C22) on Claude Code with Opus
 - Constraint: method CC BY-SA 4.0, code Apache-2.0; skills in English
 - Constraint: SemVer + Keep a Changelog; commits land on main directly
 

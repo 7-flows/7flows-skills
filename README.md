@@ -85,7 +85,7 @@ The skills follow the [Agent Skills](https://agentskills.io) standard. An
 agent that reads `.agents/skills/` can use them: run
 `npx skills add 7-flows/7flows-skills`, or copy `plugins/7flows/skills/7flows` and
 `plugins/7flows/skills/7flows-test` into your project's `.agents/skills/`.
-Releases are evaluated on Claude Code; claude.ai and Pi are checked by hand.
+Releases are evaluated on Claude Code; claude.ai and Pi run the same skills alike.
 Other agents may work.
 
 ## Your notes

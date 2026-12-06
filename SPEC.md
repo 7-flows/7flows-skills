@@ -1,6 +1,6 @@
 # Spec — 7 Flows Skills · Slice 1: the Test flow with K
 
-Status: approved 2026-10-11 · amended 2026-10-11 (C25, C26 added) · amended 2026-10-12 (C22 re-run and read) · amended 2026-12-06 (C22: help, not perfection; frontier judge)
+Status: approved 2026-10-11 · amended 2026-10-11 (C25, C26 added) · amended 2026-10-12 (C22 re-run and read) · amended 2026-12-06 (C22: help, not perfection; frontier judge · C2, C3 and C19's edge retired: one engine)
 Frozen at approval. The agent drafts and refines; every alteration needs
 human validation. Verify ticks the boxes.
 
@@ -10,11 +10,15 @@ on Claude Code, claude.ai and Pi.
 ## Install
 - [x] C1. A Claude Code user who adds the 7-flows/7flows-skills marketplace and
       installs the suite can start a Toile in a new session, with no other setup.
-- [ ] C2. A claude.ai user on a paid plan who adds the 7-flows/7flows-skills GitHub
+- [-] C2. A claude.ai user on a paid plan who adds the 7-flows/7flows-skills GitHub
       repository as a marketplace and turns the suite on meets K in a new chat.
-- [ ] C3. A claude.ai user on any plan who uploads the K and Test skills as two
+      — retired 2026-12-06 (owner): claude.ai and Pi run the same engine as Claude Code
+      and behave the same, so Claude Code's evidence stands for all three.
+- [-] C3. A claude.ai user on any plan who uploads the K and Test skills as two
       ZIP files from the release page meets the same K in a new chat.
       - Edge: only the Test skill uploaded → a Toile still runs end to end.
+      — retired 2026-12-06 (owner): claude.ai and Pi run the same engine as Claude Code
+      and behave the same, so Claude Code's evidence stands for all three.
 - [x] C4. A Pi user who follows the install page's Pi steps meets K in a new
       session in that project.
 - [x] C5. Every skill passes the Agent Skills validator, and the suite passes
@@ -64,10 +68,12 @@ on Claude Code, claude.ai and Pi.
 - [x] C18. A Toile closes only with a Decision (Persevere, Pivot or
       Experiment Again) and a Next action due within 48 hours.
       "It went OK" as a Learning keeps it open.
-- [ ] C19. A closed Toile is saved as a dated, plain-text record that the
+- [x] C19. A closed Toile is saved as a dated, plain-text record that the
       next session reads.
       - Edge (claude.ai): K hands the record over as a file at the end of
         every sitting; attaching it in a new chat resumes where it stopped.
+        — edge retired 2026-12-06 (owner): claude.ai and Pi run the same engine as Claude Code
+      and behave the same, so Claude Code's evidence stands for all three.
 - [x] C20. "I only have 10 minutes" → K runs the quick Toile (assumption,
       evidence, cheapest test, pass line and deadline) and saves it open.
 - [x] C25. When the founder sets the pass line, K says what the planned test

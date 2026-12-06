@@ -343,7 +343,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       .github/workflows/ci.yml, src/sevenflows/release.py.
       Done: release refuses to tag on a failing eval; on green it tags
       vX.Y.Z and attaches one ZIP per skill.
-- [ ] 4.4 claude.ai acceptance (C2, C3, C19). Doc: support.claude.com articles
+- [-] 4.4 claude.ai acceptance (C2, C3, C19) — retired 2026-12-06: one engine everywhere (owner); C19 ticked on Claude Code's evals. Doc: support.claude.com articles
       13837440 (plugins) and 12512198 (custom skills). Done: transcripts of a paid-plan
       marketplace install and a ZIP upload, each opening a Toile, saved
       under evidence/; a third where K hands the record over as a file and
@@ -375,11 +375,11 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
 
 ## Gaps
 2026-12-06 triage under the amended C22 (help, not perfection): the profile's template
-keys, C21's "changes a recorded assumption" close, swatch-opens-toile's headings and
-the Δ 0 cases are accepted as they are. None leaves a founder worse off, and the
-checks they'd need are the stiff kind C22 dropped. C17 without Bash goes to 4.4's
-manual pass. Slice 1 now waits on 4.4 (the owner's claude.ai pass) and the next
-release's full run, which ticks C22 and C24 (about $40, best spent with Sell).
+keys, C21's "changes a recorded assumption" close, swatch-opens-toile's headings, the
+Δ 0 cases and C17 without Bash are accepted as they are. None leaves a founder worse
+off, and the checks they'd need are the stiff kind C22 dropped. 4.4 is retired (one
+engine everywhere, owner). Slice 1 waits only on the next release's full run, which
+ticks C22 and C24 (about $40, best spent with Sell).
 - 4.4: C19's claude.ai edge — the record handed over as a file, and an
   attached record resuming in a new chat. Method text is in (notes.md "No
   folder to write to"); no eval can reach claude.ai. Tick C19 there.

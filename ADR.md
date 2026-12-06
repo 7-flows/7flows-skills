@@ -2,6 +2,18 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-06 — One engine: claude.ai and Pi need no acceptance of their own [C2, C3, C19]
+
+Context: Slice 1 held C2, C3 and C19's edge open for a manual claude.ai pass (task 4.4),
+and CLAUDE.md asked for claude.ai and Pi checks before each release.
+Decision (owner, 2026-12-06): "Claude.ai now runs on your exact same engine and behaves the
+same. Same for Pi… the harness doesn't change or alter the end result. The 3 environments
+now belong to the past." C2, C3 and C19's claude.ai edge are retired; C19 is ticked on
+Claude Code's evals (toile-record-saved, k-reads-closed); task 4.4 is retired; CLAUDE.md's
+constraint reads "evals meet the release bar (C22) on Claude Code with Opus". The README
+keeps the claude.ai and Pi install steps. method/notes.md keeps its no-folder fallback,
+which changes no graded text.
+
 ## 2026-12-06 — The release bar measures help, not perfection; Opus judges [C22]
 
 Context: no release from 0.1.3 to 27.0.0 passed C22 without a waiver. Each scored 41 of 42
