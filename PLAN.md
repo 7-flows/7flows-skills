@@ -40,6 +40,9 @@ Files:
 - .github/workflows/ci.yml — free gates on push
 
 ## State
+2026-12-06 — Batch 5: C22 amended (owner), and the release check, the rubric and the
+docs follow it. 27.0.0's full run clears the new bar as it stands. Next: close Slice 1's
+own gaps, then Sell (brainstorm).
 2026-12-01 — packaging to the house standard (skills factory batch 4.1, ADR):
 the plugin is plugins/7flows, evals run on `sevenflows stage`'s copy, Pi
 reads package.json. No skill or method text changed; still 0.1.0 until the
@@ -196,8 +199,9 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
   HEAD's. Re-staging keeps earlier results only under an unchanged stamp; after a
   graded change it refuses until the old results are moved aside.
 - Release order: bump plugin.json and date the CHANGELOG entry, commit and push,
-  stage, run, read (evals/readings/v<version>.md: a misread is the only way a failed
-  run ships), release. plugin.json is graded, so a bump after the run makes it
+  stage, run, read what fell short into evals/readings/v<version>.md for the owner,
+  release. With no skill, method or eval change since the last tag, skip stage and
+  run: `sevenflows release X.Y.Z` without --results. plugin.json is graded, so a bump after the run makes it
   stale; the tag carries the CHANGELOG as it is, so release refuses an undated one.
 - Plugin version unchanged → `plugin update` keeps the old cache; a fresh
   check needs uninstall + install (bump the version at release).
@@ -357,11 +361,16 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       Result: 249 tests pass. The 27.0.0 full run (02:16 UTC, $37.66) gets no
       refusals under the new bar: judged 99 of 102 (97%), Δ +0.32, and its
       three asks-assumption misses show as shortfalls.
-- [ ] 5.2 Opus judges, outcome rubrics. Files: PLAN eval command
+- [x] 5.2 Opus judges, outcome rubrics. Files: PLAN eval command
       (`--judge-model claude-opus-5-5`); evals/*/graders/asks-assumption.md, then
       any judged rubric that grades wording over help. Done: `--tag` run on the
       changed cases, cost noted against the Sonnet runs.
-- [ ] 5.3 Docs. README says the skills need Opus or an equal frontier model;
+      Result: only trade-swatch-close-clinic's asks-assumption graded wording
+      (587d30b); the other 35 judged rubrics grade what the method asks. Its
+      case run, Opus runner and Opus judge (23:05 UTC, $1.13): 1.00 with,
+      Δ +0.44, asks-assumption 3 of 3. The Sonnet re-run on the old rubric
+      got 1 of 3. Judging cost $0.15 against $0.04, about +$2 for a full run.
+- [x] 5.3 Docs. README says the skills need Opus or an equal frontier model;
       CHANGELOG Unreleased notes the new bar.
 
 ## Gaps

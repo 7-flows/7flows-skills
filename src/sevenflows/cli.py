@@ -78,9 +78,13 @@ def main(argv: list[str] | None = None) -> int:
         except subprocess.CalledProcessError as error:
             print(f"{' '.join(error.cmd)} failed: {error.stderr.strip()}")
             return 1
-        if args.results is not None and args.results.is_file():
-            # C22: what fell short is shown to the owner, not argued
-            loaded = json.loads(args.results.read_text(encoding="utf-8"))
+        if args.results is not None:
+            # C22: what fell short is shown to the owner, not argued. A file
+            # that can't be read is already among the refusals.
+            try:
+                loaded = json.loads(args.results.read_text(encoding="utf-8"))
+            except OSError, ValueError:
+                loaded = {"cases": []}
             for short in shortfalls(loaded):
                 print(f"fell short: {short}")
         for reason in refused:

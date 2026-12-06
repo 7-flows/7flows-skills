@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The release bar measures help, not perfection: with the plugin the suite
+  scores at least 0.2 above no plugin, at least 90% of judged checks pass, and
+  each case's must-hold checks (the right skill fires, silence elsewhere,
+  records saved, no banned words, the care edge) pass in 2 of 3 runs. Runs and
+  judges are Claude Opus 5.5. A release that changes no skill, method or eval
+  text needs no eval run.
+
 ## [27.0.0] - 2026-12-06
 
 ### Changed

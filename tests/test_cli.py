@@ -154,3 +154,13 @@ def test_release_shows_what_fell_short_before_its_verdict(
     assert capsys.readouterr().out == (
         "fell short: toile-quick run 1: asks\nwould release v0.1.0\n"
     )
+
+
+def test_unreadable_results_are_refused_not_a_traceback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "r.json").write_text("{not json")
+    monkeypatch.setattr(cli, "release", lambda *a, **k: ["cannot read r.json"])
+    monkeypatch.chdir(tmp_path)
+    assert main(["release", "0.1.0", "--results", "r.json"]) == 1
+    assert capsys.readouterr().out == "refused: cannot read r.json\n"

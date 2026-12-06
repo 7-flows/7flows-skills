@@ -13,9 +13,12 @@ Two skills ship today:
 - `7flows-test` — the Test flow: the Toile tests a belief, the Swatch reads
   what customers keep telling you.
 
+Test is the first of the seven flows. Sell, Earn, Gather, Choose, Make and
+Care are not released yet; K says so when your question belongs to one.
+
 **Models.** The skills are made for frontier models: Claude Opus 5.5 or a model of
 its class. A lighter model may answer a founder's question itself instead of opening
-the method, so the Toile never starts. Releases are evaluated on that class.
+the method, so the Toile never starts. Releases are run and judged on that class.
 
 ## Install
 
@@ -82,7 +85,8 @@ The skills follow the [Agent Skills](https://agentskills.io) standard. An
 agent that reads `.agents/skills/` can use them: run
 `npx skills add 7-flows/7flows-skills`, or copy `plugins/7flows/skills/7flows` and
 `plugins/7flows/skills/7flows-test` into your project's `.agents/skills/`.
-We test on Claude Code, claude.ai and Pi; others may work.
+Releases are evaluated on Claude Code; claude.ai and Pi are checked by hand.
+Other agents may work.
 
 ## Your notes
 
