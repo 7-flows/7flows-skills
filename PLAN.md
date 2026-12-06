@@ -374,6 +374,12 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       CHANGELOG Unreleased notes the new bar.
 
 ## Gaps
+2026-12-06 triage under the amended C22 (help, not perfection): the profile's template
+keys, C21's "changes a recorded assumption" close, swatch-opens-toile's headings and
+the Δ 0 cases are accepted as they are. None leaves a founder worse off, and the
+checks they'd need are the stiff kind C22 dropped. C17 without Bash goes to 4.4's
+manual pass. Slice 1 now waits on 4.4 (the owner's claude.ai pass) and the next
+release's full run, which ticks C22 and C24 (about $40, best spent with Sell).
 - 4.4: C19's claude.ai edge — the record handed over as a file, and an
   attached record resuming in a new chat. Method text is in (notes.md "No
   folder to write to"); no eval can reach claude.ai. Tick C19 there.
