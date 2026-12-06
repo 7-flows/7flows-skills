@@ -228,7 +228,7 @@ about it? A vague answer means the Toile is still on the table.
 - `profile.md` holds the business, from the intake.
 - `pieces/` holds one file per piece of work, named
   `<YYYY-MM-DD>-<piece>-<slug>.md`: the date it opened, the piece in
-  lowercase, and a few words of the belief.
+  lowercase, and a few words of the belief (for a Fitting, of the buyer).
 
 ## profile.md
 
@@ -269,8 +269,8 @@ English in every language; the words under them are the founder's.
 
 - Open pieces are work in progress: pick one up at its first empty field.
 - Closed pieces are what the business has learned. Recall the latest
-  Decision and Next action in one line, and never cut a Toile on a belief
-  already tested without saying so.
+  Decision (a Fitting's Answer) and Next action in one line, and never cut
+  a Toile on a belief already tested without saying so.
 
 ## No folder to write to
 

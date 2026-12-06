@@ -23,6 +23,19 @@ def test_the_toile_has_the_ten_fields_in_order() -> None:
     ]
 
 
+def test_the_fitting_has_the_eight_fields_in_order() -> None:
+    assert field_names(METHOD / "sell" / "fitting.md") == [
+        "Buyer",
+        "Offer",
+        "Price",
+        "Craft check",
+        "Ask",
+        "Answer",
+        "Adjustment",
+        "Next action",
+    ]
+
+
 def test_the_swatch_has_the_seven_fields_in_order() -> None:
     assert field_names(METHOD / "test" / "swatch.md") == [
         "Source",
@@ -51,9 +64,12 @@ def example_columns(piece: Path) -> list[list[str]]:
     return [list(column) for column in zip(*cells, strict=True)]
 
 
+PIECES = ("test/toile.md", "test/swatch.md", "sell/fitting.md")
+
+
 def test_every_piece_has_an_example_off_the_web() -> None:
-    for piece in ("toile.md", "swatch.md"):
-        columns = example_columns(METHOD / "test" / piece)
+    for piece in PIECES:
+        columns = example_columns(METHOD / piece)
         assert len(columns) >= 2, f"{piece}: one example column only"
         # A quoted example, not a dash or blank standing in for one.
         assert all(re.fullmatch(r'".{3,}"', c) for col in columns for c in col), (
@@ -76,3 +92,25 @@ def test_the_toile_tests_the_offer_never_the_care() -> None:
 
 def test_web_tools_wait_for_the_founder() -> None:
     assert "unless the founder brings" in toile_core()
+
+
+def fitting_core() -> str:
+    return (METHOD / "sell" / "fitting.md").read_text().split("<!-- core -->")[1]
+
+
+def prose(text: str) -> str:
+    # Method text wraps at any word: read it as one line, as a reader does.
+    return " ".join(text.split())
+
+
+def test_no_ask_goes_out_before_it_is_made_once() -> None:
+    core = fitting_core()
+    assert "No Ask before" in core
+    for kind in ("software", "service", "product"):
+        assert re.search(rf"^\s*\| {kind} +\|", core, re.MULTILINE), kind
+
+
+def test_the_fitting_sells_the_offer_never_the_care() -> None:
+    core = prose(fitting_core())
+    assert "never a change to the care" in core
+    assert "a Fitting on the offer instead" in core

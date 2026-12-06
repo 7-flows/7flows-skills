@@ -26,6 +26,8 @@ MANIFEST: dict[str, list[str]] = {
         "voice.md",
         "notes.md",
     ],
+    # The Sell skill stands alone too.
+    "7flows-sell": ["sell/fitting.md", "voice.md", "notes.md"],
 }
 
 Manifest = Mapping[str, Sequence[str]]

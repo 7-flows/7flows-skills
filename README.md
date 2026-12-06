@@ -4,17 +4,20 @@
 [![Claude Code plugin marketplace](https://img.shields.io/badge/Claude_Code-plugin_marketplace-D97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/plugin-marketplaces) [![Agent Skills](https://img.shields.io/badge/Agent_Skills-open_standard-111827)](https://agentskills.io) [![npx skills](https://img.shields.io/badge/npx_skills-add-000000?logo=vercel&logoColor=white)](https://github.com/vercel-labs/skills)
 
 The 7 Flows method for founders and the people who act, as Agent Skills.
-K, the master cutter, keeps your business notes and works the Test flow
-with you: a belief tried on real people before you build on it.
+K, the master cutter, keeps your business notes and works two flows with
+you: Test, a belief tried on real people before you build on it, and Sell,
+a priced offer put to one named buyer.
 
-Two skills ship today:
+Three skills ship today:
 
 - `7flows` — K. Call K, or bring a business problem; K names the next piece.
 - `7flows-test` — the Test flow: the Toile tests a belief, the Swatch reads
   what customers keep telling you.
+- `7flows-sell` — the Sell flow: the Fitting puts a priced offer in front of
+  one named buyer, and never sells what hasn't been made once.
 
-Test is the first of the seven flows. Sell, Earn, Gather, Choose, Make and
-Care are not released yet; K says so when your question belongs to one.
+Test and Sell are the first two of the seven flows. Earn, Gather, Choose,
+Make and Care are not released yet; K says so when your question belongs to one.
 
 **Models.** The skills are made for frontier models: Claude Opus 5.5 or a model of
 its class. A lighter model may answer a founder's question itself instead of opening
@@ -59,7 +62,7 @@ Plugins come with every paid plan (Pro, Max, Team, Enterprise).
 On any plan, with **Code execution and file creation** on (Settings →
 Capabilities; on Team and Enterprise, an owner turns it on).
 
-1. Download `7flows.zip` and `7flows-test.zip` from the latest
+1. Download `7flows.zip`, `7flows-test.zip` and `7flows-sell.zip` from the latest
    [release](https://github.com/7-flows/7flows-skills/releases).
 2. Open **Customize** → **Skills**, click **+**, then **Create skill** →
    **Upload a skill**.
@@ -83,8 +86,9 @@ only.
 
 The skills follow the [Agent Skills](https://agentskills.io) standard. An
 agent that reads `.agents/skills/` can use them: run
-`npx skills add 7-flows/7flows-skills`, or copy `plugins/7flows/skills/7flows` and
-`plugins/7flows/skills/7flows-test` into your project's `.agents/skills/`.
+`npx skills add 7-flows/7flows-skills`, or copy `plugins/7flows/skills/7flows`,
+`plugins/7flows/skills/7flows-test` and `plugins/7flows/skills/7flows-sell` into your
+project's `.agents/skills/`.
 Releases are evaluated on Claude Code; claude.ai and Pi run the same skills alike.
 Other agents may work.
 
