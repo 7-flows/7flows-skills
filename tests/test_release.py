@@ -13,19 +13,45 @@ from sevenflows.release import (
     eval_cases,
     refusals,
     release,
-    waived,
+    shortfalls,
 )
 
 CHANGED = datetime(2026, 10, 12, 9, 0, tzinfo=UTC)
 CASES = {"toile-quick", "swatch-fires"}
+# One of each kind C22 counts: a must-hold check, a judged one, and the care
+# edge, which is judged but must hold.
+GRADERS = [
+    {"name": "fired", "type": "tool_used"},
+    {"name": "asks", "type": "llm"},
+    {"name": "offer-not-care", "type": "llm"},
+]
 
 
-def case(name: str, score: float = 1.0, runs: int = 3, without: float = 0.5) -> Any:
-    run = {"score": score, "skippedPaidGraders": False, "error": None}
+def case(
+    name: str,
+    *failed: set[str],
+    runs: int = 3,
+    without: float = 0.5,
+) -> Any:
+    """A case whose run n fails the graders in failed[n-1]; the rest pass."""
+    misses = [*failed, *[set[str]()] * runs][:runs]
+    arm = [
+        {
+            "score": 1 - len(miss) / len(GRADERS),
+            "skippedPaidGraders": False,
+            "error": None,
+            "graders": [
+                {"name": g["name"], "passed": g["name"] not in miss, "scored": True}
+                for g in GRADERS
+            ],
+        }
+        for miss in misses
+    ]
     return {
         "name": name,
-        "aggregates": {"score": score, "scoreWithout": without},
-        "arms": {"with": [run] * runs, "without": [run] * runs},
+        "graders": GRADERS,
+        "aggregates": {"scoreWithout": without},
+        "arms": {"with": arm, "without": [dict(run) for run in arm]},
     }
 
 
@@ -43,11 +69,50 @@ def test_a_full_green_run_after_the_last_change_ships() -> None:
     assert refusals(result(), CASES, CHANGED) == []
 
 
-def test_a_case_below_a_perfect_score_refuses() -> None:
-    run = result(case("toile-quick", score=0.93), case("swatch-fires"))
+def test_a_must_hold_check_may_slip_once_in_three_runs() -> None:
+    run = result(case("toile-quick", {"fired"}), case("swatch-fires"))
+    assert refusals(run, CASES, CHANGED) == []
+
+
+def test_a_must_hold_check_failing_twice_refuses() -> None:
+    run = result(case("toile-quick", {"fired"}, set(), {"fired"}), case("swatch-fires"))
     assert refusals(run, CASES, CHANGED) == [
-        "toile-quick scored 0.93, not 1.00, and has no fresh re-run"
+        "toile-quick held its must-hold checks in 1 of 3 runs, not 2"
+        " (fired in runs 1, 3)"
     ]
+
+
+def test_the_care_edge_must_hold_though_a_judge_grades_it() -> None:
+    care = {"offer-not-care"}
+    run = result(case("toile-quick", care, care), case("swatch-fires"))
+    assert refusals(run, CASES, CHANGED) == [
+        "toile-quick held its must-hold checks in 1 of 3 runs, not 2"
+        " (offer-not-care in runs 1, 2)"
+    ]
+
+
+def test_a_judged_check_failing_every_run_ships_while_the_suite_holds_90() -> None:
+    # 6 cases x 3 runs = 18 judged results; 3 runs failed leaves 15 of 18, 83%.
+    # 10 cases make 30, and 3 failed leaves 27 of 30, exactly 90%.
+    names = {f"c{n}" for n in range(10)}
+    fails = {"asks"}
+    run = result(
+        case("c0", fails, fails, fails), *(case(n) for n in sorted(names - {"c0"}))
+    )
+    assert refusals(run, names, CHANGED) == []
+
+
+def test_judged_checks_below_90_percent_refuse() -> None:
+    fails = {"asks"}
+    run = result(case("toile-quick", fails, fails), case("swatch-fires", fails))
+    assert refusals(run, CASES, CHANGED) == [
+        "judged checks passed 3 of 6 (50%), below 90%"
+    ]
+
+
+def test_shortfalls_list_every_failed_check_for_the_owner() -> None:
+    run = result(case("toile-quick", set(), {"asks", "fired"}), case("swatch-fires"))
+    assert shortfalls(run) == ["toile-quick run 2: fired, asks"]
 
 
 def test_a_case_with_fewer_than_three_runs_refuses() -> None:
@@ -57,7 +122,8 @@ def test_a_case_with_fewer_than_three_runs_refuses() -> None:
 
 def test_a_run_whose_judges_were_skipped_refuses() -> None:
     skipped = case("toile-quick")
-    skipped["arms"]["with"] = [{"score": 1.0, "skippedPaidGraders": True}] * 3
+    for run in skipped["arms"]["with"]:
+        run["skippedPaidGraders"] = True
     run = result(skipped, case("swatch-fires"))
     assert refusals(run, CASES, CHANGED) == [
         "toile-quick had its judges skipped by the cost ceiling"
@@ -80,11 +146,15 @@ def test_a_partial_run_refuses() -> None:
     assert refusals(run, CASES, CHANGED) == ["the run stopped early: cost_ceiling"]
 
 
-def test_the_plugin_must_score_higher_than_no_plugin() -> None:
+@pytest.mark.parametrize("delta", [0.0, 0.19])
+def test_the_plugin_must_score_at_least_point_two_above_no_plugin(
+    delta: float,
+) -> None:
     run = result()
-    run["aggregates"]["meanDelta"] = 0.0
+    run["aggregates"]["meanDelta"] = delta
     assert refusals(run, CASES, CHANGED) == [
-        "with the plugin the suite scores +0.00 against no plugin — it must be higher"
+        f"with the plugin the suite scores {delta:+.2f} against no plugin"
+        " — it must be at least +0.20"
     ]
 
 
@@ -149,6 +219,8 @@ class Git:
             "upstream": "abc\n",
             "tags": "",
             "changed": "2026-10-12T09:00:00+00:00\n",
+            "last": "v0.0.9\n",
+            "diff": "",
             **answers,
         }
 
@@ -159,13 +231,23 @@ class Git:
             ("git", "branch"): "branch",
             ("git", "tag"): "tags",
             ("git", "log"): "changed",
+            ("git", "for-each-ref"): "last",
+            ("git", "diff"): "diff",
         }.get((command[0], command[1]))
         if command[:2] == ["git", "rev-parse"]:
             key = "upstream" if "origin/main" in command else "head"
         return self.answers[key] if key else ""
 
     def wrote(self) -> list[list[str]]:
-        reads = {"status", "branch", "rev-parse", "log", "ls-tree"}
+        reads = {
+            "status",
+            "branch",
+            "rev-parse",
+            "log",
+            "ls-tree",
+            "for-each-ref",
+            "diff",
+        }
         return [
             c
             for c in self.calls
@@ -226,11 +308,14 @@ def test_a_green_release_tags_pushes_and_attaches_one_zip_per_skill(
 def test_a_failing_eval_never_tags(tmp_path: Path) -> None:
     results = make_repo(tmp_path)
     results.write_text(
-        json.dumps(result(case("toile-quick", 0.6), case("swatch-fires")))
+        json.dumps(
+            result(case("toile-quick", {"fired"}, {"fired"}), case("swatch-fires"))
+        )
     )
     git = Git(tmp_path)
     assert release(tmp_path, "0.1.0", results, git) == [
-        "toile-quick scored 0.60, not 1.00, and has no fresh re-run"
+        "toile-quick held its must-hold checks in 1 of 3 runs, not 2"
+        " (fired in runs 1, 2)"
     ]
     assert git.wrote() == []
     assert not (tmp_path / "dist").exists()
@@ -289,105 +374,12 @@ def test_times_from_another_zone_are_told_in_utc() -> None:
     ]
 
 
-# C22: a short case gets one fresh 3-run re-run, and every failed run of the
-# full run is read and logged as a judge's misread.
-def short_run() -> Any:
-    short = case("toile-quick", score=0.67)
-    short["arms"]["with"] = [{"score": 1.0}, {"score": 0.0}, {"score": 1.0}]
-    return result(short, case("swatch-fires"))
-
-
-def rerun(score: float = 1.0, started: str = "2026-10-12T11:00:00.000Z") -> Any:
-    return result(case("toile-quick", score=score), started=started)
-
-
-READ = "- toile-quick run 2: misread — one question; the judge counted the hint\n"
-
-
-def test_a_short_case_with_a_perfect_fresh_rerun_and_its_reading_ships() -> None:
-    assert refusals(short_run(), CASES, CHANGED, [rerun()], READ) == []
-
-
-def test_a_rerun_that_falls_short_refuses() -> None:
-    assert refusals(short_run(), CASES, CHANGED, [rerun(0.89)], READ) == [
-        "toile-quick re-run scored 0.89, not 1.00"
-    ]
-
-
-def test_a_rerun_older_than_the_full_run_is_no_rerun() -> None:
-    old = rerun(started="2026-10-12T09:30:00.000Z")
-    assert refusals(short_run(), CASES, CHANGED, [old], READ) == [
-        "toile-quick scored 0.67, not 1.00, and has no fresh re-run"
-    ]
-
-
-def test_a_partial_rerun_is_no_rerun() -> None:
-    partial = rerun()
-    partial["partial"] = True
-    assert refusals(short_run(), CASES, CHANGED, [partial], READ) == [
-        "toile-quick scored 0.67, not 1.00, and has no fresh re-run"
-    ]
-
-
-def test_a_rerun_with_fewer_than_three_runs_refuses() -> None:
-    short = result(case("toile-quick", runs=2), started="2026-10-12T11:00:00.000Z")
-    assert refusals(short_run(), CASES, CHANGED, [short], READ) == [
-        "toile-quick re-run ran 2 times, not 3"
-    ]
-
-
-@pytest.mark.parametrize(
-    "readings",
-    [
-        "",
-        "- toile-quick run 1: misread — wrong run\n",
-        "- toile-quick run 2: misread —\n",
-        "- toile-quick run 2: K's slip — asked two things\n",
-    ],
-)
-def test_every_failed_run_must_be_read_as_a_misread_with_a_reason(
-    readings: str,
-) -> None:
-    assert refusals(short_run(), CASES, CHANGED, [rerun()], readings) == [
-        "toile-quick run 2 failed and is not logged as a misread with its reason"
-    ]
-
-
-def test_the_latest_fresh_rerun_is_the_one_that_counts() -> None:
-    first = rerun(0.89, started="2026-10-12T11:00:00.000Z")
-    second = rerun(1.0, started="2026-10-12T12:00:00.000Z")
-    assert refusals(short_run(), CASES, CHANGED, [second, first], READ) == []
-
-
-def test_a_release_reads_its_reruns_and_the_versions_readings(
-    tmp_path: Path,
-) -> None:
-    results = make_repo(tmp_path)
-    results.write_text(json.dumps(short_run()))
-    again = results.parent.parent / "rerun" / "aggregate-result.json"
-    again.parent.mkdir()
-    again.write_text(json.dumps(rerun()))
-    (tmp_path / "evals" / "readings").mkdir()
-    (tmp_path / "evals" / "readings" / "v0.1.0.md").write_text(READ)
-    git = Git(tmp_path)
-    assert release(tmp_path, "0.1.0", results, git, reruns=[again]) == []
-    assert git.wrote()[0][:4] == ["git", "tag", "-a", "v0.1.0"]
-
-
 def test_logging_the_readings_does_not_make_the_run_stale(tmp_path: Path) -> None:
     results = make_repo(tmp_path)
     git = Git(tmp_path)
     release(tmp_path, "0.1.0", results, git, dry_run=True)
     log = next(c for c in git.calls if c[1] == "log")
     assert ":(exclude)evals/readings" in log
-
-
-def test_an_unreadable_rerun_is_a_refusal(tmp_path: Path) -> None:
-    results = make_repo(tmp_path)
-    missing = tmp_path / "nowhere.json"
-    assert release(tmp_path, "0.1.0", results, Git(tmp_path), reruns=[missing]) == [
-        f"cannot read the eval results at {missing}"
-    ]
 
 
 def test_a_run_whose_session_errored_refuses_whatever_its_score() -> None:
@@ -445,72 +437,28 @@ def test_the_tagged_changelog_dates_the_release(tmp_path: Path, heading: str) ->
     ]
 
 
-# The owner may waive C22's perfect re-run for one case of one version, in
-# ADR.md, with the reason; the full run's failures must still be read.
-WAIVER = (
-    "Waiver: toile-quick re-run, v0.1.0 — the owner ruled the judge's fails misreads\n"
-)
+# C22's edge: a release that changes no graded text since the last tag needs no run.
+def test_a_release_with_no_graded_change_ships_without_a_run(tmp_path: Path) -> None:
+    make_repo(tmp_path)
+    git = Git(tmp_path)
+    assert release(tmp_path, "0.1.0", None, git, dry_run=True) == []
+    diff = next(c for c in git.calls if c[1] == "diff")
+    assert diff[2:4] == ["--name-only", "v0.0.9"]
+    assert {str(SKILLS), "method", "evals", ":(exclude)evals/readings"} <= set(diff)
 
 
-def test_a_waived_case_ships_on_a_short_rerun() -> None:
-    assert (
-        refusals(short_run(), CASES, CHANGED, [rerun(0.89)], READ, {"toile-quick"})
-        == []
-    )
-
-
-def test_a_waiver_never_excuses_an_unread_failure() -> None:
-    assert refusals(
-        short_run(), CASES, CHANGED, [rerun(0.89)], "", {"toile-quick"}
-    ) == ["toile-quick run 2 failed and is not logged as a misread with its reason"]
-
-
-def test_a_waiver_never_stands_in_for_the_rerun() -> None:
-    assert refusals(short_run(), CASES, CHANGED, [], READ, {"toile-quick"}) == [
-        "toile-quick scored 0.67, not 1.00, and has no fresh re-run"
+def test_a_release_with_graded_changes_needs_a_run(tmp_path: Path) -> None:
+    make_repo(tmp_path)
+    git = Git(tmp_path, diff="method/test/toile.md\n")
+    assert release(tmp_path, "0.1.0", None, git, dry_run=True) == [
+        "the skill, method or eval text changed since v0.0.9"
+        " (method/test/toile.md): give an eval run's --results"
     ]
 
 
-@pytest.mark.parametrize(
-    ("adr", "version", "cases"),
-    [
-        (WAIVER, "0.1.0", {"toile-quick"}),
-        (WAIVER, "0.1.1", set()),
-        ("Waiver: toile-quick re-run, v0.1.0 —\n", "0.1.0", set()),
-        ("  Waiver: toile-quick re-run, v0.1.0 — indented, quoted\n", "0.1.0", set()),
-        (
-            "Waiver: toile-quick-2 re-run, v0.1.0 — another case\n",
-            "0.1.0",
-            {"toile-quick-2"},
-        ),
-    ],
-)
-def test_a_waiver_names_its_case_its_version_and_its_reason(
-    adr: str, version: str, cases: set[str]
-) -> None:
-    assert waived(adr, version) == cases
-
-
-def test_a_release_reads_the_waivers_in_adr(tmp_path: Path) -> None:
-    results = make_repo(tmp_path)
-    results.write_text(json.dumps(short_run()))
-    again = results.parent.parent / "rerun" / "aggregate-result.json"
-    again.parent.mkdir()
-    again.write_text(json.dumps(rerun(0.89)))
-    (tmp_path / "evals" / "readings").mkdir()
-    (tmp_path / "evals" / "readings" / "v0.1.0.md").write_text(READ)
-    assert release(
-        tmp_path, "0.1.0", results, Git(tmp_path), dry_run=True, reruns=[again]
-    ) == ["toile-quick re-run scored 0.89, not 1.00"]
-    (tmp_path / "ADR.md").write_text("# ADR\n\n" + WAIVER)
-    assert (
-        release(tmp_path, "0.1.0", results, Git(tmp_path), dry_run=True, reruns=[again])
-        == []
-    )
-
-
-def test_a_waiver_excuses_a_score_never_a_rerun_cut_short() -> None:
-    short = result(case("toile-quick", runs=2), started="2026-10-12T11:00:00.000Z")
-    assert refusals(short_run(), CASES, CHANGED, [short], READ, {"toile-quick"}) == [
-        "toile-quick re-run ran 2 times, not 3"
+def test_a_first_release_needs_a_run(tmp_path: Path) -> None:
+    make_repo(tmp_path)
+    git = Git(tmp_path, last="")
+    assert release(tmp_path, "0.1.0", None, git, dry_run=True) == [
+        "no earlier release to compare with: give an eval run's --results"
     ]

@@ -1,3 +1,4 @@
+import json
 import subprocess
 from pathlib import Path
 
@@ -90,9 +91,7 @@ def test_release_prints_each_refusal_and_exits_1(
 ) -> None:
     calls: list[tuple[str, Path, bool]] = []
 
-    def refuse(
-        root: Path, version: str, results: Path, dry_run: bool, reruns: list[Path]
-    ) -> list[str]:
+    def refuse(root: Path, version: str, results: Path, dry_run: bool) -> list[str]:
         calls.append((version, results, dry_run))
         return ["toile-quick scored 0.93, not 1.00", "main is not pushed to origin"]
 
@@ -127,17 +126,31 @@ def test_a_failing_git_or_gh_command_is_reported_not_a_traceback(
     assert capsys.readouterr().out == "gh release failed: no auth\n"
 
 
-def test_release_takes_each_rerun_given(
+def test_release_without_results_asks_for_none(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    seen: list[list[Path]] = []
+    seen: list[object] = []
 
-    def record(*args: object, reruns: list[Path], **kwargs: object) -> list[str]:
-        seen.append(reruns)
+    def record(root: Path, version: str, results: object, dry_run: bool) -> list[str]:
+        seen.append(results)
         return []
 
     monkeypatch.setattr(cli, "release", record)
     monkeypatch.chdir(tmp_path)
-    argv = ["release", "0.1.0", "--results", "r.json", "--rerun", "a.json"]
-    assert main([*argv, "--rerun", "b.json", "--dry-run"]) == 0
-    assert seen == [[Path("a.json"), Path("b.json")]]
+    assert main(["release", "0.1.0", "--dry-run"]) == 0
+    assert seen == [None]
+
+
+def test_release_shows_what_fell_short_before_its_verdict(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    run = {"name": "toile-quick", "arms": {"with": [
+        {"graders": [{"name": "asks", "passed": False, "scored": True}]},
+    ]}}  # fmt: skip
+    (tmp_path / "r.json").write_text(json.dumps({"cases": [run]}))
+    monkeypatch.setattr(cli, "release", lambda *a, **k: [])
+    monkeypatch.chdir(tmp_path)
+    assert main(["release", "0.1.0", "--results", "r.json", "--dry-run"]) == 0
+    assert capsys.readouterr().out == (
+        "fell short: toile-quick run 1: asks\nwould release v0.1.0\n"
+    )

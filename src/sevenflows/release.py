@@ -1,20 +1,18 @@
-"""Tag a release only on a full, fresh, green eval run.
+"""Tag a release only on an eval run that shows the suite helps (C22).
 
-`claude plugin eval` exits 0 when every case it ran meets the threshold, but
-it never checks the with/without delta, and a run narrowed by --tag or --case
-exits 0 too. The release reads the run's JSON and holds it to the whole
-promise: every case on disk, three runs each, all perfect, the plugin ahead.
+`claude plugin eval` exits 0 when every case meets its threshold, but it
+never checks the with/without delta, and a run narrowed by --tag or --case
+exits 0 too. The release reads the run's JSON and holds it to C22's bar:
+every case on disk, three runs each, the plugin at least 0.2 ahead of no
+plugin, judged checks at least 90% across the suite, and each case's
+must-hold checks passing in at least 2 of its 3 runs.
 
-A case that falls short gets one fresh 3-run re-run (C22). It counts only
-when the re-run is perfect and each failed run of the full run is logged in
-evals/readings/v<version>.md as a judge's misread, with the reason:
+The bar is help, not perfection: a judge reading a coaching reply is wrong
+now and then, and a perfect-score gate measured that noise, not K. What
+falls short is listed for the owner (`shortfalls`), never argued run by run.
 
-    - toile-quick run 2: misread — one question; the judge counted the hint
-
-The owner alone may waive the perfect re-run for one case of one version, in
-ADR.md, with the reason; the full run's failures must still be read:
-
-    Waiver: toile-quick re-run, v0.1.3 — the owner ruled the judge's fails misreads
+A release whose skill, method and eval text is unchanged since the last
+tag (a version bump, docs, CI) needs no run at all.
 """
 
 import json
@@ -25,16 +23,24 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sevenflows.layout import PLUGIN_JSON, STAGED, STAMP, head_stamp
+from sevenflows.layout import PLUGIN_JSON, SKILLS, STAGED, STAMP, head_stamp
 from sevenflows.package import package
 
 Runner = Callable[[Sequence[str]], str]
 
 RUNS = 3
+MUST_HOLD_RUNS = 2
+JUDGED_BAR = 0.9
+DELTA_BAR = 0.2
+# Judged, yet must hold: the care edge (C26) guards a person, not a phrasing.
+JUDGED_MUST_HOLD = frozenset({"offer-not-care"})
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 # A change here after the run started means the run graded something else.
 # The readings are written after the run, about the run: never a change.
 GRADED = ["plugins", "evals", "method", ".claude-plugin", ":(exclude)evals/readings"]
+# What a skipped run would have graded: plugin.json's version and the manifests
+# change at every release and say nothing about K.
+TEXT = [str(SKILLS), "method", "evals", ":(exclude)evals/readings"]
 
 
 def _run(command: Sequence[str]) -> str:
@@ -55,14 +61,12 @@ def _when(moment: datetime) -> str:
 
 
 def _short(case: Any) -> str | None:
-    """Why one case's runs fall short of three perfect ones, or None."""
+    """Why one case's runs can't be counted at all, or None."""
     runs = case["arms"]["with"]
     if len(runs) < RUNS:
         return f"ran {len(runs)} time{'s' * (len(runs) != 1)}, not {RUNS}"
     if any(run.get("skippedPaidGraders") for run in runs):
         return "had its judges skipped by the cost ceiling"
-    if (score := case["aggregates"]["score"]) < 1:
-        return f"scored {score:.2f}, not 1.00"
     return None
 
 
@@ -70,35 +74,73 @@ def _started(result: Any) -> datetime:
     return datetime.fromisoformat(result["startedAt"])
 
 
-def _rerun(name: str, after: datetime, reruns: Sequence[Any]) -> Any | None:
-    """The case from the latest whole re-run started after the full run."""
-    fresh = [r for r in reruns if not r.get("partial") and _started(r) >= after]
-    for rerun in sorted(fresh, key=_started, reverse=True):
-        for case in rerun["cases"]:
-            if case["name"] == name:
-                return case
-    return None
+def _must_hold(case: Any) -> set[str]:
+    return {
+        g["name"]
+        for g in case["graders"]
+        if g["type"] != "llm" or g["name"] in JUDGED_MUST_HOLD
+    }
 
 
-def _read(name: str, run: int, readings: str) -> bool:
-    entry = rf"^- {re.escape(name)} run {run}: misread\s+[—-]+\s*\S"
-    return re.search(entry, readings, re.MULTILINE) is not None
+def _failed(run: Any) -> list[str]:
+    return [
+        g["name"]
+        for g in run.get("graders", [])
+        if g.get("scored", True) and not g["passed"]
+    ]
 
 
-def waived(adr: str, version: str) -> set[str]:
-    """The cases whose short re-run the owner waived for this version in ADR.md."""
-    entry = rf"^Waiver: (\S+) re-run, v{re.escape(version)}\s+[—-]+\s*\S"
-    return set(re.findall(entry, adr, re.MULTILINE))
+def _held(case: Any) -> str | None:
+    """Why a case's must-hold checks held in fewer than 2 of 3 runs, or None."""
+    must = _must_hold(case)
+    slips: dict[str, list[int]] = {}
+    held = 0
+    for n, run in enumerate(case["arms"]["with"], start=1):
+        missed = [name for name in _failed(run) if name in must]
+        held += not missed
+        for name in missed:
+            slips.setdefault(name, []).append(n)
+    if held >= MUST_HOLD_RUNS:
+        return None
+    where = "; ".join(
+        f"{name} in runs {', '.join(map(str, runs))}" for name, runs in slips.items()
+    )
+    return (
+        f"held its must-hold checks in {held} of {len(case['arms']['with'])} runs,"
+        f" not {MUST_HOLD_RUNS} ({where})"
+    )
 
 
-def refusals(
-    result: Any,
-    cases: set[str],
-    changed_at: datetime,
-    reruns: Sequence[Any] = (),
-    readings: str = "",
-    waivers: set[str] | frozenset[str] = frozenset(),
-) -> list[str]:
+def _judged(result: Any) -> str | None:
+    """Why the suite's judged checks fall below the bar, or None."""
+    passed = total = 0
+    for case in result["cases"]:
+        judged = {g["name"] for g in case["graders"] if g["type"] == "llm"}
+        judged -= JUDGED_MUST_HOLD
+        for run in case["arms"]["with"]:
+            for grade in run.get("graders", []):
+                if grade["name"] in judged and grade.get("scored", True):
+                    total += 1
+                    passed += grade["passed"]
+    if total == 0 or passed / total >= JUDGED_BAR:
+        return None
+    return (
+        f"judged checks passed {passed} of {total} ({passed / total:.0%}),"
+        f" below {JUDGED_BAR:.0%}"
+    )
+
+
+def shortfalls(result: Any) -> list[str]:
+    """Every failed check of every run, for the owner to read: never a refusal."""
+    return [
+        f"{case['name']} run {n}: {', '.join(failed)}"
+        for case in result["cases"]
+        for n, run in enumerate(case["arms"]["with"], start=1)
+        if (failed := _failed(run))
+    ]
+
+
+def refusals(result: Any, cases: set[str], changed_at: datetime) -> list[str]:
     """Every reason this eval run can't carry a release; empty means it can."""
     if result.get("partial"):
         return [f"the run stopped early: {result.get('partialReason', 'unknown')}"]
@@ -118,32 +160,17 @@ def refusals(
                 if run.get("error")
             ]
     for case in result["cases"]:
-        name = case["name"]
-        if (short := _short(case)) is None:
-            continue
-        if not short.startswith("scored"):
-            found.append(f"{name} {short}")
-            continue
-        rerun = _rerun(name, _started(result), reruns)
-        if rerun is None:
-            found.append(f"{name} {short}, and has no fresh re-run")
-            continue
-        again = _short(rerun)
-        # a waiver excuses the judge's score, never a re-run cut short
-        if again is not None and not (name in waivers and again.startswith("scored")):
-            found.append(f"{name} re-run {again}")
-        found += [
-            f"{name} run {n} failed and is not logged as a misread with its reason"
-            for n, run in enumerate(case["arms"]["with"], start=1)
-            if run["score"] < 1 and not _read(name, n, readings)
-        ]
+        if (why := _short(case) or _held(case)) is not None:
+            found.append(f"{case['name']} {why}")
+    if (judged := _judged(result)) is not None:
+        found.append(judged)
     delta = result["aggregates"].get("meanDelta")
     if delta is None:
         found.append("the run has no no-plugin arm to beat")
-    elif delta <= 0:
+    elif delta < DELTA_BAR:
         found.append(
             f"with the plugin the suite scores {delta:+.2f} against no plugin"
-            " — it must be higher"
+            f" — it must be at least {DELTA_BAR:+.2f}"
         )
     started = _started(result)
     if started < changed_at:
@@ -202,13 +229,31 @@ def _staged(root: Path, runs: Sequence[Path], run: Runner) -> list[str]:
     return found
 
 
+def _unchanged(run: Runner) -> list[str]:
+    """Refusals unless no skill, method or eval text changed since the last tag."""
+    last = run(
+        [
+            "git", "for-each-ref", "--sort=-creatordate", "--count=1",
+            "--format=%(refname:short)", "refs/tags/v*",
+        ]
+    ).strip()  # fmt: skip
+    if not last:
+        return ["no earlier release to compare with: give an eval run's --results"]
+    changed = run(["git", "diff", "--name-only", last, "HEAD", "--", *TEXT]).split()
+    if changed:
+        return [
+            f"the skill, method or eval text changed since {last}"
+            f" ({', '.join(changed)}): give an eval run's --results"
+        ]
+    return []
+
+
 def release(
     root: Path,
     version: str,
-    results: Path,
+    results: Path | None,
     run: Runner = _run,
     dry_run: bool = False,
-    reruns: Sequence[Path] = (),
 ) -> list[str]:
     """Tag v<version> and publish one ZIP per skill; return refusals instead."""
     if not SEMVER.match(version):
@@ -224,28 +269,16 @@ def release(
             f" write `## [{version}] - YYYY-MM-DD` before tagging"
         )
     found += _repo(root, version, run)
-    loaded = []
-    for path in (results, *reruns):
+    if results is None:
+        found += _unchanged(run)
+    else:
         try:
-            loaded.append(json.loads(path.read_text(encoding="utf-8")))
+            loaded = json.loads(results.read_text(encoding="utf-8"))
         except OSError, ValueError:
-            return [*found, f"cannot read the eval results at {path}"]
-    found += _staged(root, (results, *reruns), run)
-    log = root / "evals" / "readings" / f"v{version}.md"
-    readings = log.read_text(encoding="utf-8") if log.is_file() else ""
-    adr = root / "ADR.md"
-    waivers = (
-        waived(adr.read_text(encoding="utf-8"), version) if adr.is_file() else set()
-    )
-    changed = run(["git", "log", "-1", "--format=%cI", "--", *GRADED]).strip()
-    found += refusals(
-        loaded[0],
-        eval_cases(root),
-        datetime.fromisoformat(changed),
-        loaded[1:],
-        readings,
-        waivers,
-    )
+            return [*found, f"cannot read the eval results at {results}"]
+        found += _staged(root, (results,), run)
+        changed = run(["git", "log", "-1", "--format=%cI", "--", *GRADED]).strip()
+        found += refusals(loaded, eval_cases(root), datetime.fromisoformat(changed))
     if found or dry_run:
         return found
     archives = package(root)

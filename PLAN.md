@@ -346,7 +346,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       a new chat with it attached resumes at the right field → tick C19.
 
 ## Batch 5 — the release bar measures help (C22 amended 2026-12-06)
-- [ ] 5.1 Release check to the new bar (C22). Files: src/sevenflows/release.py,
+- [x] 5.1 Release check to the new bar (C22). Files: src/sevenflows/release.py,
       src/sevenflows/cli.py, tests/test_release.py. Must-hold = every non-llm
       grader plus `offer-not-care`, at least 2 of 3 runs per case. Judged checks
       at least 90% across the suite. meanDelta at least 0.2. Shortfalls printed,
@@ -354,6 +354,9 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       when `git diff <last tag> HEAD` touches no skill, method or eval text.
       Done: tests for each rule failed first, then passed. `release 27.0.0
       --dry-run` on the 27.0.0 full run is green bar the tag.
+      Result: 249 tests pass. The 27.0.0 full run (02:16 UTC, $37.66) gets no
+      refusals under the new bar: judged 99 of 102 (97%), Δ +0.32, and its
+      three asks-assumption misses show as shortfalls.
 - [ ] 5.2 Opus judges, outcome rubrics. Files: PLAN eval command
       (`--judge-model claude-opus-5-5`); evals/*/graders/asks-assumption.md, then
       any judged rubric that grades wording over help. Done: `--tag` run on the

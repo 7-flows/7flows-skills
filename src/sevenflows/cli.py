@@ -1,4 +1,5 @@
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -7,7 +8,7 @@ from sevenflows.build import build, check
 from sevenflows.layout import stage
 from sevenflows.lint import lint
 from sevenflows.package import package
-from sevenflows.release import release
+from sevenflows.release import release, shortfalls
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -24,21 +25,14 @@ def main(argv: list[str] | None = None) -> int:
         help="copy the plugin and evals/ into one root for `claude plugin eval`",
     )
     release_cmd = commands.add_parser(
-        "release", help="tag and publish a version, only on a full green eval run"
+        "release", help="tag and publish a version, only on an eval run at C22's bar"
     )
     release_cmd.add_argument("version", help="X.Y.Z, as in plugin.json")
     release_cmd.add_argument(
         "--results",
         type=Path,
-        required=True,
-        help="aggregate-result.json of a full `claude plugin eval` run",
-    )
-    release_cmd.add_argument(
-        "--rerun",
-        type=Path,
-        action="append",
-        default=[],
-        help="aggregate-result.json of a fresh re-run of the cases that fell short",
+        help="aggregate-result.json of a full `claude plugin eval` run; not needed"
+        " when no skill, method or eval text changed since the last tag",
     )
     release_cmd.add_argument(
         "--dry-run", action="store_true", help="check everything, tag nothing"
@@ -80,11 +74,15 @@ def main(argv: list[str] | None = None) -> int:
                 args.version,
                 args.results,
                 dry_run=args.dry_run,
-                reruns=args.rerun,
             )
         except subprocess.CalledProcessError as error:
             print(f"{' '.join(error.cmd)} failed: {error.stderr.strip()}")
             return 1
+        if args.results is not None and args.results.is_file():
+            # C22: what fell short is shown to the owner, not argued
+            loaded = json.loads(args.results.read_text(encoding="utf-8"))
+            for short in shortfalls(loaded):
+                print(f"fell short: {short}")
         for reason in refused:
             print(f"refused: {reason}")
         if refused:
