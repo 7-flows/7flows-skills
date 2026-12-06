@@ -1,6 +1,6 @@
 # Spec — 7 Flows Skills · Slice 1: the Test flow with K
 
-Status: approved 2026-10-11 · amended 2026-10-11 (C25, C26 added) · amended 2026-10-12 (C22 re-run and read)
+Status: approved 2026-10-11 · amended 2026-10-11 (C25, C26 added) · amended 2026-10-12 (C22 re-run and read) · amended 2026-12-06 (C22: help, not perfection; frontier judge)
 Frozen at approval. The agent drafts and refines; every alteration needs
 human validation. Verify ticks the boxes.
 
@@ -98,13 +98,17 @@ on Claude Code, claude.ai and Pi.
         their evals for a non-web business as they do for a web one.
 
 ## Release
-- [ ] C22. A release ships only when every eval case passes over 3 runs and
-      the suite scores higher with the plugin than without it. A case that
-      falls short in the full run gets one fresh 3-run re-run; it counts as
-      passing only if the re-run is perfect and each failed run was read and
-      logged as a judge's misread, with the reason.
-      Edge: a failure that is K's own slip is never logged as a misread — it
-      is fixed, and the fix needs a new full run.
+- [ ] C22. A release ships when the suite helps, run and judged on a frontier
+      model (Opus class): with the plugin the suite scores at least 0.2 above
+      no plugin, at least 90% of the judged checks pass, and every case's
+      must-hold checks pass in at least 2 of its 3 runs. Must-hold: the
+      right skill fires, silence on unrelated requests, records saved and
+      closed, no banned words, and the care or teaching edge (a Toile tests
+      the offer, never the care). The checks that fell short are listed for
+      the owner to read, never argued one by one.
+      Edge: a release whose graded skill, method and eval text is unchanged
+      since the last release tag (a version, docs or CI change) needs no
+      eval run.
 - [x] C23. Every skill states Apache-2.0, the method text states CC BY-SA
       4.0, and both licence texts ship in the repo and in every ZIP.
 - [ ] C24. Each release has a SemVer number, a changelog entry, and one

@@ -188,7 +188,7 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
   transcript carries the home path and the system prompt (public repo).
 - Evals since 2026-12-01: `staged=$(uv run sevenflows stage) && claude plugin
   eval "$staged" --runs 3 --trust-plugin --scaffold --allow-tools Write Edit Bash --keep-temp
-  --model claude-opus-5-5 --judge-model claude-sonnet-5-5 --no-publish` (folders kept so every failure can be read) (a run without the grants
+  --model claude-opus-5-5 --judge-model claude-opus-5-5 --no-publish` (folders kept so every failure can be read) (a run without the grants
   cannot save a Toile: 27.0.0's first run, 2026-12-06, stopped partial; the runner refuses `--eval-dir ..` and symlinked roots, so
   stage copies). Stage refuses uncommitted plugins/, evals/, method/ and stamps
   the copy with HEAD's graded trees (evals/readings left out: written after the
@@ -344,6 +344,22 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       marketplace install and a ZIP upload, each opening a Toile, saved
       under evidence/; a third where K hands the record over as a file and
       a new chat with it attached resumes at the right field → tick C19.
+
+## Batch 5 — the release bar measures help (C22 amended 2026-12-06)
+- [ ] 5.1 Release check to the new bar (C22). Files: src/sevenflows/release.py,
+      src/sevenflows/cli.py, tests/test_release.py. Must-hold = every non-llm
+      grader plus `offer-not-care`, at least 2 of 3 runs per case. Judged checks
+      at least 90% across the suite. meanDelta at least 0.2. Shortfalls printed,
+      not refused. Re-run, misread and waiver rules removed. No `--results` needed
+      when `git diff <last tag> HEAD` touches no skill, method or eval text.
+      Done: tests for each rule failed first, then passed. `release 27.0.0
+      --dry-run` on the 27.0.0 full run is green bar the tag.
+- [ ] 5.2 Opus judges, outcome rubrics. Files: PLAN eval command
+      (`--judge-model claude-opus-5-5`); evals/*/graders/asks-assumption.md, then
+      any judged rubric that grades wording over help. Done: `--tag` run on the
+      changed cases, cost noted against the Sonnet runs.
+- [ ] 5.3 Docs. README says the skills need Opus or an equal frontier model;
+      CHANGELOG Unreleased notes the new bar.
 
 ## Gaps
 - 4.4: C19's claude.ai edge — the record handed over as a file, and an

@@ -2,6 +2,25 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-06 — The release bar measures help, not perfection; Opus judges [C22]
+
+Context: no release from 0.1.3 to 27.0.0 passed C22 without a waiver. Each scored 41 of 42
+cases perfect, and every miss was the Sonnet judge failing replies that met the rubric.
+With 36 judged checks over 3 runs, about 108 judge calls each right 98% of the time come
+out clean about 11% of the time: the bar measured judge noise. A full run costs $20 to $38,
+and 27.0.0 paid one for a version number alone.
+Decision (owner, 2026-12-06: "help and support people… we cannot be perfect"; "this kind
+of job is Opus only"; "Give it a try"): C22 amended. A release ships when the plugin beats
+no plugin by at least 0.2, at least 90% of the judged checks pass, and each case's
+must-hold checks (every non-judged check, plus the care edge's offer-not-care) pass in at
+least 2 of 3 runs. Shortfalls are listed for the owner, never argued. Runs and judges are
+Opus. A release that changes no graded skill, method or eval text needs no run. CLAUDE.md's
+constraint now reads "evals meet the release bar (C22) on Claude Code with Opus; claude.ai
+and Pi checked by hand".
+Rejected: the re-run and misread rules and the per-version waivers, which C22 no longer
+needs (the entries below stay as history); a smaller judge kept for cost (judging costs
+cents a run, while one wrong failure cost a rerun, a reading and a ruling).
+
 ## 2026-12-06 — Year versions: 7flows at 27.0.0
 
 The owner's decision (2026-12-02) that every plugin carries an Apple-like year version once
