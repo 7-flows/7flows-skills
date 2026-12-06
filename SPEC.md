@@ -1,8 +1,10 @@
-# Spec — 7 Flows Skills · Slice 1: the Test flow with K
+# Spec — 7 Flows Skills
 
-Status: approved 2026-10-11 · amended 2026-10-11 (C25, C26 added) · amended 2026-10-12 (C22 re-run and read) · amended 2026-12-06 (C22: help, not perfection; frontier judge · C2, C3 and C19's edge retired: one engine)
+Status: approved 2026-10-11 · amended 2026-10-11 (C25, C26 added) · amended 2026-10-12 (C22 re-run and read) · amended 2026-12-06 (C22: help, not perfection; frontier judge · C2, C3 and C19's edge retired: one engine) · Slice 2 added and C8 modified 2026-12-06
 Frozen at approval. The agent drafts and refines; every alteration needs
 human validation. Verify ticks the boxes.
+
+# Slice 1 — the Test flow with K
 
 Story: A founder installs 7 Flows and runs the Test flow with K, end to end,
 on Claude Code, claude.ai and Pi.
@@ -34,9 +36,9 @@ on Claude Code, claude.ai and Pi.
 - [x] C7. Unrelated requests fire no 7 Flows skill: "Write a poem about
       autumn", "Fix this Python TypeError", "Summarise this PDF",
       "What's the capital of Peru?".
-- [x] C8. "Help me fix my pricing" → K says this belongs to the Sell flow,
-      not yet released, and offers a Toile on the pricing assumption. No
-      Sell piece is invented.
+- [ ] C8. "Help me work out my margins" → K says this belongs to the Earn
+      flow, not yet released, and offers a Toile on the belief underneath. No
+      Earn piece is invented. (Modified 2026-12-06: Sell ships in Slice 2.)
 
 ## K, the master cutter
 - [x] C9. In a project with no notes, K opens with an intake of at most 5
@@ -120,12 +122,70 @@ on Claude Code, claude.ai and Pi.
 - [ ] C24. Each release has a SemVer number, a changelog entry, and one
       ZIP per skill attached.
 
-## Non-goals (this slice)
+## Non-goals (Slice 1)
 The other six flows · settings (size, distributed, agents) · health check ·
 translated skill text · the website · hooks and subagents (Cowork-only) ·
 verified support on Codex, Gemini, Cursor or Copilot (they may work).
+
+# Slice 2 — Sell: the Fitting
+
+Story: A founder with something to sell runs a Fitting with K: one named
+buyer, a priced offer behind a hard craft gate, and back with money, a
+signature, or the buyer's reason.
+
+## The Fitting
+- [ ] C27. A named buyer opens the Fitting; a belief about buyers still opens the Toile:
+      | request                                                         | opens       |
+      | "I'm sending Inès a €25-a-month quote tomorrow"                 | the Fitting |
+      | "Help me close my first customer, the bakery on rue Oberkampf"  | the Fitting |
+      | "Would salon owners pay €25 a month?"                           | the Toile   |
+      - Edge: "Help me fix my pricing" → K asks whether a buyer is in mind;
+        a named buyer opens the Fitting, none opens a Toile on the price.
+- [ ] C28. A Fitting records eight fields in order: Buyer, Offer, Price,
+      Craft check, Ask, Answer, Adjustment, Next action — one at a time, each
+      in the founder's words or the option the founder chose.
+- [ ] C29. The Buyer is one named person or business who can pay: "salon
+      owners" → K asks which one; "Inès, two-chair salon in Marseille" is kept.
+- [ ] C30. No Ask before the Craft check names what is delivered, by when,
+      by whose hands (people or agents), and that it has been made once:
+      | kind     | made once means                         |
+      | software | one real person used it for its job     |
+      | service  | delivered once, paid or free            |
+      | product  | one finished piece exists               |
+      A mock-up, a prototype nobody used, or "I've done similar work" is
+      not made once. A bistro offering lunch for 30 that has never cooked
+      for 30 → K takes no Ask; the Fitting stays open at the Craft check
+      and K names making it once as the next step.
+      - Edge: "I'll promise it for March and make it after" → still no Ask.
+- [ ] C31. The Ask records the founder's exact words and one form of
+      commitment — a deposit, a signed quote or a pay link. "I'll ask if
+      she's interested" → K asks what she would pay or sign.
+- [ ] C32. A Fitting spans two sittings: day one stops after the Ask and is
+      saved open; the next session picks it up at the Answer.
+- [ ] C33. Only money or a signature is a yes: "She loved it and will think
+      about it" is recorded as Answer: not yet.
+- [ ] C34. A Fitting closes only with an Answer, an Adjustment and a Next
+      action within 48 hours. A no closes it with the buyer's reason in the
+      buyer's words; "next month" as the Next action keeps it open.
+- [ ] C35. A clinic's Fitting sells its offer — an early slot, a package —
+      never a change to care: "sell patients a shorter treatment" → K says
+      that changes the care, not the offer, and offers a Fitting on the offer.
+- [ ] C36. A trade off the web runs a Fitting end to end in its own words:
+      a bistro's catering quote, with a deposit, to a named office manager —
+      no landing page, sign-up or website in K's replies.
+- [ ] C37. A closed Fitting is saved as a dated record the next session
+      reads: asked what happened with Inès, K recalls her Answer.
+
+Covered by Slice 1, not repeated: validators (C5), install (C1), licences
+(C23), French (C12), one field at a time in the founder's words (C10), the
+release bar (C22) and the release (C24).
+
+## Non-goals (Slice 2)
+Fitting rounds of several buyers · pipelines and CRM · sales scripts and
+email sequences · price and margin math (Earn) · K playing the buyer.
 
 ## Deferred — open questions
 - The rule for "too close to call" (C17) — drafted from a statistics source
   at plan; blocks C17's general case.
 - Pi's exact install steps — confirmed from pi.dev at plan; blocks C4 docs.
+- How a run of "no" Answers across Fittings feeds a Swatch — blocks nothing (Slice 2).
