@@ -13,15 +13,16 @@ Building feels like progress; asking for money feels like a risk. So the
 offer waits for one more feature, one more tweak, while nobody is asked to
 pay. The Fitting puts a priced offer in front of one named buyer and comes
 back with money, a signature, or the buyer's reason in their own words. And
-it never sells what nobody can make: a house that takes an order it cannot
-sew loses the client and its name.
+it never sells what has not been made once: a house that takes an order it
+cannot sew loses the client and its name.
 
 ## When to run a Fitting
 
 - You have something made at least once, and a named person or business
   who could pay for it.
-- You have been building for weeks and nobody has been asked for money.
-- A Toile closed on Persevere and names the first people to ask.
+- You have been building for weeks and nobody has been asked for money:
+  name the first person you could ask, and run the Fitting with them.
+- A Toile closed on Persevere, and you know who to ask first.
 
 A belief about buyers in general is a Toile: "would salon owners pay €25 a
 month?" A named buyer and an offer to put in front of them is a Fitting:
@@ -43,13 +44,13 @@ paying from their own trade.
 | # | Field | What it holds | A salon booking app | A bistro |
 |---|-------|---------------|---------------------|----------|
 | 1 | **Buyer** | One named person or business who can pay. Not a group, a market or "people like her". | "Inès Moreau, who runs a two-chair salon in Marseille." | "Claire Dubois, office manager at the architects' studio across the street." |
-| 2 | **Offer** | What the buyer gets, in one sentence: the thing, how much of it, from when. | "Her bookings taken by the app, day and night, from 1 March." | "A two-course lunch for her 12 architects every Friday in March, at their door by 12:30." |
+| 2 | **Offer** | What the buyer gets, in one sentence: the thing, how much of it, from when. | "Her bookings taken by the app, day and night, from 1 December." | "A two-course lunch for her 12 architects every Friday in March, at their door by 12:30." |
 | 3 | **Price** | The number, and how the buyer pays it. | "€25 a month by card, the first month paid when she starts." | "€22 a head, €1,056 for the month, 30% deposit by bank transfer." |
-| 4 | **Craft check** | What is delivered, by when, by whose hands (people or agents), and when it was made once. | "The app live for her salon by 1 March, built by me with Claude Code. Made once: Léa's salon has taken its bookings through it for three weeks." | "Lunch for 12 by 12:30 each Friday, from our chef and one runner. Made once: a 14-cover lunch party for a client in January." |
-| 5 | **Ask** | The founder's exact words, and the commitment asked for: a deposit, a signed quote or a pay link. | "'Inès, shall I set it up for 1 March? Here is the link for the first month.' A pay link for €25." | "'Claire, shall we start on 6 March? I'll send the quote to sign, with the deposit.' A signed quote and a €317 deposit." |
+| 4 | **Craft check** | What is delivered, by when, by whose hands (people or agents), and when it was made once. | "The app live for her salon by 1 December, built by me with Claude Code. Made once: Léa's salon has taken its bookings through it for three weeks." | "Lunch for 12 by 12:30 each Friday, from our chef and one runner. Made once: a 14-cover lunch delivered to a client's office by 12:30 in January." |
+| 5 | **Ask** | The founder's exact words, and the commitment asked for: a deposit, a signed quote or a pay link. | "'Inès, shall I set it up for 1 December? Here is the link for the first month.' A pay link for €25." | "'Claire, shall we start on 6 March? I'll send the quote to sign, with the deposit.' A signed quote and a €317 deposit." |
 | 6 | **Answer** | Yes (paid or signed), No or Not yet, then the buyer's words. | "Not yet. 'Send it again after the holidays, I can't think about it now.'" | "Yes. Quote signed, €317 paid. 'The team has been asking for this.'" |
-| 7 | **Adjustment** | What changes because of the answer: the offer, the price, the buyer, or nothing, and why. | "Start her on 15 January, after the holiday rush, the first month on us: December is the wrong month to ask a salon for anything." | "Nothing to the offer. A vegetarian main joins the set: two architects asked for one." |
-| 8 | **Next action** | The specific thing you will do in the next 48 hours because of the answer. | "Call Inès on Thursday at 2pm, her quiet hour, with the 15 January start." | "Order the produce for 6 March and print the Friday menu by Wednesday." |
+| 7 | **Adjustment** | What changes because of the answer: the offer, the price, the buyer, or nothing, and why. | "Offer a 12 January start, same price: December is the salon's busiest month, the wrong one to change how it books." | "Nothing to the offer. A vegetarian main joins the set: two architects asked for one." |
+| 8 | **Next action** | The specific thing you will do in the next 48 hours because of the answer. | "Call Inès on Thursday at 2pm, her quiet hour, with the 12 January start and a new pay link." | "Order the produce for 6 March and print the Friday menu by Wednesday." |
 
 ## Cutting rules
 
@@ -99,9 +100,10 @@ paying from their own trade.
   that changes the care, not the offer — and offer a Fitting on the offer
   instead.
 - **A Fitting closes on an answer.** It closes only with an Answer, an
-  Adjustment and a Next action due within 48 hours. A No closes it too,
-  with the buyer's reason in the buyer's words; a No with no reason → ask
-  what the buyer said. Until then the Fitting stays open.
+  Adjustment and a Next action due within 48 hours. A No closes it with the
+  same three, its Answer holding the buyer's reason in the buyer's words; a
+  No with no reason → ask what the buyer said. Until then the Fitting stays
+  open.
 - **Two sittings.** When the Ask still has to go out, stop after the Ask
   and save the Fitting open. The founder comes back with the Answer.
 

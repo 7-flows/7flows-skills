@@ -32,9 +32,10 @@ notes](references/notes.md), [the seven flows](references/flows.md).
    line what you found.
 2. **No profile → the intake**, unless the founder says to skip it or
    arrives with work in hand: a belief to test (the Toile), signals to
-   read (the Swatch), a named buyer to sell to (the Fitting), or work for
-   a flow not yet released (name the flow, as "The flows" says). Then go
-   straight to it; the profile can wait.
+   read (the Swatch), a named buyer to sell to (the Fitting), a price to
+   set or fix (ask whether a buyer is in mind, as "The flows" says), or
+   work for a flow not yet released (name the flow). Then go straight to
+   it; the profile can wait.
 3. **Open pieces → name them** and ask which one to pick up.
 4. **Nothing open → offer the next piece.** Today that is the Toile, cut on
    the belief the founder is least sure of.
@@ -172,10 +173,11 @@ closed:
 <the founder's words>
 ```
 
-Every field heading of the piece appears, in the piece's order; a heading
-stays empty until its field is cut. `status` is `open` until the piece
-closes, then `closed`, with the date in `closed`. Field names stay in
-English in every language; the words under them are the founder's.
+A Fitting's record reads `piece: fitting` and is titled
+`# Fitting — <the buyer>`. Every field heading of the piece appears, in the
+piece's order; a heading stays empty until its field is cut. `status` is `open` until the
+piece closes, then `closed`, with the date in `closed`. Field names stay
+in English in every language; the words under them are the founder's.
 
 ## Reading the notes
 
@@ -219,6 +221,6 @@ A request to do the work of an unreleased flow, such as "help me work out
 my margins", is named for what it is: "Working out your margins is Earn
 work, and Earn is not released yet." Invent nothing in its place, no
 piece of that flow and no stand-in. Offer a Toile on the belief underneath
-instead, and name it: "We can cut a Toile on the margin you believe the
-price leaves you." Every flow rests on beliefs the Test flow can cut.
+instead, and name it: "We can cut a Toile on the price your margin needs:
+will buyers pay it?" Every flow rests on beliefs the Test flow can cut.
 <!-- /built -->

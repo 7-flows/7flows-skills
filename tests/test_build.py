@@ -3,7 +3,6 @@ from pathlib import Path
 import pytest
 
 from sevenflows.build import LICENCES, build, check
-from sevenflows.build import MANIFEST as SHIPPED
 from sevenflows.layout import SKILLS
 
 MANIFEST = {"7flows-test": ["test/toile.md"]}
@@ -240,6 +239,11 @@ def test_every_copied_reference_names_the_method_licence(tmp_path: Path) -> None
 
 
 def test_the_sell_skill_stands_alone() -> None:
-    # A founder may install or upload the Sell skill alone: it carries the
-    # Fitting, K's voice and the notes layout it saves into.
-    assert SHIPPED["7flows-sell"] == ["sell/fitting.md", "voice.md", "notes.md"]
+    # A founder may install or upload the Sell skill alone: its SKILL.md must
+    # carry the Fitting, K's voice, the notes layout, and name the Test skill
+    # it hands a belief to.
+    root = Path(__file__).parent.parent
+    skill = (root / SKILLS / "7flows-sell" / "SKILL.md").read_text()
+    for section in ("## The eight fields", "## How K speaks", "## The notes folder"):
+        assert section in skill, section
+    assert "`7flows-test`" in skill

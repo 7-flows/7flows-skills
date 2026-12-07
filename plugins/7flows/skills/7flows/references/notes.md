@@ -52,10 +52,11 @@ closed:
 <the founder's words>
 ```
 
-Every field heading of the piece appears, in the piece's order; a heading
-stays empty until its field is cut. `status` is `open` until the piece
-closes, then `closed`, with the date in `closed`. Field names stay in
-English in every language; the words under them are the founder's.
+A Fitting's record reads `piece: fitting` and is titled
+`# Fitting — <the buyer>`. Every field heading of the piece appears, in the
+piece's order; a heading stays empty until its field is cut. `status` is `open` until the
+piece closes, then `closed`, with the date in `closed`. Field names stay
+in English in every language; the words under them are the founder's.
 
 ## Reading the notes
 

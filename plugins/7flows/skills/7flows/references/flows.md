@@ -33,6 +33,6 @@ A request to do the work of an unreleased flow, such as "help me work out
 my margins", is named for what it is: "Working out your margins is Earn
 work, and Earn is not released yet." Invent nothing in its place, no
 piece of that flow and no stand-in. Offer a Toile on the belief underneath
-instead, and name it: "We can cut a Toile on the margin you believe the
-price leaves you." Every flow rests on beliefs the Test flow can cut.
+instead, and name it: "We can cut a Toile on the price your margin needs:
+will buyers pay it?" Every flow rests on beliefs the Test flow can cut.
 <!-- /core -->

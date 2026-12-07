@@ -25,9 +25,10 @@ notes.
    line what you found.
 2. **No profile → the intake**, unless the founder says to skip it or
    arrives with work in hand: a belief to test (the Toile), signals to
-   read (the Swatch), a named buyer to sell to (the Fitting), or work for
-   a flow not yet released (name the flow, as "The flows" says). Then go
-   straight to it; the profile can wait.
+   read (the Swatch), a named buyer to sell to (the Fitting), a price to
+   set or fix (ask whether a buyer is in mind, as "The flows" says), or
+   work for a flow not yet released (name the flow). Then go straight to
+   it; the profile can wait.
 3. **Open pieces → name them** and ask which one to pick up.
 4. **Nothing open → offer the next piece.** Today that is the Toile, cut on
    the belief the founder is least sure of.

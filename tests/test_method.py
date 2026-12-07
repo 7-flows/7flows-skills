@@ -106,8 +106,21 @@ def prose(text: str) -> str:
 def test_no_ask_goes_out_before_it_is_made_once() -> None:
     core = fitting_core()
     assert "No Ask before" in core
-    for kind in ("software", "service", "product"):
-        assert re.search(rf"^\s*\| {kind} +\|", core, re.MULTILINE), kind
+    made_once = {
+        "software": "one real person used it for its job",
+        "service": "delivered once, paid or free",
+        "product": "one finished piece exists",
+    }
+    for kind, meaning in made_once.items():
+        assert re.search(rf"^\s*\| {kind} +\| {meaning} +\|", core, re.M), kind
+    # C30: neither a nearby past job nor a promise opens the gate.
+    text = prose(core)
+    assert '"I\'ve done similar work" is not made once' in text
+    assert "a promise to make it after the sale" in text
+
+
+def test_a_no_closes_with_the_same_three_fields() -> None:
+    assert "A No closes it with the same three" in prose(fitting_core())
 
 
 def test_the_fitting_sells_the_offer_never_the_care() -> None:
