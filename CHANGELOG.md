@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Fitting runs over two sittings, is saved in `7flows-notes/pieces/`,
   and closes only on an Answer, an Adjustment and a Next action due within
   48 hours. Praise without money or a signature is Not yet.
-- Where people depend on you for their care or learning, a Fitting sells
+- Where people depend on you for their health or their learning, a Fitting sells
   the offer around the care, never less or different care.
 
 ### Changed
@@ -117,7 +117,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Install on Claude Code, on claude.ai from the marketplace or as ZIP
   uploads, and on Pi.
 
-[unreleased]: https://github.com/7-flows/7flows-skills/compare/v0.1.3...HEAD
+[unreleased]: https://github.com/7-flows/7flows-skills/compare/v27.1.0...HEAD
+[27.1.0]: https://github.com/7-flows/7flows-skills/releases/tag/v27.1.0
+[27.0.0]: https://github.com/7-flows/7flows-skills/releases/tag/v27.0.0
 [0.1.3]: https://github.com/7-flows/7flows-skills/releases/tag/v0.1.3
 [0.1.2]: https://github.com/7-flows/7flows-skills/releases/tag/v0.1.2
 [0.1.1]: https://github.com/7-flows/7flows-skills/tree/51604b5
