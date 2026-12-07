@@ -83,11 +83,10 @@ def _must_hold(case: Any) -> set[str]:
 
 
 def _failed(run: Any) -> list[str]:
-    return [
-        g["name"]
-        for g in run.get("graders", [])
-        if g.get("scored", True) and not g["passed"]
-    ]
+    # Every check of a run with the plugin counts, scored or not: the runner
+    # leaves with-only graders such as `fired` out of the score, yet C22 holds
+    # them.
+    return [g["name"] for g in run.get("graders", []) if not g["passed"]]
 
 
 def _held(case: Any) -> str | None:

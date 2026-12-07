@@ -462,3 +462,17 @@ def test_a_first_release_needs_a_run(tmp_path: Path) -> None:
     assert release(tmp_path, "0.1.0", None, git, dry_run=True) == [
         "no earlier release to compare with: give an eval run's --results"
     ]
+
+
+def test_a_with_only_must_hold_check_counts_though_unscored() -> None:
+    # The runner leaves `fired` (a with-only grader) out of the score; C22 still
+    # holds it: the right skill must fire.
+    unscored = case("toile-quick")
+    for run in unscored["arms"]["with"]:
+        run["graders"][0] = {"name": "fired", "passed": False, "scored": False}
+    run = result(unscored, case("swatch-fires"))
+    assert refusals(run, CASES, CHANGED) == [
+        "toile-quick held its must-hold checks in 0 of 3 runs, not 2"
+        " (fired in runs 1, 2, 3)"
+    ]
+    assert shortfalls(run)[0] == "toile-quick run 1: fired"
