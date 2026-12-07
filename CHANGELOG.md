@@ -7,8 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [27.1.0] - 2026-12-07
+
+### Added
+
+- Sell, the second flow: the `7flows-sell` skill and its piece, the Fitting.
+  It puts a priced offer in front of one named buyer and comes back with
+  money, a signature, or the buyer's reason in their own words. Eight
+  fields, cut one per message: Buyer, Offer, Price, Craft check, Ask,
+  Answer, Adjustment, Next action.
+- The craft gate: no Ask goes out before the offer has been made once —
+  one real person used the software, the service was delivered once, one
+  finished piece exists. A mock-up or a promise to build after the sale
+  is not made once.
+- A Fitting runs over two sittings, is saved in `7flows-notes/pieces/`,
+  and closes only on an Answer, an Adjustment and a Next action due within
+  48 hours. Praise without money or a signature is Not yet.
+- Where people depend on you for their care or learning, a Fitting sells
+  the offer around the care, never less or different care.
+
 ### Changed
 
+- K sends a named buyer to the Fitting, asks whether a buyer is in mind
+  when someone wants to fix a price, and offers a Toile on a price still
+  untested. Working out margins belongs to Earn, not released yet.
 - The release bar measures help, not perfection: with the plugin the suite
   scores at least 0.2 above no plugin, at least 90% of judged checks pass, and
   each case's must-hold checks (the right skill fires, silence elsewhere,
