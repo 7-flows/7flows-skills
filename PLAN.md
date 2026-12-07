@@ -52,6 +52,14 @@ spend: $26.
 - Learned: write rubrics from the method's rule, not a tighter one of my own — three of
   four misses this batch were mine. `--case` and `--tag` intersect; repeated `--tag` adds.
 Next: Batch 7 (C29–C34, C37).
+2026-12-07 — Batch 7 closed (C29–C34, C37 ticked). Review found 10: records saved made
+must-hold in the craft and not-yet cases, prompts matched to their profiles, the bare
+recall question to ADR, untested clauses to Gaps. The 5.1 check had skipped unscored
+`fired` (fixed, 44c665f). Re-runs after fixes: the four changed cases 1.00 each, no
+shortfalls, $7.08. Batch 7 eval spend: $27.
+- Learned: the runner's regex is JavaScript (`flags: i`, never `(?i)`); repeated `--case`
+  keeps the last only — run cases one by one, or by tag.
+Next: Batch 8 (C35, C36; the release, C22 and C24).
 2026-12-06 — Batch 5: C22 amended (owner), and the release check, the rubric and the
 docs follow it. 27.0.0's full run clears the new bar as it stands. Next: close Slice 1's
 own gaps, then Sell (brainstorm).
