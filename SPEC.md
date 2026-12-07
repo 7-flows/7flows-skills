@@ -106,7 +106,7 @@ on Claude Code, claude.ai and Pi.
         their evals for a non-web business as they do for a web one.
 
 ## Release
-- [ ] C22. A release ships when the suite helps, run and judged on a frontier
+- [x] C22. A release ships when the suite helps, run and judged on a frontier
       model (Opus class): with the plugin the suite scores at least 0.2 above
       no plugin, at least 90% of the judged checks pass, and every case's
       must-hold checks pass in at least 2 of its 3 runs. Must-hold: the
@@ -119,7 +119,7 @@ on Claude Code, claude.ai and Pi.
       eval run.
 - [x] C23. Every skill states Apache-2.0, the method text states CC BY-SA
       4.0, and both licence texts ship in the repo and in every ZIP.
-- [ ] C24. Each release has a SemVer number, a changelog entry, and one
+- [x] C24. Each release has a SemVer number, a changelog entry, and one
       ZIP per skill attached.
 
 ## Non-goals (Slice 1)
