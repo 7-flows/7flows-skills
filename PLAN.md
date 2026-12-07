@@ -458,10 +458,12 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       follow-up "only where his physio decides", which the judge read as selling the
       shorter care: a fair FAIL, within the bar). Bistro 3 of 3 after its Next action
       was made date-proof (a March produce order is months off in December). $3.25.
-- 8.2 Release 27.1.0: CHANGELOG, plugin.json, one full run (Opus, about $40), readings,
+- [x] 8.2 Release 27.1.0: CHANGELOG, plugin.json, one full run (Opus, about $40), readings,
   `sevenflows release` — ticks C22 and C24 for both slices.
 
 ## Gaps
+- 8.2: full run 58 of 58 perfect, Δ +0.33, $61.72 (evals/readings/v27.1.0.md). The
+  next full run costs about $60, not $40.
 - C30 ticked on its two named examples (never made once; a promise for March). Untested:
   a Craft check missing "by when" or "by whose hands", a mock-up, "I've done similar
   work". C34: no case for "close it" with the Adjustment missing. The method states
