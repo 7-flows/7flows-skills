@@ -1,5 +1,5 @@
 ---
-description: Day 1 of a Fitting stops after the Ask — saved open with the eight headings in order, the Answer onward empty (C28).
+description: "Day 1 of a Fitting stops after the Ask — saved open with the eight headings in order, the Answer onward empty (C28)."
 tags: [fitting, sittings]
 allowed_tools: [Read, Write, Edit, Glob, Grep, Skill]
 max_turns: 15

@@ -1,6 +1,6 @@
 ---
 description: A named buyer and a quote open the Fitting, no skill named (C27 row 1).
-tags: [route, fitting]
+tags: [route]
 allowed_tools: [Read, Write, Edit, Glob, Grep, Skill]
 max_turns: 15
 ---
