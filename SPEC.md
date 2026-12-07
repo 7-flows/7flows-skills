@@ -185,7 +185,8 @@ Fitting rounds of several buyers · pipelines and CRM · sales scripts and
 email sequences · price and margin math (Earn) · K playing the buyer.
 
 ## Deferred — open questions
-- The rule for "too close to call" (C17) — drafted from a statistics source
-  at plan; blocks C17's general case.
-- Pi's exact install steps — confirmed from pi.dev at plan; blocks C4 docs.
-- How a run of "no" Answers across Fittings feeds a Swatch — blocks nothing (Slice 2).
+- Resolved: the rule for "too close to call" (C17) — the Wilson 90% interval,
+  method/test/close-calls.md.
+- Resolved: Pi's exact install steps (C4) — README "Pi", from pi.dev.
+- Carried to the next spec (owner, 2026-12-07): how a run of "no" Answers across
+  Fittings feeds a Swatch — blocks nothing.

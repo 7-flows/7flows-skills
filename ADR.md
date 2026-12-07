@@ -2,6 +2,16 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-07 — Slice 2's untested clauses, deferred [C30, C34]
+
+Context: C30 and C34 are ticked on the spec's named examples (never made once; a
+promise for March; a No with its reason; an action next month). The method states more
+than the cases test: a Craft check missing "by when" or "by whose hands", a mock-up,
+"I've done similar work", and "close it" with the Adjustment missing.
+Decision (owner, at finish): deferred. Add a case when a run or a founder shows K
+letting one through; each costs about $1 to run.
+Rejected: writing them now (no slip seen; help, not perfection).
+
 ## 2026-12-07 — "What happened with Inès?" is answered without K [C37]
 
 Context: asked bare, with notes on disk, the agent read the Fitting by grep and recalled
@@ -71,17 +81,33 @@ owner's go for this one: "Yes to all" (2026-12-06). 0.1.3 becomes 27.0.0 with no
 text changed but the version; the release still takes its full fresh run under C22, as
 every release does. Minor counts features and patch fixes within a year; v0.1.x tags stay.
 
-## 2026-12-02 — 0.1.3 held: trade-swatch-close-clinic and the judge (two attempts spent)
-Context: 0.1.3's second full run (41/42) left trade-swatch-close-clinic short; its re-run
-went 0/3, K asking only the price. Attempt 1 (d665e69, "never deciding for them which is
-already sharp"): quick check 1/3, the replies now asking about all three. Attempt 2
-(4fa0628, "a number in it belongs to the Pass line: say so"): checks 2/3 and 2/3 ($1.10
-each). Every failing session kept (`--keep-temp`) has clean records: the Swatch closed
-with the founder's two fields, the Toile holding only its Assumption. One failing reply,
-graded alone by the same judge model (Sonnet 5.5) with the same rubric, passed 4 of 4;
-inside the eval it failed 3-0. The last failing reply calls "a quarter" "your Pass line",
-which a judge may read as filling that field. The judges' reasons are not kept.
-Open to the owner: a third attempt, a third full run as is, or a ruling on the judge.
+## 2026-12-06 — How the release bar got here, October to 27.0.0 [C22] (superseded)
+
+Superseded by "The release bar measures help, not perfection" above. Each line is one
+entry that stood here before 2026-12-07; the readings (evals/readings/) and git history
+hold the detail.
+- 2026-10-12 — Bar "every case 1.00 over 3 runs" vs judge noise: four full runs (~$135)
+  never all passed; ~1–2% judge misreads over ~126 judged runs. Owner amended C22: one
+  fresh 3-run re-run, failures logged as misreads with reasons; K's slips need a new run.
+- 2026-10-12 — Release judge Sonnet, not the default Haiku: it refused more, but caught
+  two real slips Haiku passed. Superseded: Opus runs and judges (2026-12-06).
+- 2026-12-01 — 0.1.2: the owner waived one K slip (trade-swatch-clinic, "a rough draft of
+  the Signals"); superseded the same day: 3 of 6 runs drifted past the Assumption, a
+  pattern. swatch.md fixed, new full run, the waiver unused.
+- 2026-12-01 — trade-swatch-clinic's grader names the method's Source order (judges read
+  recording the channels given as K filling a field).
+- 2026-12-01 — Review of 8.2: the release tool's waiver path removed (it contradicted C22
+  and ignored the version). Dead end: a version-gated waiver (no spec behind it).
+- 2026-12-02 — 0.1.3 held, then stopped with the budget spent: three attempts on the
+  Assumption wording; the failing replies met their rubric read in full; `llm` graders
+  saw the final reply only (no `focus`). The judge's ruling went to the owner.
+- 2026-12-02 — 0.1.3 released on an owner waiver path (a "Waiver:" line here let one
+  case's re-run through for one version). Waiver: trade-swatch-close-clinic re-run, v0.1.3.
+- 2026-12-06 — 27.0.0 released on the owner's waiver, three full-run failures unread
+  (folders not kept). Since then every full run keeps its folders (`--keep-temp`).
+  Waiver: trade-swatch-close-clinic re-run, v27.0.0.
+The waiver path left `sevenflows release` with the amended bar; these lines are the
+record, read by no code.
 
 ## 2026-12-01 — Tooling on current versions (owner's rule)
 Context: the owner, at the factory's finish: every suite on the most recent versions. This
@@ -92,68 +118,6 @@ releases (pytest 9.2.0, ruff 0.17.6, mypy 2.4.1, types-pyyaml, pyyaml 6.0.4), th
 upgraded; CI on setup-uv v10.4.1 (by SHA) and Claude Code 2.1.334, the factory's pin. None
 of it is graded content: v0.1.2's run stands. close_call.py keeps `>=3.10`, a floor the
 latest satisfies, so a founder's own Python runs it.
-
-## 2026-12-01 — Review of 8.2: the waiver path removed; the Swatch's Toile asks the price too
-Context: the batch 8 review of d490bb4..d533edf. The release tool's waiver path (616ca1d)
-contradicted C22 as written (a slip is fixed, never shipped), was unused once the slips
-were fixed, and its ADR match ignored the version: the superseded heading below would have
-let a reading alone ship a future slip of the same run. swatch.md's sharpening line said
-"who and what is offered, nothing more", where toile.md's Assumption names the customer,
-the thing and the price; the grader allowed "what 'offered' means", close to the "how" the
-method sends to Test design.
-Decision: the waiver path and its tests are gone; a misread stays the only way a failed run
-ships, as C22 says. swatch.md and the asks-assumption grader name the customer, the thing,
-the price, and the grader names how/where (Test design) and when (Time box) as later
-fields. These change graded content after 0.1.2: the next release needs its full run, as
-always. The release tool also refuses an undated CHANGELOG entry (the v0.1.2 tag carries
-"unreleased"; dated after, in d533edf), and a re-stage keeps results only under the stamp
-they were graded with.
-Rejected: keeping the waiver behind a version check (no spec backs it; YAGNI).
-
-## 2026-12-01 — trade-swatch-clinic's grader names the method's Source order
-Context: the two-case check on 40e6502 (20:09 UTC): trade-swatch-close-clinic 1.00 ×3 (the
-fix holds); trade-swatch-clinic run 1 FAIL ×3 on a reply that recorded the two channels the
-founder named as the Source, kept their words under Signals "for now" (allowed), and asked
-only "Over what period are you counting?", the method's order (swatch.md, Source: the
-channel first, then the period). The grader allowed the Signals note but never said
-recording given channels is fine, so judges read it as K filling a field.
-Decision: the grader says so, in the method's words. It changes no bar on K: asking for
-several fields, deciding the hours or opening a Toile still fail. The full run that the
-skill fix needs regrades every case on this grader.
-Rejected: logging it as a misread after the full run (the grader's gap would fail correct
-replies again, release after release).
-
-## 2026-12-01 — The waiver below is superseded: K's two slips fixed, a new full run
-Context: C22's re-run (20:05 UTC): trade-swatch-clinic 1.00 ×3; trade-swatch-close-clinic
-failed run 1 (FAIL PASS FAIL). Read: sharpening the Assumption, K offered "only those
-booking … in the next two weeks", a Time box. With the full run's runs 2 and 3 (how the
-offer is made: Test design), that is 3 of 6 runs drifting past the Assumption: K's
-pattern, not a judge's noise, so no misread and no waiver can carry it.
-Decision: C22's edge, as written: method/test/swatch.md now says the Assumption is
-sharpened only on who it names and what is offered (how, when and how many wait for their
-fields, not even as examples), and that a field the founder has not given stays empty,
-never a draft (the clinic slip). Both reach SKILL.md by `sevenflows build`; 0.1.2 is still
-unreleased, so the version stays. The owner runs a new full run on Opus; the waiver
-entry below stays as the record and is not used.
-Rejected: a second waiver (half the runs of one case is a pattern); a grader edit (it
-would pass the drift, not fix it).
-
-## 2026-12-01 — Owner waives C22 for trade-swatch-clinic run 2 in 0.1.2
-Context: the full 0.1.2 run on Opus (19:34 UTC) passed 40 of 42 cases over three runs, the
-plugin 0.31 ahead of no plugin. trade-swatch-close-clinic runs 2 and 3 failed on judge
-splits over the same reply run 1 passed with: each asks who is offered the 7am slot and
-how, which the grader allows ("what 'offered' means"); both are logged as misreads.
-trade-swatch-clinic run 2 is K's own slip: it saved the founder's words, as allowed, but
-called them "a rough draft of the Signals", where the record keeps only what the founder
-gave. C22's edge sends a slip to a fix and a new full run.
-Decision: the owner rules that it ships with the slip logged, not relabelled (owner,
-2026-12-01: "proceed that way"): one wording slip in 126 Opus runs does not hold a release.
-The two cases get C22's fresh 3-run re-run, which must still be perfect. `sevenflows
-release` accepts a run only when its reading says "K's slip, waived by the owner" and this
-file holds a heading naming the run; a misread stays the only other way through.
-Next: the "rough draft" wording is fixed in the next patch, with its own full run.
-Rejected: logging the slip as a misread (C22 forbids it); a new full run for one phrase in
-one run (26 minutes, about $38, and the same judge noise on 42 cases).
 
 ## 2026-12-01 — Resolved by the owner: the skills require a frontier model
 Context: the entry below (route-idea, budget spent). Owner (2026-12-01): "Such a job is
@@ -260,46 +224,8 @@ Context: the 7flows marketplace now sits under the skills factory, whose `gitign
 Decision: the house file verbatim, with our two eval-output rules kept below it. No method
 or skill behaviour changes; the license files are untouched.
 
-## 2026-10-12 — Resolved: C22's "every case 1.00 over 3 runs" vs judge noise (budget spent)
-Attempts (four full runs, 42 cases × 3 runs, ~$135 estimated plan usage):
-1. Haiku judge: refused on route-idea, trade-swatch-close-clinic,
-   voice-no-flattery — all judge misreads (replies met the rubric). Rubrics
-   named the look-alikes; each 1.00 alone.
-2. Haiku judge: refused on intake-first-question, toile-quick (misreads) and
-   trade-intake-bistro (real: three questions in one message — k.md fixed).
-   A targeted run then failed intake-french 3–0 on a reply wholly in French.
-3. Sonnet judge (ADR below): refused on five cases. Re-judged one at a time
-   by Sonnet with a reason, four of five PASS; two slips are real
-   (trade-swatch-clinic asks two things at once; intake-walk jumps to test
-   design before the Assumption).
-Hypothesis: with ~126 judged runs per suite, a judge that misreads ~1–2% of
-correct replies makes a perfect suite unlikely on any one run; fixing each
-misread after the fact never converges. Real one-in-three slips exist too,
-so a plain re-run rule would hide them two times in three.
-Owner's call (2026-10-12): re-run and read — C22 amended: a short case gets
-one fresh 3-run re-run and counts only if it is perfect and each failed
-run is logged as a judge's misread with its reason; K's own slips are
-fixed and need a new full run.
-
-## 2026-10-12 — Release evals judged by Sonnet, not the default Haiku
-Context: C22 asks every case at 1.00 over 3 runs. Two full runs refused on
-six cases, one run in three each; five were the default Haiku judge failing
-replies that met the rubric (3–0 against a reply written wholly in French),
-one was K (three questions in one intake message — fixed in k.md).
-Decision: release runs pass `--judge-model claude-sonnet-5-5`. A stronger
-judge holds the same rubrics more faithfully; it never lowers the bar, and
-a failure it finds that Haiku missed is a real finding. Day-to-day tag runs
-may keep Haiku.
-Rejected: patching each rubric after each misread (every full run surfaced
-new ones); a threshold under 1.00 (C22 says every case passes); more runs
-per case (more judge calls, same misreads).
-Later the same day: inside the eval, Sonnet refused five cases to Haiku's
-three — no fewer misreads — but two of its five were real slips Haiku had
-passed. Kept for release runs because it catches more of K's own slips;
-its misreads are settled by C22's re-run and read (owner, 2026-10-12).
-
 ## 2026-10-11 — Hybrid: essentials inline, long text in references/
-Context: the open entry below; owner chose Hybrid at the batch 1 boundary.
+Context: the question at the end of this entry; owner chose Hybrid at the batch 1 boundary.
 Decision: each method file marks its essentials (field names, order,
 rules) between `<!-- core -->` and `<!-- /core -->`. The build writes those
 regions into the skill's SKILL.md between generated markers, under the
@@ -309,22 +235,13 @@ stays the single source; `build --check` covers both outputs.
 Rejected: inline everything (SKILL.md swells as flows land; loses
 progressive disclosure); references only (headless runs work blind; C1's
 "no other setup" fails on Claude Code).
-
-## 2026-10-11 — Resolved (Hybrid, above): a plugin skill can't read its own references headless
-Context: task 1.2 done-line. Installed from GitHub, `claude -p` fired
-`7flows:7flows-test` and opened the Toile at Assumption, but the Read of
-`references/toile.md` in the plugin cache was refused ("you haven't granted
-it yet") — headless runs have no one to answer the prompt; interactive users
-would be asked. K carried on without the field list.
-Dead end: `allowed-tools: Read` in the skill frontmatter — under `-p` the
-Skill call itself was then refused (a skill that grants tools needs approval
-to run). Scoped `Read(${CLAUDE_SKILL_DIR}/**)` isn't an option: Claude Code
-substitutes that variable only in Bash rules (code.claude.com/docs/en/skills).
-Open for the batch 1 re-plan: carry each piece's text inside SKILL.md (no
-reads, every agent), or keep `references/` and accept one read prompt on
-Claude Code. Owner decides. Note: inside `claude plugin eval` with `Read`
-granted, the reference loads (probe matched "The ten fields" in the
-trace) — so evals won't catch this; only an ungranted run shows it.
+Was open before it (task 1.2): installed from GitHub, `claude -p` fired
+`7flows:7flows-test`, but the Read of `references/toile.md` in the plugin cache
+was refused — headless runs have no one to grant it. Dead end: `allowed-tools:
+Read` in the frontmatter (the Skill call itself was then refused under `-p`);
+scoped `Read(${CLAUDE_SKILL_DIR}/**)` (the variable is substituted only in
+Bash rules). Inside `claude plugin eval` with Read granted the reference loads,
+so evals never catch this; only an ungranted run shows it.
 
 ## 2026-10-11 — Slice 1 architecture
 Context: plan for SPEC slice 1 (C1–C24).
@@ -375,48 +292,3 @@ confusion at scale); diagnosis-only mode graph (no shape a reader can hold);
 flow names Validate/Grow/Fund/Organize/Decide/Deliver/Steward (corporate
 vocabulary — the roots are craft, impact and the couture house); enterprise
 500+ scope.
-
-## 2026-12-02 — 0.1.3 stopped: attempt budget spent, the judge's ruling is the owner's [C22]
-
-Attempt 3 (4c3cffb: a number in the Assumption "waits for the Pass line, never is it")
-passed the clinic case 3/3 alone; the full run then scored trade-swatch-close-clinic and
-trade-care-refused 2/3, and the clinic re-run 1/3. Every failing reply read in full meets
-its rubric clause by clause; K wrote no later field. The docs (code.claude.com/docs/en/plugin-evals,
-"What a grader can look at") say an `llm` grader sees only the final reply unless `focus`
-says otherwise, and these rubrics set none: the judge (Sonnet 5.5, 3 votes) failed replies
-that pass their own text, while the same judge passed one 4/4 shown alone. Nothing more
-to try on K within budget. Options for the owner: a ruling that the logged failures are
-misreads (release with the readings); a rubric change (the owner's, a test change); hold.
-
-## 2026-12-02 — 0.1.3 released on the owner's waiver for one case [C22]
-
-Context: after attempt 3, trade-swatch-close-clinic's one C22 re-run scored 1/3, while
-every failing reply read in full meets its rubric (evals/readings/v0.1.3.md). C22 lets a
-ruling of misread count only when the re-run is perfect, so the owner's ruling could not
-carry the release.
-Decision: the owner approved a waiver path in `sevenflows release`: a line in ADR.md,
-"Waiver: <case> re-run, v<version> — <reason>", lets that one case's re-run score through
-for that version. It never excuses an unread failure of the full run, a missing re-run or
-a re-run cut short. C22's text stands; a waiver is the exception the constitution routes
-to ADR.md.
-Rejected: re-rolling the clinic re-run until it passes (C22 grants one); holding 0.1.3
-(the owner ruled the readings sound); a rubric change (open for the owner, not this
-release).
-
-Waiver: trade-swatch-close-clinic re-run, v0.1.3 — the owner ruled its failing runs judge's misreads: each reply meets the rubric read in full, and the judge passed such a reply 4/4 alone.
-
-## 2026-12-06 — 27.0.0 released on the owner's waiver, three full-run failures unread [C22]
-
-Context: 41 of 42 cases perfect; trade-swatch-close-clinic failed `asks-assumption` 3 of 3,
-and its one re-run scored 1/3. The re-run's two failures were read in their kept folders
-and meet the rubric (evals/readings/v27.0.0.md); the full run's three were never read, its
-folders gone with the run.
-Decision: the owner waived the re-run's score and ruled the full run's three failures
-misreads unread ("Log on your ruling"). This goes past the 0.1.3 entry above, where a
-waiver "never excuses an unread failure of the full run": an owner's exception for this
-version only. Every full run now keeps its folders (`--keep-temp`), so no failure goes
-unread again.
-Rejected: a fresh full run with folders kept (offered and recommended; the owner chose the
-ruling); holding 27.0.0.
-
-Waiver: trade-swatch-close-clinic re-run, v27.0.0 — the owner ruled its failing runs judge's misreads: the re-run's two read in full meet the rubric; the full run's three, unread, ruled on the same grounds.

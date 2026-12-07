@@ -11,7 +11,7 @@ skill's own folder). The repo is the marketplace; its one plugin, `7flows`, is
 plugins/7flows, the only folder an install copies. Evals stay at the root and
 run locally at release on a staged copy; CI runs the free gates.
 Constraints: skill frontmatter = the six spec fields, description ≤ 200
-chars · plugin name `7flows`, skills `7flows` (K) and `7flows-test` ·
+chars · plugin name `7flows`, skills `7flows` (K), `7flows-test` and `7flows-sell` ·
 no top-level `bin/`, no hooks or agents · close-call rule = Wilson 90%.
 
 Files:
@@ -60,6 +60,17 @@ shortfalls, $7.08. Batch 7 eval spend: $27.
 - Learned: the runner's regex is JavaScript (`flags: i`, never `(?i)`); repeated `--case`
   keeps the last only — run cases one by one, or by tag.
 Next: Batch 8 (C35, C36; the release, C22 and C24).
+2026-12-07 — Finished: Slices 1 and 2. Every criterion ticked (C2, C3 retired).
+- Shipped: 7flows v27.1.0 on c32daa7 — K, the Test flow (Toile, Swatch) and the Sell
+  flow (Fitting). Full Opus run 58 of 58 perfect, Δ +0.33, $61.72 (readings v27.1.0).
+  After the tag, on main: the Batch 8 review fixes (plugin description names Sell; the
+  bistro cut to the Ask; the bistro close read from the record; one care rule for Toile
+  and Fitting) — they ride the next release, owner's call. Spend since Batch 6: about $95.
+- Deferred, with ADR refs: Slice 2's untested clauses (ADR 2026-12-07 "Slice 2's
+  untested clauses"); the bare recall question (ADR 2026-12-07 recall).
+- Suggested next spec: Earn and its piece, the Cloth — margins and cash, where K already
+  sends "work out my margins". Carry SPEC's open question: how a run of "no" Answers
+  across Fittings feeds a Swatch. Budget the next full run at about $60.
 2026-12-06 — Batch 5: C22 amended (owner), and the release check, the rubric and the
 docs follow it. 27.0.0's full run clears the new bar as it stands. Next: close Slice 1's
 own gaps, then Sell (brainstorm).
@@ -462,53 +473,11 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
   `sevenflows release` — ticks C22 and C24 for both slices.
 
 ## Gaps
-- 8.2: full run 58 of 58 perfect, Δ +0.33, $61.72 (evals/readings/v27.1.0.md). The
-  next full run costs about $60, not $40.
-- C30 ticked on its two named examples (never made once; a promise for March). Untested:
-  a Craft check missing "by when" or "by whose hands", a mock-up, "I've done similar
-  work". C34: no case for "close it" with the Adjustment missing. The method states
-  each; add cases if a run shows K letting one through.
-- `shortfalls` lists unscored with-only checks too (wanted for `fired`). If the runner
-  ever reports cost-skipped judges as `passed: false, scored: false`, they'd show as
-  noise there; `_short` already refuses such runs.
-2026-12-06 triage under the amended C22 (help, not perfection): the profile's template
-keys, C21's "changes a recorded assumption" close, swatch-opens-toile's headings, the
-Δ 0 cases and C17 without Bash are accepted as they are. None leaves a founder worse
-off, and the checks they'd need are the stiff kind C22 dropped. 4.4 is retired (one
-engine everywhere, owner). Slice 1 waits only on the next release's full run, which
-ticks C22 and C24 (about $40, best spent with Sell).
-- 4.4: C19's claude.ai edge — the record handed over as a file, and an
-  attached record resuming in a new chat. Method text is in (notes.md "No
-  folder to write to"); no eval can reach claude.ai. Tick C19 there.
-- Δ 0 on toile-resume, toile-two-open, toile-record-saved: with notes
-  seeded, a plain agent does it too. The cases still guard the skill.
-- One intake-walk run wrote profile.md in its own shape ("What we make")
-  rather than the template's; no grader checks the template keys.
-- C17 without code (Bash declined, no python): the written range is now
-  in the core, but no eval runs without Bash. 4.4's manual pass can try
-  9 of 200 with code refused.
-- C21's other close — "changes a recorded assumption" (the profile or an
-  open Toile rewritten) — has no eval; only the opens-a-Toile close does.
-  swatch-opens-toile checks fields 6 and 7 are cut, not all seven
-  headings in order.
-- Δ 0 on swatch-anecdote, swatch-all-seven, intake-skip: a plain agent
-  does it too from the prompt alone. The cases still guard the skill.
-- claude.ai acceptance (C2, C3) has no automated gate — manual evidence only.
-- 4.4: claude.ai's upload page names only name and description; the
-  `license` line (Apache-2.0 and CC BY-SA 4.0) is the spec's, unproven on
-  claude.ai until the ZIP upload.
-- Unverified until 4.4: claude.ai frontmatter strictness beyond the six
-  fields. (The repo is public, so private-repo marketplaces no longer
-  matter.)
-- 4.3: `claude plugin eval` left a run cut off by the usage limit
-  `partial: false`; the gate refused it only on scores. Refuse any run
-  whose sessions errored.
-- 4.3: the README installs from main; once v0.1.0 is tagged, consider
-  pinning the install lines to the tag (`#v0.1.0`, `@v0.1.0`).
-- C26 minors kept: the bistro's 150 lunch customers over 10 services is
-  thin for 40 covers (kept: it matches the spec's numbers); the care rule
-  names health and learning — childcare, care homes, vets are not named;
-  test_method's web regex would flag a theatre's "tickets" or a museum's
-  "visitors" if such a column is ever added.
-- trade-toile-bistro's first rubric failed K's office pre-order card as
-  "not in the room": rubrics for trades name real-world look-alikes.
+None open. Disposed at finish (2026-12-07, owner): settled by "one engine" and dropped —
+claude.ai and Pi acceptance (C2, C3), 4.4, claude.ai frontmatter strictness and the
+licence line on claude.ai; already done — errored sessions refused (release.py, since
+4.3). Accepted as they are — the 2026-12-06 triage list (profile template keys, C21's
+other close, swatch-opens-toile's headings, the Δ 0 cases, C17 without Bash); the C26
+minors; README installs from main (the marketplace pins by plugin.json's version);
+`shortfalls` listing unscored with-only checks. Deferred — Slice 2's untested clauses
+(ADR 2026-12-07). Noted — a full run now costs about $60.
