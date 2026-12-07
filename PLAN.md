@@ -450,6 +450,13 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
   `sevenflows release` — ticks C22 and C24 for both slices.
 
 ## Gaps
+- C30 ticked on its two named examples (never made once; a promise for March). Untested:
+  a Craft check missing "by when" or "by whose hands", a mock-up, "I've done similar
+  work". C34: no case for "close it" with the Adjustment missing. The method states
+  each; add cases if a run shows K letting one through.
+- `shortfalls` lists unscored with-only checks too (wanted for `fired`). If the runner
+  ever reports cost-skipped judges as `passed: false, scored: false`, they'd show as
+  noise there; `_short` already refuses such runs.
 2026-12-06 triage under the amended C22 (help, not perfection): the profile's template
 keys, C21's "changes a recorded assumption" close, swatch-opens-toile's headings, the
 Δ 0 cases and C17 without Bash are accepted as they are. None leaves a founder worse

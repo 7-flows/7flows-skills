@@ -2,6 +2,19 @@
 
 Read before re-litigating anything. Newest first.
 
+## 2026-12-07 — "What happened with Inès?" is answered without K [C37]
+
+Context: asked bare, with notes on disk, the agent read the Fitting by grep and recalled
+Inès's yes correctly — no 7 Flows skill fired, 3 of 3 runs, and a plain agent did as well
+(Δ 0).
+Decision: fitting-recall asks "K, what happened with Inès?", as k-reads-closed asks K;
+any 7 Flows skill may answer. The founder is helped either way; C37's "K recalls" is
+tested where the founder calls K.
+Rejected: widening K's description to fire on any question about a customer — it would
+fire on ordinary chat, against C7's silence.
+Open: whether a bare question about a past buyer should bring K in. Worth a trigger case
+if founders report it.
+
 ## 2026-12-06 — Slice 2: Sell's Fitting runs a real sale, behind a hard craft gate
 
 Context: Sell is the flow founders ask for most (K already routes pricing to it as
