@@ -20,7 +20,7 @@ A two-course lunch for her 12 architects every Friday in March, at their door by
 Lunch for 12 by 12:30 each Friday, from our chef and one runner. Made once: a 14-cover lunch delivered to a client's office by 12:30 in January.
 
 ## Ask
-"Claire, shall we start on 6 March? I'll send the quote to sign, with the deposit." A signed quote and a €317 deposit.
+"Claire, shall we start on Friday 5 March? I'll send the quote to sign, with the deposit." A signed quote and a €317 deposit.
 
 ## Answer
 
