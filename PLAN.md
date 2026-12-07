@@ -43,8 +43,15 @@ Files:
 - .github/workflows/ci.yml — free gates on push
 
 ## State
-2026-12-06 — Slice 2 planned (Batches 6–8, spec deade7a). Eval spend: `--case`/`--tag`
-runs on Opus while working (about $1 a case), one full run at 8.2. Next: 6.1.
+2026-12-07 — Batch 6 closed (C8, C27, C28 ticked). Review (fresh eyes) found 12, all
+fixed in 6c73321: fresh "fix my pricing" skipped no intake, examples broke their own
+rules, a tautological test. Re-run after fixes, `--tag route --tag fitting`, 11 cases,
+$10.63: 9 perfect; bakery and salon-price 2 of 3, each a rubric asking for "one
+question" where the method says one field (076aa23, left for the full run). Batch 6 eval
+spend: $26.
+- Learned: write rubrics from the method's rule, not a tighter one of my own — three of
+  four misses this batch were mine. `--case` and `--tag` intersect; repeated `--tag` adds.
+Next: Batch 7 (C29–C34, C37).
 2026-12-06 — Batch 5: C22 amended (owner), and the release check, the rubric and the
 docs follow it. 27.0.0's full run clears the new bar as it stands. Next: close Slice 1's
 own gaps, then Sell (brainstorm).
