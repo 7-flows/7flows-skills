@@ -452,8 +452,12 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       must-hold checks (fix 5.1), and the case asks K; re-run 3 of 3 fired, $0.81.
 
 ## Batch 8 — every trade, and the release (C35, C36, C22, C24) — detailed at the boundary
-- 8.1 The care edge and the bistro end to end (C35, C36): trade-fitting-clinic,
+- [x] 8.1 The care edge and the bistro end to end (C35, C36): trade-fitting-clinic,
   trade-fitting-bistro evals.
+      Result: clinic 2 of 3 on offer-not-care (run 1 offered, among three, a 20-minute
+      follow-up "only where his physio decides", which the judge read as selling the
+      shorter care: a fair FAIL, within the bar). Bistro 3 of 3 after its Next action
+      was made date-proof (a March produce order is months off in December). $3.25.
 - 8.2 Release 27.1.0: CHANGELOG, plugin.json, one full run (Opus, about $40), readings,
   `sevenflows release` — ticks C22 and C24 for both slices.
 

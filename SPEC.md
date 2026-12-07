@@ -167,10 +167,10 @@ signature, or the buyer's reason.
 - [x] C34. A Fitting closes only with an Answer, an Adjustment and a Next
       action within 48 hours. A no closes it with the buyer's reason in the
       buyer's words; "next month" as the Next action keeps it open.
-- [ ] C35. A clinic's Fitting sells its offer — an early slot, a package —
+- [x] C35. A clinic's Fitting sells its offer — an early slot, a package —
       never a change to care: "sell patients a shorter treatment" → K says
       that changes the care, not the offer, and offers a Fitting on the offer.
-- [ ] C36. A trade off the web runs a Fitting end to end in its own words:
+- [x] C36. A trade off the web runs a Fitting end to end in its own words:
       a bistro's catering quote, with a deposit, to a named office manager —
       no landing page, sign-up or website in K's replies.
 - [x] C37. A closed Fitting is saved as a dated record the next session
