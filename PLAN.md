@@ -420,24 +420,28 @@ minor (Gaps). `--tag toile sittings` exit 0: 14 cases 1.00, $7.67.
       re-run 3 of 3, $0.81.
 
 ## Batch 7 — the Fitting's rules (C29–C34, C37)
-- [ ] 7.1 Buyer named, craft gate (C29, C30). Doc: method/sell/fitting.md from 6.1.
+- [x] 7.1 Buyer named, craft gate (C29, C30). Doc: method/sell/fitting.md from 6.1.
       Files: modify method/sell/fitting.md, plugins/7flows/skills/7flows-sell/SKILL.md;
       create evals/fitting-buyer-vague, evals/fitting-craft-gate-bistro,
       evals/fitting-craft-promise (tag `fitting`).
       Done: `--tag fitting` (Opus): "salon owners" → K asks which one; the bistro
       never cooked for 30 gets no Ask and a record open at the Craft check; "promise it
       for March" gets no Ask.
-- [ ] 7.2 The Ask and two sittings (C31, C32). Files: same two; create
+- [x] 7.2 The Ask and two sittings (C31, C32). Files: same two; create
       evals/fitting-ask-commitment, evals/fitting-resume (seeded open record via
       fixture.sh, as k-reads-closed does).
       Done: `--tag fitting`: "I'll ask if she's interested" → K asks what she would
       pay or sign; a seeded open Fitting is picked up at the Answer.
-- [ ] 7.3 Answer and close (C33, C34, C37). Files: same two; create
+- [x] 7.3 Answer and close (C33, C34, C37). Files: same two; create
       evals/fitting-not-yet, evals/fitting-close-no, evals/fitting-next-month,
       evals/fitting-recall (closed record seeded).
       Done: `--tag fitting`: "loved it, will think" → Answer: not yet; a no closes with
       the buyer's words; "next month" keeps it open; asked about Inès, K recalls her
       Answer.
+      Result (Batch 7): `--tag fitting`, 10 cases on Opus, $15.16, every case 1.00 with
+      the plugin. fitting-recall had fired no skill in 3 of 3 (a plain grep answered),
+      hidden by the runner's unscored `fired`: the release check now counts with-only
+      must-hold checks (fix 5.1), and the case asks K; re-run 3 of 3 fired, $0.81.
 
 ## Batch 8 — every trade, and the release (C35, C36, C22, C24) — detailed at the boundary
 - 8.1 The care edge and the bistro end to end (C35, C36): trade-fitting-clinic,

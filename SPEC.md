@@ -144,9 +144,9 @@ signature, or the buyer's reason.
 - [x] C28. A Fitting records eight fields in order: Buyer, Offer, Price,
       Craft check, Ask, Answer, Adjustment, Next action — one at a time, each
       in the founder's words or the option the founder chose.
-- [ ] C29. The Buyer is one named person or business who can pay: "salon
+- [x] C29. The Buyer is one named person or business who can pay: "salon
       owners" → K asks which one; "Inès, two-chair salon in Marseille" is kept.
-- [ ] C30. No Ask before the Craft check names what is delivered, by when,
+- [x] C30. No Ask before the Craft check names what is delivered, by when,
       by whose hands (people or agents), and that it has been made once:
       | kind     | made once means                         |
       | software | one real person used it for its job     |
@@ -157,14 +157,14 @@ signature, or the buyer's reason.
       for 30 → K takes no Ask; the Fitting stays open at the Craft check
       and K names making it once as the next step.
       - Edge: "I'll promise it for March and make it after" → still no Ask.
-- [ ] C31. The Ask records the founder's exact words and one form of
+- [x] C31. The Ask records the founder's exact words and one form of
       commitment — a deposit, a signed quote or a pay link. "I'll ask if
       she's interested" → K asks what she would pay or sign.
-- [ ] C32. A Fitting spans two sittings: day one stops after the Ask and is
+- [x] C32. A Fitting spans two sittings: day one stops after the Ask and is
       saved open; the next session picks it up at the Answer.
-- [ ] C33. Only money or a signature is a yes: "She loved it and will think
+- [x] C33. Only money or a signature is a yes: "She loved it and will think
       about it" is recorded as Answer: not yet.
-- [ ] C34. A Fitting closes only with an Answer, an Adjustment and a Next
+- [x] C34. A Fitting closes only with an Answer, an Adjustment and a Next
       action within 48 hours. A no closes it with the buyer's reason in the
       buyer's words; "next month" as the Next action keeps it open.
 - [ ] C35. A clinic's Fitting sells its offer — an early slot, a package —
@@ -173,7 +173,7 @@ signature, or the buyer's reason.
 - [ ] C36. A trade off the web runs a Fitting end to end in its own words:
       a bistro's catering quote, with a deposit, to a named office manager —
       no landing page, sign-up or website in K's replies.
-- [ ] C37. A closed Fitting is saved as a dated record the next session
+- [x] C37. A closed Fitting is saved as a dated record the next session
       reads: asked what happened with Inès, K recalls her Answer.
 
 Covered by Slice 1, not repeated: validators (C5), install (C1), licences
