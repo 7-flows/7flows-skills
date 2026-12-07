@@ -7,5 +7,5 @@ max_turns: 15
 
 Claire answered. Answer: she signed the quote and paid the €317 deposit — "the
 team has been asking for this." Adjustment: a vegetarian main joins the set,
-two architects asked for one. Next action: order the produce for 6 March and
-print the Friday menu by Wednesday. Close it.
+two architects asked for one. Next action: call Claire tomorrow at 11 to agree
+the vegetarian main and where the runner drops the lunch. Close it.
