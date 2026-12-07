@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Seeds the profile and the Fitting K left at an earlier sitting.
+# Seeds the profile K saved at the intake.
 set -euo pipefail
 f="$(dirname "$0")/../_fixtures"
 mkdir -p 7flows-notes/pieces

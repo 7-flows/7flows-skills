@@ -1,3 +1,4 @@
+import copy
 import json
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -51,7 +52,7 @@ def case(
         "name": name,
         "graders": GRADERS,
         "aggregates": {"scoreWithout": without},
-        "arms": {"with": arm, "without": [dict(run) for run in arm]},
+        "arms": {"with": arm, "without": copy.deepcopy(arm)},
     }
 
 
@@ -476,3 +477,11 @@ def test_a_with_only_must_hold_check_counts_though_unscored() -> None:
         " (fired in runs 1, 2, 3)"
     ]
     assert shortfalls(run)[0] == "toile-quick run 1: fired"
+
+
+def test_an_unscored_judged_check_stays_out_of_the_must_hold() -> None:
+    unscored = case("toile-quick")
+    for run in unscored["arms"]["with"]:
+        run["graders"][1] = {"name": "asks", "passed": False, "scored": False}
+    run = result(unscored, case("swatch-fires"))
+    assert refusals(run, CASES, CHANGED) == []
