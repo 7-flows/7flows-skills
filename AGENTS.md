@@ -99,7 +99,7 @@ users and agents): skips plan and review, never gates. Deps route Maintenance.
 | PLAN.md | path, batches, gaps | plan/review; implement+verify+fix log gaps; finish closes |
 | ADR.md | decisions and dead ends | any skill appends; finish consolidates, human-gated |
 
-[SESSIONS.md](SESSIONS.md): how the five sessions work together. A copy of
+[SESSIONS.md](SESSIONS.md): how the sessions work together. A copy of
 skills-factory's: change it there first, then sync.
 
 ## House mail
